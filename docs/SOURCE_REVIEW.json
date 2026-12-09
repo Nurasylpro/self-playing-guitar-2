@@ -1,0 +1,1438 @@
+{
+  "schema": 1,
+  "reviewDate": "2026-12-02",
+  "indexedAt": "2026-12-02T22:17:21.318Z",
+  "root": "C:\\Users\\nuamy\\Desktop\\self playing guitar 2",
+  "scope": "All production firmware/browser sources and test/workflow code; work/build backups excluded",
+  "files": [
+    {
+      "path": "firmware/guitar_robot/controller.cpp",
+      "absolute": "C:\\Users\\nuamy\\Desktop\\self playing guitar 2\\firmware\\guitar_robot\\controller.cpp",
+      "lines": 776,
+      "bytes": 38143,
+      "sha256": "7162EFC516226B06E4B33691E03E295853F6231AFCF979B07A37B7646F1AEEF0",
+      "symbols": [
+        {
+          "line": 66,
+          "signature": "float cfg(int i) { return params[i].val; }"
+        },
+        {
+          "line": 67,
+          "signature": "float slideStepsPerMm() { return cfg(SLIDE_PPR) / cfg(MM_REV); }"
+        },
+        {
+          "line": 68,
+          "signature": "float pressStepsPerDeg() { return cfg(PRESS_PPR) / 360.0f; }"
+        },
+        {
+          "line": 69,
+          "signature": "float degPerRopeMm() { return 360.0f / (PI * cfg(SPOOL)); }"
+        },
+        {
+          "line": 70,
+          "signature": "float slideMm() { return pulses::snapshot().slide / slideStepsPerMm(); }"
+        },
+        {
+          "line": 71,
+          "signature": "void ok(const String& s) { Serial.println(\"OK \" + s); }"
+        },
+        {
+          "line": 72,
+          "signature": "void err(const String& s) { Serial.println(\"ERR \" + s); }"
+        },
+        {
+          "line": 73,
+          "signature": "bool validParam(int i, float v) {"
+        },
+        {
+          "line": 77,
+          "signature": "void rebuildTrims() {"
+        },
+        {
+          "line": 89,
+          "signature": "float trimAt(float mm) {"
+        },
+        {
+          "line": 98,
+          "signature": "int32_t ropeSteps(float mm, float off) {"
+        },
+        {
+          "line": 103,
+          "signature": "float offsetDeg() {"
+        },
+        {
+          "line": 107,
+          "signature": "float pressAt(int fret) { return fret > 0 && isfinite(fretPress[fret]) ? fretPress[fret] : cfg(PRESS_DEG); }"
+        },
+        {
+          "line": 108,
+          "signature": "int fretHere() {"
+        },
+        {
+          "line": 114,
+          "signature": "void saveFloat(const char* space, int n, float value) {"
+        },
+        {
+          "line": 121,
+          "signature": "void saveParam(int i) {"
+        },
+        {
+          "line": 125,
+          "signature": "void loadSettings() {"
+        },
+        {
+          "line": 177,
+          "signature": "float encRaw() {"
+        },
+        {
+          "line": 185,
+          "signature": "void encUpdate() {"
+        },
+        {
+          "line": 191,
+          "signature": "float encDeg() { return encSign * (encTotal - encZero); }"
+        },
+        {
+          "line": 192,
+          "signature": "float encError() { return pulses::snapshot().press / pressStepsPerDeg() - encDeg(); }"
+        },
+        {
+          "line": 201,
+          "signature": "bool busy() { return active || qCount; }"
+        },
+        {
+          "line": 208,
+          "signature": "bool enqueue(const Move* moves, int count) {"
+        },
+        {
+          "line": 219,
+          "signature": "float moveTime(const Move& from, const Move& to, bool home = false, float scale = 1, bool cruiseShape=false) {"
+        },
+        {
+          "line": 229,
+          "signature": "int planGoto(Move from, float mm, Move* moves) {"
+        },
+        {
+          "line": 254,
+          "signature": "bool enqueueGoto(float mm, float depth = NAN) {"
+        },
+        {
+          "line": 262,
+          "signature": "bool fingerTo(float off) {"
+        },
+        {
+          "line": 305,
+          "signature": "void stopAll() {"
+        },
+        {
+          "line": 321,
+          "signature": "void motionTick() {"
+        },
+        {
+          "line": 352,
+          "signature": "bool exclusiveIdle() { return !busy() && homeState == H_IDLE && neutralState == Z_IDLE && songState == SG_IDLE; }"
+        },
+        {
+          "line": 353,
+          "signature": "bool needReady(bool needNeutral, bool allowQueue = true) {"
+        },
+        {
+          "line": 363,
+          "signature": "bool stableSwitch(bool expected) {"
+        },
+        {
+          "line": 369,
+          "signature": "void homeMoveTo(int32_t target, pulses::Trigger trigger) {"
+        },
+        {
+          "line": 377,
+          "signature": "void homeFail(const String& why) { stopAll(); homed = neutral = false; err(why); }"
+        },
+        {
+          "line": 379,
+          "signature": "void homeTick() {"
+        },
+        {
+          "line": 422,
+          "signature": "void cmdHome() {"
+        },
+        {
+          "line": 436,
+          "signature": "void finishNeutral() {"
+        },
+        {
+          "line": 447,
+          "signature": "void cmdNeutral() {"
+        },
+        {
+          "line": 460,
+          "signature": "void neutralTick() {"
+        },
+        {
+          "line": 477,
+          "signature": "fabsf(encTotal - neutralStart) > 3) {"
+        },
+        {
+          "line": 484,
+          "signature": "void encFixTick() {"
+        },
+        {
+          "line": 503,
+          "signature": "void pluck(bool forceFast = false) {"
+        },
+        {
+          "line": 512,
+          "signature": "void cmdGoto(float mm, float depth = NAN) {"
+        },
+        {
+          "line": 521,
+          "signature": "void cmdFinger(float deg) {"
+        },
+        {
+          "line": 529,
+          "signature": "void cmdSet(const char* key, float value) {"
+        },
+        {
+          "line": 548,
+          "signature": "void setFret(int n, float mm) {"
+        },
+        {
+          "line": 560,
+          "signature": "void setEnable(int motor, bool on) {"
+        },
+        {
+          "line": 572,
+          "signature": "void cmdPlay(int n, const char* bpmToken) {"
+        },
+        {
+          "line": 595,
+          "signature": "void cmdState() {"
+        },
+        {
+          "line": 607,
+          "signature": "void cmdSongs() {"
+        },
+        {
+          "line": 618,
+          "signature": "bool numeric(const char* token, float& value) {"
+        },
+        {
+          "line": 623,
+          "signature": "bool number(const char* token, float& value) {"
+        },
+        {
+          "line": 627,
+          "signature": "bool integer(const char* token, int& value) {"
+        },
+        {
+          "line": 634,
+          "signature": "void handle(char* line) {"
+        },
+        {
+          "line": 739,
+          "signature": "void serialTick() {"
+        },
+        {
+          "line": 754,
+          "signature": "void guitarSetup() {"
+        },
+        {
+          "line": 771,
+          "signature": "void guitarLoop() {"
+        }
+      ]
+    },
+    {
+      "path": "firmware/guitar_robot/controller.h",
+      "absolute": "C:\\Users\\nuamy\\Desktop\\self playing guitar 2\\firmware\\guitar_robot\\controller.h",
+      "lines": 3,
+      "bytes": 52,
+      "sha256": "47C0BD189FAA9171DDDF2C0E54A13C303FC7AC81C6F566FC11B5151FABA498EF",
+      "symbols": []
+    },
+    {
+      "path": "firmware/guitar_robot/guitar_robot.ino",
+      "absolute": "C:\\Users\\nuamy\\Desktop\\self playing guitar 2\\firmware\\guitar_robot\\guitar_robot.ino",
+      "lines": 6,
+      "bytes": 259,
+      "sha256": "8CF002DDE5947538FB728231D0FA6A42FEA9698C84A866673FBBE8501179A352",
+      "symbols": [
+        {
+          "line": 5,
+          "signature": "void setup() { guitarSetup(); }"
+        },
+        {
+          "line": 6,
+          "signature": "void loop() { guitarLoop(); }"
+        }
+      ]
+    },
+    {
+      "path": "firmware/guitar_robot/motion_math.h",
+      "absolute": "C:\\Users\\nuamy\\Desktop\\self playing guitar 2\\firmware\\guitar_robot\\motion_math.h",
+      "lines": 44,
+      "bytes": 1745,
+      "sha256": "0521B04BD232C0EDBFA5034E380D626DC063348D3012DE7DBCD2BDD77D2D9C52",
+      "symbols": [
+        {
+          "line": 28,
+          "signature": "inline float axisTime(float distance, float speed, float accel) {"
+        }
+      ]
+    },
+    {
+      "path": "firmware/guitar_robot/pick_servo.h",
+      "absolute": "C:\\Users\\nuamy\\Desktop\\self playing guitar 2\\firmware\\guitar_robot\\pick_servo.h",
+      "lines": 116,
+      "bytes": 4402,
+      "sha256": "ADF302A5AB87957E4FD11C351A4842DFDE6BCA8E8BCF718AE66799121FAAF474",
+      "symbols": [
+        {
+          "line": 13,
+          "signature": "class PickServo {"
+        },
+        {
+          "line": 17,
+          "signature": "bool begin() {"
+        },
+        {
+          "line": 30,
+          "signature": "void configure(float rangeDeg) { range_ = max(1.0f, rangeDeg); }"
+        },
+        {
+          "line": 34,
+          "signature": "void setHome(float deg) { cur_ = target_ = clampDeg(deg); }"
+        },
+        {
+          "line": 37,
+          "signature": "void enable(bool on) {"
+        },
+        {
+          "line": 46,
+          "signature": "void moveTo(float deg, float degPerSec) {"
+        },
+        {
+          "line": 53,
+          "signature": "void moveFullSpeed(float deg) {"
+        },
+        {
+          "line": 61,
+          "signature": "void stop() {"
+        },
+        {
+          "line": 68,
+          "signature": "void update() {"
+        },
+        {
+          "line": 90,
+          "signature": "static float fullSpeedTime(float deg) { return fabsf(deg) > 0 ? fabsf(deg) * (0.19f / 60) + 0.04f : 0; }"
+        },
+        {
+          "line": 93,
+          "signature": "static float swingTime(float deg, float degPerSec) { return fabsf(deg) / max(1.0f, degPerSec) + 0.02f; }"
+        },
+        {
+          "line": 108,
+          "signature": "void writeAngle(float deg) { writeDuty((uint32_t)(usFor(deg) * 65536.0f / 20000.0f)); }"
+        },
+        {
+          "line": 109,
+          "signature": "void writeDuty(uint32_t duty) {"
+        }
+      ]
+    },
+    {
+      "path": "firmware/guitar_robot/pulse_engine.cpp",
+      "absolute": "C:\\Users\\nuamy\\Desktop\\self playing guitar 2\\firmware\\guitar_robot\\pulse_engine.cpp",
+      "lines": 107,
+      "bytes": 3976,
+      "sha256": "63014908F276929CAD9E2DC5CBBAABE945E60B7E41A3520BF845CF1D0573154E",
+      "symbols": [
+        {
+          "line": 44,
+          "signature": "bool begin() {"
+        },
+        {
+          "line": 65,
+          "signature": "Snapshot snapshot() {"
+        },
+        {
+          "line": 72,
+          "signature": "void setPosition(int32_t slide, int32_t press) {"
+        },
+        {
+          "line": 96,
+          "signature": "void stop() {"
+        },
+        {
+          "line": 102,
+          "signature": "void acknowledge() {"
+        }
+      ]
+    },
+    {
+      "path": "firmware/guitar_robot/pulse_engine.h",
+      "absolute": "C:\\Users\\nuamy\\Desktop\\self playing guitar 2\\firmware\\guitar_robot\\pulse_engine.h",
+      "lines": 19,
+      "bytes": 711,
+      "sha256": "48A384C44EF5BC00836691F59E62AFD3D8847DEC337430244E3765CEEA71E4CF",
+      "symbols": []
+    },
+    {
+      "path": "firmware/guitar_robot/smooth_cruise.h",
+      "absolute": "C:\\Users\\nuamy\\Desktop\\self playing guitar 2\\firmware\\guitar_robot\\smooth_cruise.h",
+      "lines": 60,
+      "bytes": 2709,
+      "sha256": "046C083DFA56A517BA7ECB7EE5FE2D250E98F064FBAE8588C2C9C11840C0B4BC",
+      "symbols": [
+        {
+          "line": 10,
+          "signature": "inline CruisePlan cruise(int32_t ds,int32_t dp,float smm,float pdeg,float sv,float pv,float sa,float pa,float rampMs){"
+        }
+      ]
+    },
+    {
+      "path": "firmware/guitar_robot/song_player.h",
+      "absolute": "C:\\Users\\nuamy\\Desktop\\self playing guitar 2\\firmware\\guitar_robot\\song_player.h",
+      "lines": 224,
+      "bytes": 12614,
+      "sha256": "1DF31B2F4EA9FF67F9CA590BA8761775A21A9ADA89E709AAB0139EECDB981DFB",
+      "symbols": [
+        {
+          "line": 3,
+          "signature": "float songMoveTime(const Move& from, const Move& to) { return moveTime(from,to,false,cfg(SONG_SPEED)/100,cfg(SONG_PROFILE)); }"
+        },
+        {
+          "line": 4,
+          "signature": "float pickTimeMs() {"
+        },
+        {
+          "line": 8,
+          "signature": "float preparedTime(Move from,int fret) {"
+        },
+        {
+          "line": 19,
+          "signature": "float pressOnlyTime(int fret) {"
+        },
+        {
+          "line": 25,
+          "signature": "float prepBudgetMs(float seconds){return seconds>0?seconds*1150+25:0;}"
+        },
+        {
+          "line": 26,
+          "signature": "void phase(const char* name) {"
+        },
+        {
+          "line": 30,
+          "signature": "float gateOf(const Note& note){return note.gate>0?std::max(.1f,std::min(1.0f,note.gate)):cfg(SONG_GATE)/100;}"
+        },
+        {
+          "line": 31,
+          "signature": "float writtenMs(const Note& note,float bpm){return note.beats*60000/bpm;}"
+        },
+        {
+          "line": 32,
+          "signature": "float minimumHold(const Note& note,float bpm){return std::max(pickTimeMs()+10,std::min(cfg(SONG_HOLD),writtenMs(note,bpm)*gateOf(note)));}"
+        },
+        {
+          "line": 33,
+          "signature": "bool cycleFor(const Note& prev,int next){return prev.fret>0&&prev.fret==next&&(gateOf(prev)<.999f||prev.gapBeats>0);}"
+        },
+        {
+          "line": 35,
+          "signature": "bool buildIntervals(const SongInfo& info,float bpm){"
+        },
+        {
+          "line": 64,
+          "signature": "float calculateTempo(const SongInfo& info){"
+        },
+        {
+          "line": 71,
+          "signature": "bool prepareSchedule(const SongInfo& info,float request){"
+        },
+        {
+          "line": 86,
+          "signature": "void reportPlan(int n,float request,float effective){"
+        },
+        {
+          "line": 89,
+          "signature": "void recordEncoderFault(float limit,uint32_t duration){"
+        },
+        {
+          "line": 95,
+          "signature": "void songFault(const String& message,bool reference=false,float limit=0,uint32_t duration=0){"
+        },
+        {
+          "line": 102,
+          "signature": "void encoderAlert(int band,float e){"
+        },
+        {
+          "line": 110,
+          "signature": "bool songPositionCheck(float maxError){"
+        },
+        {
+          "line": 115,
+          "signature": "float prepTime(int fret) {"
+        },
+        {
+          "line": 120,
+          "signature": "void prepNote(int fret){"
+        },
+        {
+          "line": 124,
+          "signature": "void beginSongPress(int fret){"
+        },
+        {
+          "line": 127,
+          "signature": "void waitSongPress(int fret){"
+        },
+        {
+          "line": 131,
+          "signature": "void songTick(){"
+        },
+        {
+          "line": 201,
+          "signature": "void encoderGuardTick(){"
+        }
+      ]
+    },
+    {
+      "path": "firmware/guitar_robot/songs.h",
+      "absolute": "C:\\Users\\nuamy\\Desktop\\self playing guitar 2\\firmware\\guitar_robot\\songs.h",
+      "lines": 161,
+      "bytes": 7015,
+      "sha256": "AC1DBEE463DEE55BAC72179C7C099DB38E537CBAF7306C066AF8B8AEA62074FF",
+      "symbols": []
+    },
+    {
+      "path": "tests/cli_workflow.ps1",
+      "absolute": "C:\\Users\\nuamy\\Desktop\\self playing guitar 2\\tests\\cli_workflow.ps1",
+      "lines": 63,
+      "bytes": 4201,
+      "sha256": "C0C7C77EA3AB445D3CE8A58647FE98589144F1A42D44C14510C702F48F2C76A6",
+      "symbols": [
+        {
+          "line": 30,
+          "signature": "function Check([bool]$condition,[string]$reason){if(!$condition){throw $reason}}"
+        },
+        {
+          "line": 31,
+          "signature": "function Reject([scriptblock]$action){$failed=$false;try{& $action}catch{$failed=$true};Check $failed 'Expected refusal did not occur'}"
+        }
+      ]
+    },
+    {
+      "path": "tests/cruise_test.cpp",
+      "absolute": "C:\\Users\\nuamy\\Desktop\\self playing guitar 2\\tests\\cruise_test.cpp",
+      "lines": 41,
+      "bytes": 2425,
+      "sha256": "8D855E5303F32C32253CCDF1917F9445D9951FD6E76605E96444CFE85CC638B9",
+      "symbols": [
+        {
+          "line": 5,
+          "signature": "int main(){"
+        }
+      ]
+    },
+    {
+      "path": "tests/firmware_test.cpp",
+      "absolute": "C:\\Users\\nuamy\\Desktop\\self playing guitar 2\\tests\\firmware_test.cpp",
+      "lines": 353,
+      "bytes": 22969,
+      "sha256": "A9ABE8B353D4C670E3A05C00434770F4371158FA9C2F5F9227792CBAE23D6A84",
+      "symbols": [
+        {
+          "line": 24,
+          "signature": "uint32_t millis() { return uint32_t(testUs / 1000); }"
+        },
+        {
+          "line": 25,
+          "signature": "uint32_t micros() { return uint32_t(testUs); }"
+        },
+        {
+          "line": 26,
+          "signature": "void pinMode(int, int) {}"
+        },
+        {
+          "line": 27,
+          "signature": "int digitalRead(int pin) {"
+        },
+        {
+          "line": 31,
+          "signature": "void digitalWrite(int pin, int value) {"
+        },
+        {
+          "line": 51,
+          "signature": "void delayMicroseconds(uint32_t) {} // advancing is controlled by the deterministic timer below"
+        },
+        {
+          "line": 52,
+          "signature": "float testEncoderAngle() { return 100 + physicalPress * 360.0f / 1600 + encoderBias; }"
+        },
+        {
+          "line": 54,
+          "signature": "void command(const std::string& s) {"
+        },
+        {
+          "line": 59,
+          "signature": "void advance(uint32_t milliseconds) {"
+        },
+        {
+          "line": 67,
+          "signature": "void untilIdle(uint32_t timeout = 120000) {"
+        },
+        {
+          "line": 74,
+          "signature": "void ready() {"
+        },
+        {
+          "line": 82,
+          "signature": "void expectError(const std::string& c) {"
+        },
+        {
+          "line": 86,
+          "signature": "int main(int argc, char** argv) {"
+        }
+      ]
+    },
+    {
+      "path": "tests/fret_test.mjs",
+      "absolute": "C:\\Users\\nuamy\\Desktop\\self playing guitar 2\\tests\\fret_test.mjs",
+      "lines": 228,
+      "bytes": 14818,
+      "sha256": "B74BF9BEC4D7308D8C8533F64F264CD2AE74B76C788C05EBD7B3EAFC7E69065B",
+      "symbols": [
+        {
+          "line": 6,
+          "signature": "function random(){seed=(1664525*seed+1013904223)>>>0;return seed/4294967296-.5;}"
+        },
+        {
+          "line": 7,
+          "signature": "function waveform(hz,rate,kind='guitar'){"
+        },
+        {
+          "line": 45,
+          "signature": "function fixture(settings={}){"
+        },
+        {
+          "line": 161,
+          "signature": "async function waitFor(predicate){"
+        },
+        {
+          "line": 201,
+          "signature": "constructor(){this.state='running';this.sampleRate=48000;}"
+        },
+        {
+          "line": 202,
+          "signature": "async resume(){}"
+        },
+        {
+          "line": 203,
+          "signature": "createMediaStreamSource(){return{connect(target){connectedTo=target;},disconnect(){}};}"
+        },
+        {
+          "line": 204,
+          "signature": "createAnalyser(){return{fftSize:8192,getFloatTimeDomainData(data){data.set(waveform(196,48000));}};}"
+        },
+        {
+          "line": 205,
+          "signature": "async close(){contextClosed=true;this.state='closed';}"
+        },
+        {
+          "line": 208,
+          "signature": "async getUserMedia(c){constraints=c;return stream;},async enumerateDevices(){return[{kind:'audioinput',deviceId:'fake-mic',label:'Fake'}];}"
+        }
+      ]
+    },
+    {
+      "path": "tests/motion_test.cpp",
+      "absolute": "C:\\Users\\nuamy\\Desktop\\self playing guitar 2\\tests\\motion_test.cpp",
+      "lines": 30,
+      "bytes": 1428,
+      "sha256": "232EECC5524DB8624FE6F91B55E9F8B2973E06C3CCF61840434DF6E075EEDBF2",
+      "symbols": [
+        {
+          "line": 6,
+          "signature": "int main() {"
+        }
+      ]
+    },
+    {
+      "path": "tests/page_startup.mjs",
+      "absolute": "C:\\Users\\nuamy\\Desktop\\self playing guitar 2\\tests\\page_startup.mjs",
+      "lines": 115,
+      "bytes": 10422,
+      "sha256": "9BB670680AD8BDDEB0F0BC332D21BF9E64A71760B820EB26C5F9F6BC61665411",
+      "symbols": [
+        {
+          "line": 7,
+          "signature": "class Element{"
+        },
+        {
+          "line": 8,
+          "signature": "constructor(tag='div',id=''){this.tagName=tag;this.id=id;this.children=[];this.options=[];this.attrs={};this.dataset={};this.style={};this.hidden=false;this._text='';this._value='';this.className='';"
+        },
+        {
+          "line": 13,
+          "signature": "appendChild(el){this.children.push(el);return el;}append(...els){this.children.push(...els);}add(el){this.options.push(el);}"
+        },
+        {
+          "line": 14,
+          "signature": "setAttribute(k,v){this.attrs[k]=v;}removeAttribute(k){delete this.attrs[k];}"
+        },
+        {
+          "line": 15,
+          "signature": "querySelectorAll(){return[];}querySelector(s){if(s==='h2')return this.heading;return null;}"
+        }
+      ]
+    },
+    {
+      "path": "tests/press_defaults.mjs",
+      "absolute": "C:\\Users\\nuamy\\Desktop\\self playing guitar 2\\tests\\press_defaults.mjs",
+      "lines": 92,
+      "bytes": 5334,
+      "sha256": "1ED478FE05A5C02C08322346E9545766F6A586A807172BD44B8A3B2560768EB6",
+      "symbols": [
+        {
+          "line": 16,
+          "signature": "function fixture(options={}){"
+        }
+      ]
+    },
+    {
+      "path": "tests/servo_test.cpp",
+      "absolute": "C:\\Users\\nuamy\\Desktop\\self playing guitar 2\\tests\\servo_test.cpp",
+      "lines": 22,
+      "bytes": 1245,
+      "sha256": "2DBE0487B51900157BACBE2B38B72C2F30480A2F3EF891E7774DCBEED033E8C1",
+      "symbols": [
+        {
+          "line": 6,
+          "signature": "uint32_t millis(){return uint32_t(testUs/1000);}"
+        },
+        {
+          "line": 7,
+          "signature": "int main(){"
+        }
+      ]
+    },
+    {
+      "path": "tests/song_monitor.mjs",
+      "absolute": "C:\\Users\\nuamy\\Desktop\\self playing guitar 2\\tests\\song_monitor.mjs",
+      "lines": 85,
+      "bytes": 6406,
+      "sha256": "383A999A85CA7986BED2D1E0758006B84FECED84DF24971B58BF751CBB616E25",
+      "symbols": [
+        {
+          "line": 31,
+          "signature": "function fixture(settings={}){"
+        }
+      ]
+    },
+    {
+      "path": "tests/stubs/Arduino.h",
+      "absolute": "C:\\Users\\nuamy\\Desktop\\self playing guitar 2\\tests\\stubs\\Arduino.h",
+      "lines": 69,
+      "bytes": 2582,
+      "sha256": "B496F952A59071073DE876F532FEB191571A25CA46531BE30D03BDF12DCC8ADF",
+      "symbols": [
+        {
+          "line": 24,
+          "signature": "inline void portENTER_CRITICAL(portMUX_TYPE*) {}"
+        },
+        {
+          "line": 25,
+          "signature": "inline void portEXIT_CRITICAL(portMUX_TYPE*) {}"
+        },
+        {
+          "line": 26,
+          "signature": "inline void portENTER_CRITICAL_ISR(portMUX_TYPE*) {}"
+        },
+        {
+          "line": 27,
+          "signature": "inline void portEXIT_CRITICAL_ISR(portMUX_TYPE*) {}"
+        },
+        {
+          "line": 29,
+          "signature": "class String {"
+        },
+        {
+          "line": 33,
+          "signature": "String(const char* s): data(s ? s : \"\") {}"
+        },
+        {
+          "line": 34,
+          "signature": "String(std::string s): data(std::move(s)) {}"
+        },
+        {
+          "line": 36,
+          "signature": "String(float v, int places = 2) { char b[80]; std::snprintf(b, sizeof b, \"%.*f\", places, double(v)); data = b; }"
+        },
+        {
+          "line": 45,
+          "signature": "void setTxBufferSize(size_t value){txBufferSize=value;}"
+        },
+        {
+          "line": 46,
+          "signature": "void begin(int) {}"
+        },
+        {
+          "line": 47,
+          "signature": "int available() { return int(input.size()); }"
+        },
+        {
+          "line": 49,
+          "signature": "void println(const String& s) { output += s.c_str(); output += '\\n'; }"
+        },
+        {
+          "line": 50,
+          "signature": "void printf(const char* fmt, ...) {"
+        },
+        {
+          "line": 65,
+          "signature": "inline void timerAttachInterrupt(hw_timer_t*, void (*callback)()) { testTimer = callback; }"
+        },
+        {
+          "line": 66,
+          "signature": "inline void timerAlarm(hw_timer_t*, uint64_t, bool, uint64_t) {}"
+        },
+        {
+          "line": 67,
+          "signature": "inline bool ledcAttach(uint8_t, int, int) { return true; }"
+        },
+        {
+          "line": 69,
+          "signature": "inline void ledcWrite(uint8_t, uint32_t duty) { testLedcDuty = duty; ++testLedcWrites; }"
+        }
+      ]
+    },
+    {
+      "path": "tests/stubs/Preferences.h",
+      "absolute": "C:\\Users\\nuamy\\Desktop\\self playing guitar 2\\tests\\stubs\\Preferences.h",
+      "lines": 15,
+      "bytes": 691,
+      "sha256": "BDF3B390F53B3139B0EB11C45093F24F88859FF3C7F6DC993A6D8C3DF0866D89",
+      "symbols": [
+        {
+          "line": 4,
+          "signature": "class Preferences {"
+        },
+        {
+          "line": 9,
+          "signature": "bool begin(const char* s, bool) { space = s; return true; }"
+        },
+        {
+          "line": 10,
+          "signature": "void end() {}"
+        },
+        {
+          "line": 11,
+          "signature": "bool isKey(const char* k) { return storage[space].count(k); }"
+        },
+        {
+          "line": 12,
+          "signature": "float getFloat(const char* k, float fallback = 0) { return isKey(k) ? float(storage[space][k]) : fallback; }"
+        },
+        {
+          "line": 13,
+          "signature": "int32_t getLong(const char* k, int32_t fallback = 0) { return isKey(k) ? int32_t(storage[space][k]) : fallback; }"
+        }
+      ]
+    },
+    {
+      "path": "tests/stubs/Wire.h",
+      "absolute": "C:\\Users\\nuamy\\Desktop\\self playing guitar 2\\tests\\stubs\\Wire.h",
+      "lines": 19,
+      "bytes": 597,
+      "sha256": "462685A2CE6FAB56941738835063115D7FE4782F96A79AC99FAED8262B91C282",
+      "symbols": [
+        {
+          "line": 7,
+          "signature": "void begin(int, int) {}"
+        },
+        {
+          "line": 8,
+          "signature": "void setClock(int) {}"
+        },
+        {
+          "line": 9,
+          "signature": "void setTimeOut(int) {}"
+        },
+        {
+          "line": 10,
+          "signature": "void beginTransmission(int) {}"
+        },
+        {
+          "line": 11,
+          "signature": "void write(int) {}"
+        },
+        {
+          "line": 12,
+          "signature": "int endTransmission(bool) { return testEncoderOnline ? 0 : 1; }"
+        },
+        {
+          "line": 17,
+          "signature": "int read() { return index++ ? raw & 255 : raw >> 8; }"
+        }
+      ]
+    },
+    {
+      "path": "tests/verify.ps1",
+      "absolute": "C:\\Users\\nuamy\\Desktop\\self playing guitar 2\\tests\\verify.ps1",
+      "lines": 56,
+      "bytes": 3379,
+      "sha256": "1DB27812DF416F6E72557F697629625FBF49532EB53DABAC630CCCDD4C789A0D",
+      "symbols": []
+    },
+    {
+      "path": "tests/web_test.mjs",
+      "absolute": "C:\\Users\\nuamy\\Desktop\\self playing guitar 2\\tests\\web_test.mjs",
+      "lines": 99,
+      "bytes": 6412,
+      "sha256": "2191C6D48931F251770D25B071C95C9C50A6A93A86D33D1C7B80F94146023119",
+      "symbols": [
+        {
+          "line": 15,
+          "signature": "function node(id) {"
+        },
+        {
+          "line": 23,
+          "signature": "setInterval(){},document:{getElementById:node,activeElement:null,querySelectorAll(){return buttons;}},navigator:{}});"
+        },
+        {
+          "line": 28,
+          "signature": "function run(s){return vm.runInContext(s,context);}"
+        },
+        {
+          "line": 29,
+          "signature": "function line(s){context.reply=s;run('onLine(reply)');}"
+        }
+      ]
+    },
+    {
+      "path": "tools/guitar.ps1",
+      "absolute": "C:\\Users\\nuamy\\Desktop\\self playing guitar 2\\tools\\guitar.ps1",
+      "lines": 94,
+      "bytes": 5532,
+      "sha256": "25C9AE35BC3373C057DD94AFBE3F98B4DCA7577082A705819FA2A1C7D1B42F6B",
+      "symbols": [
+        {
+          "line": 34,
+          "signature": "function Invoke-GuitarCli([string[]]$Arguments){"
+        },
+        {
+          "line": 38,
+          "signature": "function Get-FirmwareSignature {"
+        },
+        {
+          "line": 47,
+          "signature": "function Build-Guitar {"
+        },
+        {
+          "line": 62,
+          "signature": "function Assert-FreshBuild {"
+        },
+        {
+          "line": 69,
+          "signature": "foreach($binary in $manifest.binaries){"
+        }
+      ]
+    },
+    {
+      "path": "web/fret_test.js",
+      "absolute": "C:\\Users\\nuamy\\Desktop\\self playing guitar 2\\web\\fret_test.js",
+      "lines": 576,
+      "bytes": 35906,
+      "sha256": "54F4D60BB62DA94E7008F28E7F87E799EBBBD96353BEEC974D33B76C58CE8678",
+      "symbols": [
+        {
+          "line": 28,
+          "signature": "function abortError(reason = 'Stopped') {"
+        },
+        {
+          "line": 31,
+          "signature": "function check(signal) { if (signal?.aborted) throw abortError(signal.reason?.message || signal.reason || 'Stopped'); }"
+        },
+        {
+          "line": 32,
+          "signature": "function sleep(ms, signal) {"
+        },
+        {
+          "line": 43,
+          "signature": "function detectPitch(input, sampleRate) {"
+        },
+        {
+          "line": 92,
+          "signature": "function assess(frames, expected, options = {}) {"
+        },
+        {
+          "line": 112,
+          "signature": "class OnsetDetector {"
+        },
+        {
+          "line": 113,
+          "signature": "constructor(){this.previous=0;this.floor=0.0005;this.lastTime=-Infinity;this.lastOnset=-Infinity;}"
+        },
+        {
+          "line": 114,
+          "signature": "push(rms,t){"
+        },
+        {
+          "line": 124,
+          "signature": "class Microphone {"
+        },
+        {
+          "line": 125,
+          "signature": "constructor(options = {}) {"
+        },
+        {
+          "line": 136,
+          "signature": "async enable(deviceId = '') {"
+        },
+        {
+          "line": 180,
+          "signature": "async devices() {"
+        },
+        {
+          "line": 184,
+          "signature": "async collect(ms, signal) {"
+        },
+        {
+          "line": 190,
+          "signature": "async close(cancelPending = true) {"
+        },
+        {
+          "line": 202,
+          "signature": "class Runner {"
+        },
+        {
+          "line": 203,
+          "signature": "constructor(options) {"
+        },
+        {
+          "line": 212,
+          "signature": "notify(message) { this.message = message; this.update(this); }"
+        },
+        {
+          "line": 213,
+          "signature": "onLine(line) {"
+        },
+        {
+          "line": 237,
+          "signature": "async request(command, match, signal, timeout = 4000) {"
+        },
+        {
+          "line": 259,
+          "signature": "async freshState(signal) {"
+        },
+        {
+          "line": 266,
+          "signature": "assertState(s) {"
+        },
+        {
+          "line": 270,
+          "signature": "async waitIdle(match, signal, timeout) {"
+        },
+        {
+          "line": 282,
+          "signature": "movementTimeout(mm, depth) {"
+        },
+        {
+          "line": 296,
+          "signature": "async heldWait(ms, signal) {"
+        },
+        {
+          "line": 305,
+          "signature": "async listen(expected, options, signal) {"
+        },
+        {
+          "line": 318,
+          "signature": "makeRow(fret, depth, expected) {"
+        },
+        {
+          "line": 324,
+          "signature": "finishRow(row, warning) {"
+        },
+        {
+          "line": 331,
+          "signature": "advance() {"
+        },
+        {
+          "line": 335,
+          "signature": "waitForContinue(nextFret, signal) {"
+        },
+        {
+          "line": 346,
+          "signature": "async release(signal) {"
+        },
+        {
+          "line": 352,
+          "signature": "cancel(reason = 'Stopped', sendStop = true) {"
+        },
+        {
+          "line": 358,
+          "signature": "async run(options) {"
+        },
+        {
+          "line": 450,
+          "signature": "function csv(report) {"
+        },
+        {
+          "line": 459,
+          "signature": "function attach(options) {"
+        },
+        {
+          "line": 471,
+          "signature": "function render(runner) {"
+        },
+        {
+          "line": 512,
+          "signature": "function refreshFrets() {"
+        },
+        {
+          "line": 518,
+          "signature": "async function enableMic() {"
+        },
+        {
+          "line": 554,
+          "signature": "function download(extension, data, type) {"
+        },
+        {
+          "line": 564,
+          "signature": "cancel(message, sendStop) {"
+        },
+        {
+          "line": 568,
+          "signature": "onLine(line) { runner.onLine(line); if (line === 'FEND') refreshFrets(); },"
+        },
+        {
+          "line": 569,
+          "signature": "async close() { ++startGeneration; runner.cancel('Page closed'); await mic.close(); }"
+        }
+      ]
+    },
+    {
+      "path": "web/guitar_control.html",
+      "absolute": "C:\\Users\\nuamy\\Desktop\\self playing guitar 2\\web\\guitar_control.html",
+      "lines": 821,
+      "bytes": 51624,
+      "sha256": "A1FA1AA165668ADDC72E43986E58AB89F947A600FF1943C25CBDAF15EA26D341",
+      "symbols": [
+        {
+          "line": 314,
+          "signature": "function log(t) {"
+        },
+        {
+          "line": 320,
+          "signature": "async function tx(cmd, owner = null) {"
+        },
+        {
+          "line": 334,
+          "signature": "function reqCfg()   { cfgRows = [];  tx('CFG'); }"
+        },
+        {
+          "line": 335,
+          "signature": "function reqFrets() { fretRows = []; tx('FRETS'); }"
+        },
+        {
+          "line": 336,
+          "signature": "function reqSongs() { songRows = []; tx('SONGS'); }"
+        },
+        {
+          "line": 339,
+          "signature": "function setConn(on) {"
+        },
+        {
+          "line": 354,
+          "signature": "async function toggleConnect() { if (connected) await disconnect(); else await connect(); }"
+        },
+        {
+          "line": 356,
+          "signature": "async function connect() {"
+        },
+        {
+          "line": 371,
+          "signature": "setTimeout(() => { if (connected) { reqCfg(); reqFrets(); reqSongs(); startPolling(); } }, 2000);"
+        },
+        {
+          "line": 374,
+          "signature": "async function readLoop() {"
+        },
+        {
+          "line": 391,
+          "signature": "async function disconnect() {"
+        },
+        {
+          "line": 405,
+          "signature": "function startPolling() { stopPolling(); pollTimer = setInterval(() => tx('STATE'), 400); }"
+        },
+        {
+          "line": 406,
+          "signature": "function stopPolling() { if (pollTimer) clearInterval(pollTimer); pollTimer = null; }"
+        },
+        {
+          "line": 408,
+          "signature": "function onLine(line) {"
+        },
+        {
+          "line": 455,
+          "signature": "function P(key) { const r = cfgList.find(r => r[0] === key); return r ? parseFloat(r[3]) : NaN; }"
+        },
+        {
+          "line": 462,
+          "signature": "function status(s) {"
+        },
+        {
+          "line": 496,
+          "signature": "function inputFocused(cls) {"
+        },
+        {
+          "line": 500,
+          "signature": "function refreshDump() { $('dump').value = cfgDump + fretDump; }"
+        },
+        {
+          "line": 503,
+          "signature": "function renderCfg() {"
+        },
+        {
+          "line": 535,
+          "signature": "function fixMm() {"
+        },
+        {
+          "line": 543,
+          "signature": "function renderFrets() {"
+        },
+        {
+          "line": 576,
+          "signature": "function suggestFrets() {"
+        },
+        {
+          "line": 619,
+          "signature": "function ropeMove(sign) {"
+        },
+        {
+          "line": 625,
+          "signature": "function captureTouch() {"
+        },
+        {
+          "line": 631,
+          "signature": "function pressSaveReady() {"
+        },
+        {
+          "line": 636,
+          "signature": "function updatePressSaveControls() {"
+        },
+        {
+          "line": 643,
+          "signature": "async function capturePress() {"
+        },
+        {
+          "line": 657,
+          "signature": "function renderFretPress() {"
+        },
+        {
+          "line": 685,
+          "signature": "function fpSelect() { $('fpAsk').hidden = true; fpDeg = NaN; fpPending = false; updatePressSaveControls(); }"
+        },
+        {
+          "line": 687,
+          "signature": "function fpShow() {"
+        },
+        {
+          "line": 694,
+          "signature": "async function fpGo() {"
+        },
+        {
+          "line": 705,
+          "signature": "function fpAdjust(sign) {"
+        },
+        {
+          "line": 715,
+          "signature": "function fpSave() {"
+        },
+        {
+          "line": 724,
+          "signature": "function fpNext() {"
+        },
+        {
+          "line": 732,
+          "signature": "function fillSongs() {"
+        },
+        {
+          "line": 741,
+          "signature": "function renderSong() {"
+        },
+        {
+          "line": 749,
+          "signature": "function rhythmReady(){"
+        },
+        {
+          "line": 754,
+          "signature": "function playSong(){if(rhythmReady())return tx('PLAY '+$('songSel').value+' '+$('bpm').value);return false;}"
+        },
+        {
+          "line": 755,
+          "signature": "function checkSongPlan(){if(rhythmReady())tx('PLAN '+$('songSel').value+' '+$('bpm').value);}"
+        },
+        {
+          "line": 758,
+          "signature": "function jogRow(id, m, vals, unit) {"
+        },
+        {
+          "line": 771,
+          "signature": "function showPage() {"
+        }
+      ]
+    },
+    {
+      "path": "web/press_defaults.js",
+      "absolute": "C:\\Users\\nuamy\\Desktop\\self playing guitar 2\\web\\press_defaults.js",
+      "lines": 133,
+      "bytes": 11526,
+      "sha256": "641202177047F2A7774FCFE232FAC5BB9F7723B38A430BCC17AD7F2C26F0D7F4",
+      "symbols": [
+        {
+          "line": 9,
+          "signature": "function snapshot(P,frets){return JSON.stringify({settings:KEYS.map(k=>[k,P(k)]),frets:frets.map(r=>r.slice(0,4))});}"
+        },
+        {
+          "line": 10,
+          "signature": "function profile(firstDeg,spoolMm,endMm,frets){"
+        },
+        {
+          "line": 23,
+          "signature": "class Calibrator extends api.Runner{"
+        },
+        {
+          "line": 24,
+          "signature": "constructor(options){super(options);this.blocked=options.blocked||(()=>false);this.preview=null;this.lastApply=null;this.message='Capture fret 1, calculate the estimates, then review and Apply.';}"
+        },
+        {
+          "line": 25,
+          "signature": "calculate(endMm){"
+        },
+        {
+          "line": 36,
+          "signature": "async operation(action){"
+        },
+        {
+          "line": 48,
+          "signature": "async captureFirst(){"
+        },
+        {
+          "line": 64,
+          "signature": "async apply(numbers=null){"
+        },
+        {
+          "line": 89,
+          "signature": "cancel(reason='Calibration saving stopped'){"
+        },
+        {
+          "line": 93,
+          "signature": "function attach(options){"
+        },
+        {
+          "line": 97,
+          "signature": "function rowsNow(){return profile(options.getConfig('pressDeg'),options.getConfig('spoolMm'),Number.parseFloat($('pdEnd').value),options.getFrets());}"
+        },
+        {
+          "line": 98,
+          "signature": "function render(){"
+        },
+        {
+          "line": 111,
+          "signature": "function refresh(){"
+        },
+        {
+          "line": 121,
+          "signature": "function calculate(){try{const p=runner.calculate(Number.parseFloat($('pdEnd').value));drop=p.firstDeg*Math.PI*p.spoolMm/360-p.endMm;try{root.localStorage?.setItem('guitar.pressEstimate.v1',JSON.strin"
+        },
+        {
+          "line": 129,
+          "signature": "estimate(n){try{const rows=rowsNow();return Number.isFinite(rows[0].previousDeg)&&Math.abs(rows[0].previousDeg-options.getConfig('pressDeg'))<=.11?rows[n-1]:null;}catch{return null;}},"
+        },
+        {
+          "line": 130,
+          "signature": "async applyOne(n){if(!calculate())return false;return runner.apply([n]);}};"
+        }
+      ]
+    },
+    {
+      "path": "web/song_monitor.js",
+      "absolute": "C:\\Users\\nuamy\\Desktop\\self playing guitar 2\\web\\song_monitor.js",
+      "lines": 210,
+      "bytes": 16687,
+      "sha256": "559E5909D3944F4AB935473A422B164FABFA7A6B27C99A6CD5CBD48EBF83C990",
+      "symbols": [
+        {
+          "line": 9,
+          "signature": "function alignOnsets(notes,onsets,lag){"
+        },
+        {
+          "line": 26,
+          "signature": "function analyse(report){"
+        },
+        {
+          "line": 61,
+          "signature": "function csv(report){"
+        },
+        {
+          "line": 68,
+          "signature": "class Monitor extends Runner{"
+        },
+        {
+          "line": 69,
+          "signature": "constructor(options){"
+        },
+        {
+          "line": 72,
+          "signature": "notify(message){this.status=this.message=message;this.update(this);}"
+        },
+        {
+          "line": 73,
+          "signature": "onFrame(frame){"
+        },
+        {
+          "line": 79,
+          "signature": "onLine(line){"
+        },
+        {
+          "line": 106,
+          "signature": "async start(song,bpm){"
+        },
+        {
+          "line": 143,
+          "signature": "finish(completed,message){"
+        },
+        {
+          "line": 149,
+          "signature": "cancel(reason='Stopped',sendStop=true){"
+        },
+        {
+          "line": 156,
+          "signature": "function attach(options){"
+        },
+        {
+          "line": 164,
+          "signature": "function render(m){"
+        },
+        {
+          "line": 178,
+          "signature": "async function enable(){"
+        },
+        {
+          "line": 198,
+          "signature": "function download(ext,data,type){const url=URL.createObjectURL(new Blob([data],{type})),a=document.createElement('a');a.href=url;a.download='guitar-song-timing-'+new Date().toISOString().replaceAll(':"
+        },
+        {
+          "line": 204,
+          "signature": "cancel(message,sendStop){++startGeneration;monitor.cancel(message,sendStop);if(busyMic)mic.close().catch(()=>{});},"
+        },
+        {
+          "line": 205,
+          "signature": "async close(){++startGeneration;monitor.cancel('Page closed');await mic.close();}"
+        }
+      ]
+    }
+  ]
+}

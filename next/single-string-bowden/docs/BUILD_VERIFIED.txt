@@ -1,0 +1,6 @@
+Current update: previous Home restored from before-linear-home-neutral-retry backup.
+Home move and command functions match backup exactly: quintic S-curve, acceleration cap 1000 mm/s2, slow final switch approach/release and previous preparation. Six-millimeter backoff and once-shifted fret data retained.
+Independent manual Pick, bounded I2C retry, detailed encoder faults, known-direction Neutral and 2-degree idle correction deadband remain.
+Native integrated controller tests passed with restored Home. ESP32 build passed: 457878 Flash bytes (34%), 65184 RAM bytes (19%). Published hashes verified.
+Physical fault remains unresolved: press encoder implausible_increment; I2C=0 magnet=0x67 attempts=1 read=315 us max-gap=22067 us. Max-gap is historical and not necessarily the triggering interval. Home rollback is not a proven fix for this fault.
+No hardware moved or firmware uploaded automatically.

@@ -1,0 +1,923 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One-string dual-encoder bench</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:620px;margin:0 auto;padding:0 12px 40px;background:#111;color:#eee}
+h2{font-size:1rem;margin:0 0 .5rem;color:#8ab4ff}
+h3{font-size:.9rem;margin:16px 0 0;color:#8ab4ff}
+.card{background:#1c1c1c;border-radius:10px;padding:12px;margin:12px 0}
+.row{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0;align-items:center}
+button{flex:1;min-width:52px;padding:12px 4px;font-size:.95rem;border:0;border-radius:8px;background:#2d6cdf;color:#fff;cursor:pointer}
+button.alt{background:#444} button.go{background:#1f9d55} button.stop{background:#d33}
+button:disabled{opacity:.4;cursor:default}
+#top{position:sticky;top:0;background:#111;padding:8px 0;z-index:5}
+#top button.stop{font-size:1.1rem;padding:16px}
+#status{font-size:.85rem;color:#bbb;margin-top:6px;line-height:1.5}
+#log{font-size:.85rem;margin-top:4px;min-height:1.2em;color:#7fdc9a} #log.err{color:#ff7b7b}
+label{display:block;font-size:.8rem;color:#bbb;margin-top:8px}
+input[type=number]{width:100%;padding:8px;font-size:1rem;border-radius:6px;border:0;box-sizing:border-box}
+textarea{width:100%;height:170px;font-size:.75rem;box-sizing:border-box}
+select{flex:3;min-width:0;padding:10px;font-size:1rem;border-radius:6px;border:0}
+small{color:#999}
+.en{font-size:.75rem;padding:2px 8px;border-radius:10px;margin-left:6px;background:#555;color:#fff}
+.en.on{background:#1f9d55} .en.off{background:#b45309}
+#conn{font-size:.85rem}
+table{width:100%;border-collapse:collapse;font-size:.85rem;margin-top:6px}
+td,th{padding:4px;text-align:right;border-bottom:1px solid #333} td:first-child,th:first-child{text-align:left}
+td button{padding:6px 8px;min-width:0}
+.big{font-size:1.3rem;padding:20px}
+#testLog{font-size:.8rem;color:#bbb;white-space:pre-wrap;max-height:200px;overflow:auto;margin-top:6px}
+.song{border-top:1px solid #333;padding-top:8px;margin-top:8px}
+.warn{color:#fbbf24}
+.jogs{display:flex;gap:6px;flex:1}
+:root{color-scheme:dark;--ink:#e9edf2;--muted:#afbac7;--edge:#354150;--accent:#8ce3cb}
+*{box-sizing:border-box}
+body{max-width:1080px;background:#10151b;color:var(--ink);padding:20px clamp(12px,3vw,32px) 50px;line-height:1.5;font-family:Inter,system-ui,sans-serif}
+h1{font-size:1.25rem;letter-spacing:-.035em;margin:0 0 12px}
+h2{font-size:1.65rem;letter-spacing:-.04em;color:var(--ink)}
+h3{color:var(--ink);font-size:1.03rem;margin:22px 0 6px}
+#top{background:#10151bf7;border-bottom:1px solid var(--edge);padding:6px 0}
+#top .row{display:inline-flex;margin-right:4px}
+#top button,#top button.stop{padding:8px 12px;font-size:.88rem}
+#status,#log{font-size:.8rem}
+.workspace{display:grid;grid-template-columns:165px minmax(0,1fr);gap:24px;align-items:start;margin-top:20px}
+nav{display:grid;gap:4px}
+nav a{color:var(--muted);text-decoration:none;padding:8px 12px;border-radius:6px}
+nav a:hover,nav a[aria-current=page]{color:var(--accent);background:#20352f}
+.card{min-width:0;background:#19212b;border:1px solid var(--edge);padding:clamp(14px,3vw,28px);border-radius:12px;margin:0;overflow-x:auto}
+.card[hidden]{display:none}
+button{font-weight:550;background:#34587f;padding:10px 12px}
+button.alt{background:#34404e}button.go{background:#226752}button.stop{background:#a43538}
+button:hover:enabled{filter:brightness(1.16)}
+small,label{color:var(--muted)}small{display:block;line-height:1.55}
+select,input[type=number],textarea{color:var(--ink);background:#101820;border:1px solid var(--edge);padding:8px;border-radius:6px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.rope-tools{padding:14px;background:#111b23;border:1px solid var(--edge);border-radius:8px;margin:14px 0}
+.rope-tools h3{margin-top:0}.rope-tools input{width:7em}
+#pressJog{display:grid;grid-template-columns:repeat(3,1fr)}
+@media(max-width:700px){.workspace{display:block;margin-top:10px}nav{display:flex;flex-wrap:wrap;gap:2px;margin-bottom:12px}nav a{padding:5px 8px;font-size:.85rem}#top{position:sticky}#status{max-height:5em;overflow:auto}.jogs{flex-wrap:wrap}}
+.press-live{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+.spool-panel{padding:12px;text-align:center;border:1px solid var(--edge);border-radius:8px;background:#111b23}
+.spool-panel strong,.spool-panel output{display:block}
+.spool-dial{position:relative;width:74px;aspect-ratio:1;margin:10px auto;border:2px solid #8291a1;border-radius:50%;background:radial-gradient(circle,#8291a1 0 3px,transparent 4px)}
+.spool-dial::after{content:'';position:absolute;left:50%;top:6px;width:4px;height:35%;border-radius:3px;background:var(--accent);transform:translateX(-50%) rotate(var(--angle,0deg));transform-origin:50% 125%}
+.spool-dial:empty::after{visibility:hidden}
+.press-readings{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:12px 0}
+.press-readings dt{color:var(--muted);font-size:.8rem}.press-readings dd{margin:0;font-variant-numeric:tabular-nums}
+#press details{border-top:1px solid var(--edge);margin-top:16px;padding-top:10px}
+#press summary{cursor:pointer;color:var(--accent)}
+#ropeTestResult{white-space:pre-line}
+.help-btn{margin-left:10px;width:26px;height:26px;border-radius:50%;border:1px solid var(--muted,#888);background:none;color:var(--muted,#888);font-weight:700;cursor:pointer;padding:0;font-size:.9rem;vertical-align:middle}
+.help-btn.on{background:#8ab4ff;color:#111;border-color:#8ab4ff}
+section:not(.show-help) .help{display:none!important}
+.press-live{display:none!important}
+.ft-table{min-width:610px}.ft-table td{font-variant-numeric:tabular-nums}.ft-pass td:last-child{color:#8ce3cb}.ft-fail td:last-child{color:#fbbf24}
+#ftStatus,#ftMicLive{margin:12px 0}#ftSettings{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:10px}#ftSettings label{margin:0}#ftSettings input,#ftSettings select{width:100%}
+.ft-current{padding:18px;border:1px solid var(--edge);border-radius:10px;background:#111b23;margin:18px 0}.ft-current h3{margin:0 0 12px}.ft-current-pass{border-color:#8ce3cb}.ft-current-fail{border-color:#fbbf24}.ft-readings{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:16px}.ft-readings dt{font-size:.8rem;color:var(--muted)}.ft-readings dd{margin:2px 0;font-size:1.2rem;font-variant-numeric:tabular-nums}#ftVerdict{font-weight:700;margin:12px 0}#ftContinue{font-size:1.1rem}#fret-test details{border-top:1px solid var(--edge);margin-top:20px;padding-top:12px}#fret-test summary{cursor:pointer;color:var(--accent)}
+#encoderAlert{padding:10px;border:2px solid #fbbf24;background:#44301c;color:#fff;border-radius:8px;margin:10px 0}#songPlan{padding:10px;background:#111b23;border-radius:8px;margin:10px 0}#smMeter{width:100%;height:16px}#smStatus,#smInput,#smSummary{margin:10px 0}.sm-table{min-width:800px}#song details{border-top:1px solid var(--edge);margin-top:18px;padding-top:12px}
+</style></head><body>
+
+<h1>One-string dual-encoder bench</h1>
+<section class="card" style="margin-bottom:16px"><h2>Separate test firmware</h2><p id="benchIdentity" role="status">Connect the dedicated one-string bench sketch. Movement stays blocked until firmware identity and fresh state are verified.</p><p id="benchSlide">Slide encoder: unavailable</p><p id="benchPress">Press encoder: unavailable</p><p>Moving raw error includes sampling delay. Settled error appears only when the firmware provides a stopped comparison. Shaft sensors do not directly measure belt, rope, carriage or finger force.</p><button id="benchDownload" class="alt" onclick="downloadBenchDiagnostics()">Download received diagnostics</button></section>
+<div id="top">
+ <div class="row">
+  <button id="btnConnect" class="go" onclick="toggleConnect()">Connect USB</button>
+  <button class="stop" onclick="tx('STOP')">STOP</button>
+ </div>
+ <div class="row">
+  <button class="alt" onclick="tx('ENALL 1')">All motors on</button>
+  <button class="alt" onclick="tx('ENALL 0')">All motors off</button>
+ </div>
+ <div id="status">Not connected. Close the Arduino Serial Monitor, plug in the USB cable, press Connect USB.</div>
+ <div id="log"></div>
+ <div id="encoderAlert" role="alert" hidden></div>
+</div>
+<div class="workspace"><nav aria-label="Controls"><a href="#slide">Slide</a><a href="#press">Press</a><a href="#fret-press">Press per fret</a><a href="#fret-test">Fret sound test</a><a href="#pick">Pick</a><a href="#motion-tests">Movement tests</a><a href="#song">Song</a><a href="#settings">Settings</a></nav><main>
+
+<section hidden class="card" id="slide"><h2>1. Slide <span class="en" id="en0">?</span></h2>
+ <div class="row">
+  <button class="alt" onclick="tx('EN 0 1')">Motor on</button>
+  <button class="alt" onclick="tx('EN 0 0')">Motor off</button>
+  <button class="go" onclick="tx('HOME')">Home</button>
+ </div>
+ <small>Distances are in mm from home (the limit switch). Home drives slowly onto the switch, backs off 3 mm, and calls
+ that spot 0 mm. After Home, set the rope on the Press page.</small>
+ <label for="gotoMm">Go to position: mm from home (0 = home, max = far limit <span id="gotoMax">?</span> mm)</label>
+ <div class="row">
+  <input type="number" id="gotoMm" value="0" min="0" step="0.1" style="flex:1;font-size:1.2rem"
+   onkeydown="if (event.key === 'Enter') tx('GOTO ' + this.value)">
+  <button class="go" onclick="tx('GOTO ' + $('gotoMm').value)">Go</button>
+ </div>
+ <small>Now at <b id="gotoNow">?</b> mm. The finger lifts first, then the slide and the rope move together on one smooth
+ S-curve: the rope pays out exactly what the slide travels.</small>
+ <div class="row" id="slideJog"></div>
+
+ <label>Fret positions: distance from home in mm. Go to the spot just behind a fret, then press Save here (or type the
+ distance). Stars are used by Twinkle and Happy Birthday.</label>
+ <div id="fretTable"></div>
+
+ <h3>Suggest fret positions</h3>
+ <small>Frets are not evenly spaced: each one sits at 647.7 &times; (1 &minus; 2<sup>&minus;fret/12</sup>) mm from the nut.
+ Measure two frets far apart carefully (Save here), type their numbers, and the page works out where home is and
+ suggests every other fret. Nothing changes until you press Use.</small>
+ <div class="row">
+  <input type="text" id="fitFrets" value="2 12" style="flex:1;padding:8px;font-size:1rem;border-radius:6px;border:0" title="fret numbers to fit from">
+  <button class="alt" onclick="suggestFrets()">Suggest from these frets</button>
+ </div>
+ <small id="fitInfo"></small>
+ <div id="fitTable"></div>
+
+ <h3>Travel and distance check</h3>
+ <div class="row">
+  <button class="alt" onclick="tx('FARLIMIT'); setTimeout(reqCfg, 300)">Set far limit here</button>
+ </div>
+ <small>Go to the far end of the rail (stop a little short of the end), then press this.</small>
+ <label>Is a distance right? Move away, measure the real distance with a ruler, type it, then press Fix.</label>
+ <div class="row">
+  <input type="number" id="calCmd" value="100" step="any" style="flex:1" title="distance to move (mm)">
+  <button class="alt" onclick="tx('JOG 0 ' + $('calCmd').value)">Move away this many mm</button>
+ </div>
+ <div class="row">
+  <input type="number" id="calMeas" placeholder="measured (mm)" step="any" style="flex:1">
+  <button class="alt" onclick="fixMm()">Fix mm per turn</button>
+ </div>
+ <small id="calInfo"></small>
+</section>
+
+<section hidden class="card" id="press"><h2>2. Press (rope) <span class="en" id="en1">?</span></h2>
+ <div class="row">
+  <button class="alt" onclick="tx('EN 1 1')">Motor on</button>
+  <button class="alt" onclick="tx('EN 1 0')">Motor off</button>
+ </div>
+ <small><b>Every start:</b> 1. Home (Slide page). 2. Wind or Unwind until the rope is just taut with the finger up:
+ not loose, not pressing. 3. Set neutral. From then on the rope follows the slide by itself, and the encoder on the press
+ shaft checks the spool whenever the finger is up and corrects it.</small>
+ <label for="ropeMm">Rope: wind (pull finger down) or unwind (let it up) this many mm</label>
+ <div class="row">
+  <input type="number" id="ropeMm" value="1" min="0" step="0.1" style="flex:1;font-size:1.2rem">
+  <button class="alt" onclick="ropeMove(1)">Wind</button>
+  <button class="alt" onclick="ropeMove(-1)">Unwind</button>
+ </div>
+ <small>Winding here sets the tension: it does not lose neutral.</small>
+ <div class="row"><button class="go" onclick="tx('NEUTRAL')">Set neutral tension here</button></div>
+ <div class="row"><button class="go" onclick="tx('PRESS 1')">Press</button><button onclick="tx('PRESS 2')">Touch</button><button onclick="tx('PRESS 0')">Release</button></div>
+ <div class="row"><button id="savePress" class="go" onclick="capturePress()" disabled>Save current as press</button><button class="alt" onclick="captureTouch()">Save current depth as Touch</button></div>
+ <p>At fret 1, save the completed press depth as the reference. Use Press per fret → Calculate defaults → Apply to assign estimates to the other frets.</p>
+ <small>Press uses the depth of the fret the slide is at (Press per fret page), or the default depth.</small>
+ <small>Touch rests lightly on the string without fretting it. Set its depth by hand, then save. The carriage fully lifts before moving between frets.</small>
+ <small id="pressInfo"></small>
+</section>
+
+<section hidden class="card" id="fret-press"><h2>3. Press per fret</h2>
+ <small>Each fret gets its own press depth. Home and Set neutral first, and save the fret positions. Pick a fret and
+ press Go and press: the slide goes there and the finger presses to the fret's depth. Look (and Pluck to listen): is
+ the string pressed fully onto the fret? If not, Wind more. If it presses too hard, Unwind. When it is right, Save current as press for this fret.
+ Then Next fret.</small>
+ <div class="row">
+  <select id="fpFret" onchange="fpSelect()"></select>
+  <button class="go" onclick="fpGo()">Go and press</button>
+  <button onclick="tx('PRESS 0')">Lift</button>
+ </div>
+ <div class="row"><button id="fpSaveCurrent" class="go" onclick="fpSave()" disabled>Save current as press for this fret</button></div>
+ <div id="fpAsk" class="rope-tools" hidden>
+  <h3 id="fpQ">Is the string pressed fully onto the fret?</h3>
+  <div>Depth now: <b id="fpDeg">?</b>&deg; (<span id="fpRope">?</span> mm of rope beyond neutral)</div>
+  <div class="row">
+   <button class="alt" onclick="tx('PLUCK')">Pluck to listen</button>
+  </div>
+  <label for="fpStep">Change by this many mm of rope</label>
+  <div class="row">
+   <input type="number" id="fpStep" value="0.5" min="0" step="0.1" style="flex:1">
+   <button class="alt" onclick="fpAdjust(1)">Not enough: wind</button>
+   <button class="alt" onclick="fpAdjust(-1)">Too much: unwind</button>
+  </div>
+  <div class="row"><button onclick="fpNext()">Next fret</button></div>
+ </div>
+ <small id="fpInfo"></small>
+ <details open><summary>Calculate defaults from fret 1</summary>
+ <p>Calibrate fret 1 with Go and press, Wind/Unwind, and Pluck. Save current as default, then calculate and review the estimates below.</p>
+ <div id="pdReference"></div>
+ <label for="pdEnd">Estimated fret-12 rope length beyond neutral (mm)</label><input id="pdEnd" type="number" min="0.1" step="0.1">
+ <p>The starting reduction is 6.9 mm: your approximate 35.7 mm first-fret measurement and 28.8 mm at fret 12 in the photo. The estimate decreases evenly across frets. Adjust the fret-12 target as you collect better measurements. For example, 35 → 28 mm gives 0.636 mm less per fret.</p>
+ <div class="row"><button id="pdCalculate" class="alt">Calculate defaults</button><button id="pdApply" class="go" disabled>Apply to all 12 frets</button><button id="pdExport" class="alt" disabled>Download calibration data</button></div>
+ <div id="pdStatus" role="status" aria-live="polite">Capture fret 1, then calculate and review before Apply.</div>
+ <p>Apply replaces all 12 saved press depths without moving the motors. Use default on one row applies just that estimate. Manual Save at other frets keeps your individual corrections. These are estimates to test by ear.</p>
+ <div id="pdPreview" style="overflow-x:auto"></div>
+ </details>
+ <div id="fpTable"></div>
+</section>
+
+<section hidden class="card" id="fret-test"><h2>Fret sound test</h2>
+ <p><b>Open string: E4 · 329.63 Hz</b><br>Scale length: 647.7 mm · frets 1–12</p>
+ <p>Press Start. The guitar moves to fret 1, presses at its saved depth, strums, and shows the pitch difference. Press Continue when you are ready for the next fret.</p>
+ <div class="row"><button id="ftStart" class="go">Start</button><button id="ftContinue" class="go" disabled>Continue</button><button id="ftStop" class="stop" disabled>Stop</button></div>
+ <div id="ftStatus" role="status" aria-live="polite">Connect USB, Home and Set Neutral first. Start enables the microphone if needed.</div>
+ <div class="ft-current" id="ftCurrent" hidden>
+  <h3 id="ftCurrentTitle">Fret 1 · F4</h3>
+  <dl class="ft-readings"><div><dt>Expected</dt><dd id="ftExpected">349.23 Hz</dd></div><div><dt>Microphone heard</dt><dd id="ftHeard">—</dd></div><div><dt>Difference</dt><dd id="ftDifference">—</dd></div></dl>
+  <div id="ftVerdict" aria-live="polite">—</div><small id="ftDepthLine"></small>
+ </div>
+ <p>The finger releases after each result. Nothing moves to the next fret until Continue. Your saved positions and depths stay unchanged.</p>
+ <div class="row"><button id="ftCsv" class="alt" disabled>Download results CSV</button><button id="ftJson" class="alt" disabled>Download results + encoder samples</button></div>
+ <table class="ft-table"><thead><tr><th>Fret</th><th>Note</th><th>Expected Hz</th><th>Heard Hz</th><th>Difference Hz</th><th>Cents</th><th>Result</th></tr></thead><tbody id="ftRows"></tbody></table>
+ <details><summary>Microphone and test options</summary>
+ <div class="row"><select id="ftDevice" aria-label="Microphone"><option value="">System default microphone</option></select><button id="ftMic" class="alt">Enable microphone</button><button id="ftMicOff" class="alt">Microphone off</button></div>
+ <div id="ftMicLive" role="status">Microphone off. Place it near the string and keep other sounds quiet.</div>
+ <div id="ftSettings">
+  <label>Pitch tolerance (cents)<input id="ftTolerance" type="number" min="1" max="100" step="1" value="20"></label>
+  <label>Listening time per fret (seconds)<input id="ftListen" type="number" min="0.5" max="5" step="0.1" value="1.2"></label>
+  <label>Encoder warning level (degrees)<input id="ftEncoderWarning" type="number" min="0.1" max="90" step="0.1" value="2"></label>
+ </div>
+ <p id="ftSavedCount"></p><p>Keep this tab visible during the test. The microphone is analyzed locally. A pitch pass does not establish that a note is free of buzz.</p>
+ </details>
+ <details><summary>Encoder diagnostics</summary>
+ <table><thead><tr><th>Fret</th><th>Peak press error*</th><th>Held error*</th><th>Encoder</th></tr></thead><tbody id="ftEncoderRows"></tbody></table>
+ <p>*Encoder error is commanded minus measured shaft angle. Peak error is sampled about every 80 ms during the press; held error is the median while settled/listening. Short transients may be missed. Resistance can produce shaft lag, but this is not a contact or force sensor, and it does not prove that a fret sounds correct.</p>
+ <p>Quiet/unstable/clipped input is reported without guessing. Downloads contain results and encoder samples, not audio recordings.</p>
+ </details>
+</section>
+
+<section hidden class="card" id="pick"><h2>4. Pick (servo) <span class="en" id="en2">?</span></h2>
+ <div class="row">
+  <button class="alt" onclick="tx('EN 2 1')">Servo on</button>
+  <button class="alt" onclick="tx('EN 2 0')">Servo off (arm turns by hand)</button>
+ </div>
+ <div class="row"><button class="go" onclick="tx('PLUCK')">Pluck</button></div>
+ <div class="row" id="pickJog"></div>
+ <small>Servo degrees. Jog the arm until the pick is just clear of the string on one side and press Save position 1
+ (it rests there). Jog it across the string until it is just clear on the other side and press Save position 2.
+ Each Pluck swings to the other position, so the pick crosses the string once. A small swing (15 to 25 degrees)
+ plucks fastest.</small>
+ <div class="row">
+  <button class="alt" onclick="tx('PICKPOS 1'); setTimeout(reqCfg, 300)">Save position 1 (rest)</button>
+  <button class="alt" onclick="tx('PICKPOS 2'); setTimeout(reqCfg, 300)">Save position 2</button>
+ </div>
+ <small>Servo now: <b id="pickNow">?</b>&deg;.</small>
+</section>
+
+<section hidden class="card" id="song"><h2>5. Song</h2>
+ <div class="row"><select id="songSel" onchange="renderSong()"></select></div>
+ <label for="bpm">Target tempo (beats per minute)</label>
+ <div class="row">
+  <input type="number" id="bpm" value="100" min="10" step="1" style="flex:1">
+  <button class="go" onclick="playSong()">Play</button>
+ </div>
+ <small id="songInfo">Connect to load the song list.</small>
+ <div class="row"><button class="alt" onclick="checkSongPlan()">Check timing plan</button><select id="songSpeed" aria-label="Song movement speed" onchange="tx('SET songSpeedPct ' + this.value); reqCfg()"><option value="100">1× saved movement limits</option><option value="150">1.5× movement limits</option><option value="200" selected>2× movement limits</option></select></div>
+ <label for="songSpacing">Note spacing</label><select id="songSpacing" onchange="tx('SET songSpacing ' + this.value);reqCfg()"><option value="1" selected>Adaptive — extend only difficult changes</option><option value="0">Strict rhythm — keep the score, lower BPM if needed</option></select>
+ <div id="songPlan">Adaptive spacing keeps the target base tempo and plans extra gaps where the mechanism needs them. Strict rhythm keeps the original proportions.</div>
+ <p>Lift → move with rope following → press → settle → pluck. During open notes the released carriage can move ahead. Saved press depths stay unchanged.</p>
+ <details><summary>Smoothness and note hold</summary>
+ <label for="songProfile">Movement shape</label><select id="songProfile" onchange="tx('SET songProfile ' + this.value);reqCfg()"><option value="1">Smooth cruise — ramp, cruise, ramp</option><option value="0">Original quintic S-curve</option></select>
+ <label for="songRamp">Acceleration-ramp time (ms; larger is gentler)</label><input id="songRamp" type="number" min="20" max="250" value="80" onchange="tx('SET songRampMs ' + this.value);reqCfg()">
+ <label for="songGate">Fretted-note hold target (%; 100 = connected, 50 = detached)</label><input id="songGate" type="number" min="10" max="100" value="100" onchange="tx('SET songGatePct ' + this.value);reqCfg()">
+ <p>Note values set the time to the next note; hold controls when release starts. Connected repeated notes stay pressed. Detached notes may need extra release/press time. Releasing does not guarantee silence; open strings decay naturally. The planner shortens holds when movement needs the time; the servo must finish its swing first.</p>
+ </details>
+ <details><summary>Encoder tolerance during songs</summary>
+ <label for="songEncDeg">Allowed shaft error while moving (degrees)</label><input id="songEncDeg" type="number" min="20" max="90" step="1" value="60" onchange="tx('SET encMoveDeg ' + this.value);reqCfg()">
+ <label for="songEncMs">Stop if the moving error exceeds that limit for this long (ms)</label><input id="songEncMs" type="number" min="20" max="500" step="1" value="100" onchange="tx('SET encMoveMs ' + this.value);reqCfg()">
+ <p id="encVersionInfo">Upload the updated firmware to enable separate moving-error settings.</p>
+ <p>10°, 20°, and 30° are warning bands. The default moving limit is 60° for 100 ms; 90° is an emergency stop after 20 ms. Before sliding, the released shaft must be within 10°; before plucking, within 20°. Playback does not correct the shaft position. A position fault requires inspecting the finger and setting neutral again.</p>
+ </details>
+ <small id="songNow"></small>
+ <details open><summary>Microphone timing data</summary>
+ <div class="row"><select id="smDevice" aria-label="Playback microphone"><option value="">System default microphone</option></select><button id="smEnable" class="alt">Enable microphone</button><button id="smOff" class="alt">Microphone off</button></div>
+ <meter id="smMeter" min="0" max="1" value="0" aria-label="Microphone input level"></meter>
+ <div id="smInput">Microphone off. Enable it and check that the meter responds to sound.</div>
+ <div class="row"><button id="smPlay" class="go">Play &amp; listen</button><button id="smCsv" class="alt" disabled>Timing CSV</button><button id="smJson" class="alt" disabled>All timing data</button></div>
+ <div id="smStatus" role="status" aria-live="polite">Connect USB, then Play &amp; listen.</div><div id="smSummary"></div>
+ <div style="overflow-x:auto"><table class="sm-table"><thead><tr><th>Note</th><th>Fret</th><th>Board late ms</th><th>Ready margin ms</th><th>Planned gap after ms</th><th>Hold target ms</th><th>Sound delay ms*</th><th>Sound variation ms*</th><th>Encoder peak °</th><th>Result</th></tr></thead><tbody id="smRows"></tbody></table></div>
+ <p>Board lateness is measured against the planned performance clock, including adaptive gaps. Planned gaps alter the score's rhythm. *Sound timing is an estimate: command-to-sound delay includes servo travel and microphone/browser latency. Sound variation is relative to the run's median. No clear onset means timing could not be determined. Keep this tab visible; microphone data stays local.</p>
+ </details>
+</section>
+
+
+<section hidden class="card" id="motion-tests"><h2>Movement tests</h2>
+ <p>1. Slider + rope following, with the finger released. 2. Loaded tapping at frets 1, 5 and 12. No microphone or picking servo is used.</p>
+ <p>These are your last completed separate-test settings, without an extra 70% reduction. Edit them to test faster limits. Changes stay temporary until both tests pass and you press Apply. Tests use the same motion shape and ramp settings as songs.</p>
+ <label>Slider speed (mm/s)</label><input id="mtSlideSpeed" type="number" min="1" max="5000" value="1000">
+ <label>Slider acceleration (mm/s²)</label><input id="mtSlideAccel" type="number" min="10" max="100000" value="5712.2">
+ <label>Spool/press shaft speed (°/s)</label><input id="mtPressSpeed" type="number" min="1" max="10000" value="864">
+ <label>Spool/press shaft acceleration (°/s²)</label><input id="mtPressAccel" type="number" min="10" max="200000" value="2000">
+ <div class="row"><button id="mtSaved" class="alt">Use applied limits</button><button id="mtFaster" class="alt">Test speeds +20%</button><button id="mtAcceleration" class="alt">Test acceleration +30%</button></div>
+ <p id="mtPreview"></p>
+ <details><summary>Repetitions and error tolerances</summary>
+ <label>Travel rounds</label><input id="mtRounds" type="number" min="1" max="10" value="1">
+ <label>Press/release cycles at each fret</label><input id="mtPressReps" type="number" min="1" max="20" value="3">
+ <label>Hold after each action (ms)</label><input id="mtHold" type="number" min="50" max="2000" value="150">
+ <label>Settled spool error tolerance (°)</label><input id="mtEncoderTolerance" type="number" min="0.5" max="30" step="0.1" value="3.6">
+ <label>Slider settled shaft-error tolerance (mm)</label><input id="mtSlideTolerance" type="number" min="0.1" max="20" step="0.1" value="1">
+ <label>Slider home-return error tolerance (mm)</label><input id="mtHomeTolerance" type="number" min="0.05" max="20" step="0.05" value="2">
+ </details>
+ <div class="row"><button id="mtTravel" class="go">1. Test slider + spool</button><button id="mtLoaded" class="go">2. Test loaded pressing</button><button id="mtStop" class="stop" disabled>Stop test</button></div>
+ <p id="mtStatus" role="status"></p><p id="mtSummary"></p>
+ <p>Both shaft encoders must have valid references. Each completed action requests fresh stopped evidence from the dedicated bench firmware; unknown settled errors cannot pass. The home switch adds a separate return check. Shaft agreement cannot establish belt/rope accuracy or finger force. Peak/raw moving error includes sampling delay.</p>
+ <div style="overflow:auto"><table><thead><tr><th>Action</th><th>Fret</th><th>Board motion time</th><th>Peak spool error</th><th>Settled press °</th><th>Settled slide mm</th><th>Result</th></tr></thead><tbody id="mtRows"></tbody></table></div>
+ <div class="row"><button id="mtApply" class="go" disabled>Apply passed limits to songs</button><button id="mtDownload" class="alt" disabled>Download results</button></div>
+ <p>Apply saves the tested limits and selects 100% song movement speed. It does not change fret positions, press depths or pick endpoints. Short moves may finish before reaching the selected top speed.</p>
+</section>
+
+<section hidden class="card" id="settings"><h2>Settings</h2>
+ <small>Saved in the separate bench storage on the ESP32. Change a value and leave the field (Tab or click elsewhere) to save it. The speeds are the
+ top speeds in the middle of each S-curve: every move starts and ends gently whatever you set.</small>
+ <p>Set and test motion limits in Movement tests. Songs use the applied limits, with the slider and spool matched to the slower axis. There is no automatic 70% reduction.</p>
+ <button id="matchedApply" onclick="location.hash='motion-tests'">Open movement tests</button>
+ <p id="matchedMotion">Connect USB to calculate compatible movement limits.</p>
+ <div id="cfg"></div>
+ <label>Copy this into docs/hardware-notes.md</label><textarea id="dump" readonly></textarea>
+</section></main></div>
+
+<script src="bench.js"></script>
+<script src="fret_test.js"></script>
+<script src="song_monitor.js"></script>
+<script src="press_defaults.js"></script>
+<script src="motion_tests.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const USED = [2, 4, 5, 7, 9, 10, 12];  // frets Twinkle and Happy Birthday use
+const SCALE = 647.7;                     // nut to saddle, mm
+let port = null, writer = null, reader = null;
+let readClosed = null, writeClosed = null, pollTimer = null, connected = false;
+let cfgRows = [], cfgList = [], fretRows = [], fretList = [], songRows = [], songList = [];
+let cfgDump = '', fretDump = '', lastS = null;
+let fretTest = null;
+let songMonitor = null;
+let pressDefaults = null;
+let motionTests = null;
+let benchTimer = null, lastStateSentAt = -Infinity;
+const benchGate = new GuitarBench.Gate({onInvalidate:reason=>{
+  lastS=null;fpPending=false;
+  for(const runner of [fretTest,songMonitor,pressDefaults,motionTests])if(runner?.running)runner.cancel(reason,false);
+  motionTests?.runner?.passes.clear();
+}});
+function benchRender(){
+  const b=benchGate.identity;
+  if(b&&(!b.slideEncoder?.referenceValid||!b.pressEncoder?.referenceValid))motionTests?.runner?.passes.clear();
+  $('benchIdentity').textContent=b?'Bench '+b.bootId+' · reset '+String(b.resetReason||'unreported')+' · '+(benchGate.fresh()?'current state verified':benchGate.reason+' Movement blocked until fresh identity/state.') : benchGate.reason;
+  $('benchSlide').textContent=GuitarBench.encoderText(b?.slideEncoder,'Slide');
+  $('benchPress').textContent=GuitarBench.encoderText(b?.pressEncoder,'Press');
+}
+function benchState(){return benchGate.fresh()?benchGate.identity:null;}
+function downloadBenchDiagnostics(){const report={...benchGate.report(),settings:cfgList,frets:fretList,lastState:lastS};const url=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='one-string-bench-diagnostics.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+function startBenchPolling(){if(benchTimer)clearInterval(benchTimer);benchTimer=setInterval(()=>{if(connected){tx('BENCH');benchRender();}},400);}
+function stopBenchPolling(){if(benchTimer)clearInterval(benchTimer);benchTimer=null;}
+
+function log(t) {
+  const l = $('log');
+  l.textContent = t;
+  l.className = t.startsWith('ERR') ? 'err' : '';
+}
+
+async function tx(cmd, owner = null) {
+  if(!benchGate.allows(cmd)){log('ERR bench identity/state is not verified or is stale. Wait for fresh diagnostics; no command was sent.');return false;}
+  const benchGeneration=benchGate.generation;
+  const active=fretTest?.running?fretTest:songMonitor?.running?songMonitor:pressDefaults?.running?pressDefaults:motionTests?.running?motionTests:null;
+  if (active) {
+    if (/^(STOP|ENALL\s+0|EN\s+[012]\s+0)$/.test(cmd.trim().toUpperCase())) {
+      if (owner !== active) active.cancel('Stop or motor-off pressed', false);
+    }
+    else if (owner !== active && !/^(BENCH|BENCHTRACE(?:\s+[0-9]+)?|STATE|CFG|FRETS|SONGS|PING)$/.test(cmd.trim().toUpperCase())) {
+      log('ERR a test or calibration save is running: Stop before using other controls'); return false;
+    }
+  }
+  if (!writer) { log('ERR not connected, press Connect USB'); return false; }
+  try {
+    if(cmd.trim().toUpperCase()==='STATE'){
+      while(performance.now()-lastStateSentAt<400)await new Promise(resolve=>setTimeout(resolve,Math.max(1,400-(performance.now()-lastStateSentAt))));
+      if(benchGeneration!==benchGate.generation||!connected)return false;
+      lastStateSentAt=performance.now();
+    }
+    const wireCommand=benchGate.encode(cmd);if(wireCommand===null)return false;
+    benchGate.record({type:'command',command:String(cmd),bootId:benchGate.identity?.bootId||null});
+    await writer.write(wireCommand + '\n'); return true;
+  }
+  catch (e) { log('ERR USB write failed: ' + e.message); return false; }
+}
+function reqCfg()   { cfgRows = [];  tx('CFG'); }
+function reqFrets() { fretRows = []; tx('FRETS'); }
+function reqSongs() { songRows = []; tx('SONGS'); }
+
+// ---- USB connection ----
+function setConn(on) {
+  connected = on;
+  $('btnConnect').textContent = on ? 'Disconnect' : 'Connect USB';
+  $('btnConnect').className = on ? 'alt' : 'go';
+  if (!on) {
+    stopBenchPolling();benchGate.invalidate('USB disconnected; bench identity and references must be verified again.');benchRender();
+    lastS=null;
+    if (fretTest) fretTest.cancel('USB disconnected', false);
+    if (songMonitor) songMonitor.cancel('USB disconnected', false);
+    if (pressDefaults) pressDefaults.cancel('USB disconnected');
+    if(motionTests)motionTests.cancel('USB disconnected',false);
+    $('status').textContent = 'Not connected. Close the Arduino Serial Monitor, plug in the USB cable, press Connect USB.';
+    [0, 1, 2].forEach(m => { $('en' + m).textContent = '?'; $('en' + m).className = 'en'; });
+  }
+  updatePressSaveControls();renderMatchedMotion();
+}
+
+async function toggleConnect() { if (connected) await disconnect(); else await connect(); }
+
+async function connect() {
+  if (!('serial' in navigator)) { log('ERR Web Serial needs Chrome or Edge on a computer'); return; }
+  try {
+    port = await navigator.serial.requestPort();
+    await port.open({ baudRate: 115200 });
+  } catch (e) { log('ERR ' + e.message); port = null; return; }
+  const dec = new TextDecoderStream();
+  readClosed = port.readable.pipeTo(dec.writable).catch(() => {});
+  reader = dec.readable.getReader();
+  const enc = new TextEncoderStream();
+  writeClosed = enc.readable.pipeTo(port.writable).catch(() => {});
+  writer = enc.writable.getWriter();
+  setConn(true);
+  log('Connected. The ESP32 restarts when the port opens, wait a moment...');
+  readLoop();
+  startBenchPolling();tx('BENCH');
+}
+
+async function readLoop() {
+  let buf = '';
+  try {
+    while (true) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      buf += value;
+      let i;
+      while ((i = buf.indexOf('\n')) >= 0) {
+        onLine(buf.slice(0, i).replace(/\r$/, ''));
+        buf = buf.slice(i + 1);
+      }
+    }
+  } catch (e) { /* port unplugged */ }
+  if (connected) { stopPolling(); setConn(false); log('ERR USB connection lost'); }
+}
+
+async function disconnect() {
+  stopPolling();
+  await tx('STOP');
+  connected = false;
+  try { await reader.cancel(); } catch (e) {}
+  try { await readClosed; } catch (e) {}
+  try { await writer.close(); } catch (e) {}
+  try { await writeClosed; } catch (e) {}
+  try { await port.close(); } catch (e) {}
+  port = writer = reader = null;
+  setConn(false);
+  log('Disconnected');
+}
+
+function startPolling() { stopPolling(); pollTimer = setInterval(() => {if(![fretTest,songMonitor,pressDefaults,motionTests].some(r=>r?.running))tx('STATE');}, 400); }
+function stopPolling() { if (pollTimer) clearInterval(pollTimer); pollTimer = null; }
+
+function onLine(line) {
+  const action=benchGate.consume(line);benchRender();
+  if(action.query)tx('BENCH');if(action.arm)tx(action.arm);
+  if(action.configured){reqCfg();reqFrets();reqSongs();tx('STATE');startPolling();}
+  if (line.startsWith('S ')) { if(!benchGate.armed)return;try { const candidate=JSON.parse(line.slice(2));if(!benchGate.stateReceived(candidate))return;lastS=candidate;status(lastS);benchRender(); } catch (e) {} }
+  else if (line.startsWith('C ')) cfgRows.push(line.slice(2).split('|'));
+  else if (line === 'CEND') { cfgList = [...new Map(cfgRows.map(r=>[r[0],r])).values()]; cfgRows=[]; renderCfg(); }
+  else if (line.startsWith('F ')) fretRows.push(line.slice(2).split('|'));
+  else if (line === 'FEND') { fretList = [...new Map(fretRows.filter(r=>Number(r[0])>=1&&Number(r[0])<=12).map(r=>[Number(r[0]),r])).values()].sort((a,b)=>Number(a[0])-Number(b[0])); fretRows=[]; renderFrets(); renderFretPress(); renderSong();pressDefaults?.refresh(); }
+  else if (line.startsWith('G ')) songRows.push(line.slice(2).split('|'));
+  else if (line === 'GEND') { songList = [...new Map(songRows.map(r=>[r[0],r])).values()]; songRows=[]; fillSongs(); }
+  else if (line.startsWith('N ')) {
+    const [i, f, late] = line.slice(2).split('|');
+    $('songNow').textContent = 'Note ' + (+i + 1) + ': ' + (+f ? 'fret ' + f : 'open string') + (+late > 20 ? ', ' + late + ' ms late' : '');
+  }
+  else if (line.startsWith('FIX ')) log('Encoder correcting the spool by ' + line.slice(4));
+  else if(line.startsWith('R ')){
+    const r=line.slice(2).split('|');
+    $('songPlan').textContent=r[8]==='A'?
+      'Adaptive spacing · base '+Number(r[2]).toFixed(1)+' BPM · '+Number(r[9])+' planned gaps add '+(Number(r[10])/1000).toFixed(1)+' s · planned duration '+(Number(r[11])/1000).toFixed(1)+' s. Modeled strict-score ceiling: '+Number(r[3]).toFixed(1)+' BPM. '+r[13]+', '+r[12]+' ms ramps.':
+      'Strict rhythm · requested '+Number(r[1]).toFixed(1)+' BPM → '+Number(r[2]).toFixed(1)+' BPM. Limiting change at note '+(Number(r[4])+1)+' needs '+Number(r[5]).toFixed(0)+' ms. Song movement '+r[6]+'%.';
+  }
+  else if(line.startsWith('E ')){
+    const e=line.slice(2).split('|');$('encoderAlert').hidden=false;
+    $('encoderAlert').textContent=Number(e[0])===0?'Encoder returned within the warning range: '+Number(e[1]).toFixed(1)+'° during '+e[2]+'.':
+      'ENCODER '+e[0]+'° warning band: recorded difference '+Number(e[1]).toFixed(1)+'° during '+e[2]+', note '+(Number(e[3])+1)+'. Check the moving limit and completed-position checks if playback stops.';
+  }
+  else if (line.startsWith('OK ') || line.startsWith('ERR ')) {
+    log(line);
+    if (line === 'OK stopped') fpSelect();
+    if(line==='OK neutral set')$('encoderAlert').hidden=true;
+    if (line.startsWith('ERR ')) fpPending = false;
+    if (/^OK fret \d+ press depth/.test(line)) {
+      $('fpInfo').textContent = line.slice(3) + '. Next fret, or Lift.';
+    }
+    if (line.startsWith('OK pressDeg = ')) {
+      $('pressInfo').textContent = 'Saved default press depth: ' + line.slice('OK pressDeg = '.length) + '°.';
+      if(!pressDefaults?.running)reqCfg();
+    }
+    if (/^OK (fret|.* = )/.test(line)&&!pressDefaults?.running) { reqFrets(); }
+    updatePressSaveControls();
+  }
+  else if (line === 'READY') { log('Bench restarted; verifying firmware and fresh references.'); }
+  if (fretTest) fretTest.onLine(line);
+  if(songMonitor)songMonitor.onLine(line);
+  if(pressDefaults)pressDefaults.onLine(line);
+  if(motionTests)motionTests.onLine(line);
+}
+
+// ---- Values ----
+// A setting's current value (from the last CFG reply), or NaN before it arrives.
+function P(key) { const r = cfgList.find(r => r[0] === key); return r ? parseFloat(r[3]) : NaN; }
+const degPerRopeMm = () => 360 / (Math.PI * P('spoolMm'));
+const ropeOf = deg => (deg / degPerRopeMm()).toFixed(1);
+const fretMm = n => { const r = fretList.find(r => +r[0] === n); return r && r[1] !== 'nan' ? parseFloat(r[1]) : NaN; };
+const fretDepth = n => { const r = fretList.find(r => +r[0] === n); return r && r[2] !== 'nan' ? parseFloat(r[2]) : NaN; };
+const depthOf = n => { const d = fretDepth(n); return isNaN(d) ? P('pressDeg') : d; };
+
+function status(s) {
+  renderMatchedMotion();
+  if(s.faultEncValid){$('encoderAlert').hidden=false;$('encoderAlert').textContent='Encoder stop: '+Number(s.faultEncErr).toFixed(1)+'° difference at the stop (commanded '+Number(s.faultEncCmd).toFixed(1)+'°, measured '+Number(s.faultEncMeasured).toFixed(1)+'°). Inspect mechanics and Set neutral with the finger up.';}
+  else if(s.encBand>=10){$('encoderAlert').hidden=false;$('encoderAlert').textContent='Encoder '+s.encBand+'° warning band · recorded difference '+Number(s.encAlertErr||s.encErr).toFixed(1)+'°.'+(s.encMoveDeg?' Moving stop limit '+s.encMoveDeg+'° for '+s.encMoveMs+' ms.':' Check mechanics and Set neutral after a stop.');}
+  $('gotoNow').textContent = s.mm.toFixed(1);
+  if (isFinite(P('maxTravelMm'))) $('gotoMax').textContent = P('maxTravelMm');
+  $('pickNow').textContent = s.pick.toFixed(1);
+  const finger = !s.neu ? '<b>neutral not set</b>' :
+    Math.abs(s.off) < 0.5 ? 'up' : '<b>' + s.off.toFixed(0) + '&deg;</b> beyond neutral (' + ropeOf(s.off) + ' mm of rope)';
+  const song = songList.find(r => +r[0] === s.song);
+  $('status').innerHTML =
+    'Slide <b>' + s.mm.toFixed(1) + '</b> mm from home' + (s.fret ? ' (fret ' + s.fret + ')' : '') +
+    ' &middot; Pick <b>' + s.pick.toFixed(1) + '</b>&deg;<br>Finger: ' + finger +
+    (s.neu ? ' &middot; Encoder ' + (!s.enc ? '<b>no answer</b>' : !s.encValid ? '<b>reference lost: Set neutral</b>' :
+      'commanded ' + s.cmdDeg.toFixed(1) + '&deg;, measured ' + s.measuredDeg.toFixed(1) + '&deg;, diff <b>' + s.encErr.toFixed(1) + '&deg;</b>') : '') +
+    '<br>Homed: <b>' + (s.homed ? 'yes' : 'no') + '</b> &middot; Switch: <b>' + (s.sw ? 'PRESSED' : 'open') + '</b>' +
+    (s.homing ? ' &middot; <b>homing...</b>' : s.busy ? ' &middot; moving' : '') +
+    (song ? '<br>Song: <b>' + song[1] + '</b> at ' + s.bpm + ' bpm · '+(s.phase||'playing')+' (note ' + s.idx + '/' + s.n + ', late ' + s.late +
+      ' ms, worst ' + s.lmax + ' ms)' : '');
+  [0, 1, 2].forEach(m => {
+    $('en' + m).textContent = s.en[m] ? 'ON' : 'OFF';
+    $('en' + m).className = 'en ' + (s.en[m] ? 'on' : 'off');
+  });
+  if (s.homing || s.song || !s.neu || !s.homed) fpPending = false;
+  if (fpPending && !s.busy && s.fret === fpFret()) {
+    fpPending = false;
+    if (Math.abs(s.off - fpTarget) < 0.6) { fpDeg = s.off; fpShow(); }
+    else log('ERR calibration move did not reach its requested depth');
+  }
+  const ready = !fpPending && !s.busy && !s.song && s.neu && s.homed && s.fret === fpFret();
+  if (ready && !$('fpAsk').hidden) { fpDeg = s.off; fpShow(); }
+  document.querySelectorAll('#fpAsk button').forEach(b => { b.disabled = !ready; });
+  updatePressSaveControls();
+}
+
+function inputFocused(cls) {
+  const a = document.activeElement;
+  return a && a.classList && a.classList.contains(cls);
+}
+function refreshDump() { $('dump').value = cfgDump + fretDump; }
+
+// ---- Settings ----
+function matchedMotionLimits(get=P){
+  const spool=get('spoolMm'),mmRev=get('mmPerRev'),slidePPR=get('slidePPR'),pressPPR=get('pressPPR');
+  const vSlide=get('slideSpeed'),vPress=get('pressSpeed'),aSlide=get('slideAccel'),aPress=get('pressAccel'),follow=get('ropeFollowPct');
+  if(![spool,mmRev,slidePPR,pressPPR,vSlide,vPress,aSlide,aPress].every(v=>Number.isFinite(v)&&v>0)||!Number.isFinite(follow)||follow<0)return null;
+  const ratio=360/(Math.PI*spool)*follow/100;
+  const followV=Number.isFinite(get('followSpeed'))?get('followSpeed'):vPress,followA=Number.isFinite(get('followAccel'))?get('followAccel'):aPress;
+  const shaftV=Math.min(vPress,followV),shaftA=Math.min(aPress,followA);
+  const speed=Math.min(vSlide,200000*mmRev/slidePPR,ratio>0?shaftV/ratio:Infinity,ratio>0?200000*360/(pressPPR*ratio):Infinity);
+  const accel=Math.min(aSlide,ratio>0?shaftA/ratio:Infinity);
+  return {ratio,speed,accel,shaftSpeed:speed*ratio,shaftAccel:accel*ratio,mmRev,spool};
+}
+function applyMatchedProfile(){
+  if(lastS?.motionMatch!==1){log('ERR upload the matched-motion firmware before applying these settings');return false;}
+  tx('TESTPROFILE');reqCfg();return true;
+}
+function renderMatchedMotion(){
+  const m=matchedMotionLimits();
+  $('matchedApply').disabled=false;
+  $('matchedMotion').textContent=m?
+    (lastS?.motionMatch===1?'Synchronized limits enforced at 1×: slider ':'Calculated limits (upload matched-motion firmware to enforce): slider ')+m.speed.toFixed(2)+' mm/s and '+m.accel.toFixed(2)+' mm/s²; spool '+m.shaftSpeed.toFixed(2)+'°/s and '+m.shaftAccel.toFixed(2)+'°/s². '+
+    'Spool '+m.spool.toFixed(2)+' mm diameter; slide '+m.mmRev.toFixed(2)+' mm per turn. '+
+    'A 100 mm slide move requires '+(100*m.ratio).toFixed(2)+'° of spool rotation. Saved rope trims and short moves can reduce the reached speed.':
+    'Connect USB to calculate compatible limits from your saved geometry and motor limits.';
+}
+
+function renderCfg() {
+  renderMatchedMotion();
+  pressDefaults?.refresh();
+  for(const [id,key]of [['songEncDeg','encMoveDeg'],['songEncMs','encMoveMs']]){$(id).disabled=!Number.isFinite(P(key));if(!$(id).disabled)$(id).value=String(P(key));}
+  $('encVersionInfo').textContent=Number.isFinite(P('encMoveDeg'))?'These settings apply while song motors are moving. Completed-position checks remain active.':'Upload the updated firmware to enable separate moving-error settings.';
+  if(Number.isFinite(P('songSpeedPct')))$('songSpeed').value=String(P('songSpeedPct'));
+  for(const [id,key]of [['songSpacing','songSpacing'],['songProfile','songProfile'],['songRamp','songRampMs'],['songGate','songGatePct']])if(Number.isFinite(P(key)))$(id).value=String(P(key));
+  cfgDump = cfgList.map(r => r[0] + ' = ' + r[3]).join('\n') + '\n';
+  refreshDump();
+  $('calInfo').textContent = 'Now: ' + P('mmPerRev') + ' mm of slide per motor turn. Far limit ' + P('maxTravelMm') + ' mm.';
+  if (!$('bpm').dataset.set && isFinite(P('bpm'))) { $('bpm').value = P('bpm'); $('bpm').dataset.set = 1; }
+  if (fretList.length) { renderFrets(); renderFretPress(); }
+  if (inputFocused('cfgin')) return;
+  const box = $('cfg');
+  box.textContent = '';
+  let group = '';
+  cfgList.forEach(([k, g, label, v]) => {
+    if (g !== group) {
+      group = g;
+      const h = document.createElement('h3');
+      h.textContent = g;
+      box.appendChild(h);
+    }
+    const l = document.createElement('label');
+    l.textContent = label;
+    const i = document.createElement('input');
+    i.type = 'number'; i.step = 'any'; i.value = v; i.className = 'cfgin';
+    i.onchange = () => { tx('SET ' + k + ' ' + i.value); reqCfg(); };
+    box.append(l, i);
+  });
+}
+
+// The slide went `measured` mm when told to go `commanded` mm: scale mm per turn by that ratio.
+function fixMm() {
+  const commanded = parseFloat($('calCmd').value), measured = parseFloat($('calMeas').value);
+  if (!(commanded > 0) || !(measured > 0)) { log('ERR type the distance you moved and the distance you measured'); return; }
+  tx('SET mmPerRev ' + Math.round(P('mmPerRev') * measured / commanded * 1000) / 1000);
+  reqCfg();
+}
+
+// ---- Frets ----
+function renderFrets() {
+  fretDump = fretList.map(([n, mm, d]) => 'fret' + n + ' = ' + (mm !== 'nan' ? mm + ' mm from home' : 'not saved') +
+    (d !== 'nan' ? ', press ' + d + ' deg' : '')).join('\n') + '\n';
+  refreshDump();
+  if (inputFocused('fretin')) return;
+  const box = $('fretTable');
+  box.textContent = '';
+  fretList.forEach(([n, mm]) => {
+    const row = document.createElement('div');
+    row.className = 'row';
+    const name = document.createElement('b');
+    name.style.minWidth = '62px';
+    name.textContent = 'Fret ' + n + (USED.includes(+n) ? ' ★' : '');
+    const i = document.createElement('input');
+    i.type = 'number'; i.step = 'any'; i.className = 'fretin'; i.placeholder = 'mm, not saved';
+    i.style.flex = '2'; i.style.minWidth = '90px';
+    i.value = mm !== 'nan' ? (+mm).toFixed(1) : '';
+    i.onchange = () => tx(i.value === '' ? 'SETFRETMM ' + n : 'SETFRETMM ' + n + ' ' + i.value);
+    const go = document.createElement('button');
+    go.className = 'alt'; go.textContent = 'Go';
+    go.onclick = () => tx('FRET ' + n);
+    const save = document.createElement('button');
+    save.textContent = 'Save here';
+    save.onclick = () => tx('SAVEFRET ' + n);
+    row.append(name, i, go, save);
+    box.appendChild(row);
+  });
+}
+
+// ---- Fret suggestions ----
+const fromNut = n => SCALE * (1 - Math.pow(2, -n / 12));
+
+// Fit "distance from home = H - k x distance from nut" through the chosen frets (least squares).
+function suggestFrets() {
+  const ns = $('fitFrets').value.split(/[ ,]+/).map(Number).filter(n => n >= 1 && n <= 12);
+  const pts = ns.map(n => [fromNut(n), fretMm(n)]).filter(p => !isNaN(p[1]));
+  if (pts.length < 2) { log('ERR save at least two of those frets first'); return; }
+  const N = pts.length, sx = pts.reduce((a, p) => a + p[0], 0), sy = pts.reduce((a, p) => a + p[1], 0);
+  const sxx = pts.reduce((a, p) => a + p[0] * p[0], 0), sxy = pts.reduce((a, p) => a + p[0] * p[1], 0);
+  const den = N * sxx - sx * sx;
+  if (Math.abs(den) < 1e-6) { log('ERR pick two different frets'); return; }
+  const slope = (N * sxy - sx * sy) / den, H = (sy - slope * sx) / N, k = -slope;
+  $('fitInfo').innerHTML = 'Home is <b>' + H.toFixed(1) + '</b> mm from the nut. Slide scale ' + k.toFixed(3) +
+    (Math.abs(k - 1) > 0.02 ? ' <span class="warn">(more than 2 % off 1: check "Fix mm per turn")</span>' : ' (close to 1, good)') + '.';
+  const t = document.createElement('table');
+  t.innerHTML = '<tr><th>Fret</th><th>Saved</th><th>Suggested</th><th>Diff</th><th></th></tr>';
+  const sugg = {};
+  for (let n = 1; n <= 12; n++) {
+    const v = Math.round((H - k * fromNut(n)) * 10) / 10, cur = fretMm(n);
+    sugg[n] = v;
+    const tr = document.createElement('tr');
+    const reach = v >= 0 && v <= P('maxTravelMm');
+    tr.innerHTML = '<td>' + n + (USED.includes(n) ? ' ★' : '') + '</td><td>' + (isNaN(cur) ? '-' : cur.toFixed(1)) + '</td><td>' +
+      (reach ? v.toFixed(1) : '<span class="warn">' + v.toFixed(1) + ' out of reach</span>') + '</td><td>' +
+      (isNaN(cur) ? '' : (v - cur > 0 ? '+' : '') + (v - cur).toFixed(1)) + '</td>';
+    const td = document.createElement('td');
+    if (reach) {
+      const b = document.createElement('button');
+      b.className = 'alt'; b.textContent = 'Use';
+      b.onclick = () => tx('SETFRETMM ' + n + ' ' + v);
+      td.appendChild(b);
+    }
+    tr.appendChild(td);
+    t.appendChild(tr);
+  }
+  const all = document.createElement('button');
+  all.textContent = 'Use all reachable suggestions';
+  all.onclick = async () => {
+    if (!confirm('Overwrite every reachable fret with its suggestion?')) return;
+    for (let n = 1; n <= 12; n++) if (sugg[n] >= 0 && sugg[n] <= P('maxTravelMm')) await tx('SETFRETMM ' + n + ' ' + sugg[n]);
+  };
+  $('fitTable').textContent = '';
+  $('fitTable').append(t, all);
+}
+
+// ---- Press ----
+function ropeMove(sign) {
+  const mm = parseFloat($('ropeMm').value);
+  if (!(mm > 0)) { log('ERR type a rope length in mm'); return; }
+  tx('WIND ' + (sign * mm));
+}
+
+function captureTouch() {
+  if (!lastS || lastS.busy || !lastS.neu) { log('ERR set neutral and wait for motion to finish'); return; }
+  tx('CAP touchDeg');
+  reqCfg();
+}
+
+function pressSaveReady() {
+  return Boolean(writer && lastS && !fpPending && !lastS.busy && !lastS.homing && !lastS.song &&
+    lastS.neu && lastS.homed && Number.isFinite(lastS.off) && !fretTest?.running && !songMonitor?.running && !pressDefaults?.running);
+}
+
+function updatePressSaveControls() {
+  const ready = pressSaveReady();
+  $('savePress').disabled = !ready || lastS.fret!==1;
+  $('fpSaveCurrent').disabled = !ready || lastS.fret !== fpFret();
+  $('fpSaveCurrent').textContent=fpFret()===1?'Save current as default (fret 1)':'Save current as press for this fret';
+}
+
+async function capturePress() {
+  if (!pressSaveReady()) { log('ERR Home and Set neutral, then wait for movement and tests to finish before saving'); return; }
+  if(lastS.fret!==1){log('ERR go to fret 1 and adjust its press depth before saving the default');return;}
+  if(pressDefaults)return pressDefaults.captureFirst();
+  $('pressInfo').textContent = 'Saving current depth as the default press...';
+  if (!await tx('CAP pressDeg')) $('pressInfo').textContent = 'Press depth was not saved.';
+}
+
+// ---- Press per fret ----
+// fpDeg: the depth the finger is at now on this card (degrees of spool beyond neutral).
+let fpDeg = NaN;
+let fpPending = false, fpTarget = NaN;
+const fpFret = () => +$('fpFret').value;
+
+function renderFretPress() {
+  const sel = $('fpFret'), keep = sel.value;
+  sel.textContent = '';
+  fretList.filter(r => r[1] !== 'nan').forEach(([n]) => sel.add(new Option('Fret ' + n, n)));
+  if (keep && [...sel.options].some(o => o.value === keep)) sel.value = keep;
+  if (!sel.options.length) $('fpInfo').textContent = 'No fret positions saved yet: save them on the Slide page.';
+  const t = document.createElement('table');
+  t.innerHTML = '<tr><th>Fret</th><th>Press depth</th><th>Rope</th><th>Suggested default</th><th></th></tr>';
+  fretList.filter(r => r[1] !== 'nan').forEach(([n]) => {
+    const d = fretDepth(+n), tr = document.createElement('tr'),estimate=pressDefaults?.estimate(+n);
+    tr.innerHTML = '<td>' + n + '</td><td>' + (isNaN(d) ? 'default ' + P('pressDeg') : d.toFixed(1)) + '&deg;</td><td>' +
+      ropeOf(depthOf(+n)) + ' mm</td><td>'+(estimate?estimate.ropeMm.toFixed(2)+' mm':'—')+'</td>';
+    const td = document.createElement('td');
+    {
+      const b = document.createElement('button');
+      b.className = 'alt'; b.textContent = 'Use default';
+      b.disabled=!estimate||Boolean(pressDefaults?.running);
+      b.onclick = () => pressDefaults?.applyOne(+n);
+      td.appendChild(b);
+    }
+    tr.appendChild(td);
+    t.appendChild(tr);
+  });
+  $('fpTable').textContent = '';
+  $('fpTable').appendChild(t);
+  updatePressSaveControls();
+}
+
+function fpSelect() { $('fpAsk').hidden = true; fpDeg = NaN; fpPending = false; updatePressSaveControls(); }
+
+function fpShow() {
+  $('fpAsk').hidden = false;
+  $('fpQ').textContent = 'Fret ' + fpFret() + ': is the string pressed fully onto the fret?';
+  $('fpDeg').textContent = fpDeg.toFixed(1);
+  $('fpRope').textContent = ropeOf(fpDeg);
+}
+
+async function fpGo() {
+  const n = fpFret();
+  if (!n) { log('ERR pick a fret'); return; }
+  fpDeg = NaN; fpTarget = depthOf(n); fpPending = true;
+  updatePressSaveControls();
+  $('fpAsk').hidden = true;
+  $('fpInfo').textContent = 'Moving to fret ' + n + ' and pressing. Wait for the depth to arrive.';
+  // One firmware transaction: a rejected fret move cannot press at the old fret.
+  if (!await tx('FRET ' + n + ' ' + fpTarget.toFixed(1))) { fpPending = false; updatePressSaveControls(); }
+}
+
+function fpAdjust(sign) {
+  const mm = parseFloat($('fpStep').value);
+  if (isNaN(fpDeg) || fpPending || !lastS || lastS.busy || lastS.fret !== fpFret()) { log('ERR press Go and press, then wait until motion finishes'); return; }
+  if (!(mm > 0)) { log('ERR type how many mm of rope'); return; }
+  fpTarget = lastS.off + sign * mm * degPerRopeMm();
+  fpPending = true;
+  updatePressSaveControls();
+  tx('PRESSTO ' + fpTarget.toFixed(1));
+}
+
+function fpSave() {
+  if (!pressSaveReady() || lastS.fret !== fpFret()) {
+    log('ERR wait at the selected fret before saving its depth'); return;
+  }
+  if(fpFret()===1){capturePress();return;}
+  tx('FPRESS ' + fpFret() + ' ' + lastS.off.toFixed(1));
+  $('fpInfo').textContent = 'Saving fret ' + fpFret() + ' depth...';
+}
+
+function fpNext() {
+  const sel = $('fpFret');
+  if (!sel.options.length) return;
+  sel.selectedIndex = (sel.selectedIndex + 1) % sel.options.length;
+  fpGo();
+}
+
+// ---- Songs ----
+function fillSongs() {
+  const sel = $('songSel'), keep = sel.value;
+  sel.textContent = '';
+  songList.forEach(([n, name]) => sel.add(new Option(name, n)));
+  if (keep) sel.value = keep;
+  renderSong();
+}
+
+// Under the song picker: the frets the chosen song uses, and which of them are not saved yet.
+function renderSong() {
+  const row = songList.find(r => r[0] === $('songSel').value);
+  if (!row) return;
+  const frets = row[2].trim().split(' ').map(Number).filter(f => f > 0);
+  const missing = frets.filter(f => isNaN(fretMm(f)));
+  $('songInfo').textContent = 'Frets used: open string' + (frets.length ? ', ' + frets.join(', ') : '') + '. ' +
+    (missing.length ? 'Not saved yet: ' + missing.join(', ') + ' (save them on the Slide page first).' : 'All saved.');
+}
+function rhythmReady(){
+  if(!connected){log('ERR connect USB first');return false;}
+  if(!(lastS?.rhythm>=2)){log('ERR upload the updated variable-spacing firmware, then reconnect USB and wait for the board state');return false;}
+  return true;
+}
+function playSong(){if(rhythmReady())return tx('PLAY '+$('songSel').value+' '+$('bpm').value);return false;}
+function checkSongPlan(){if(rhythmReady())tx('PLAN '+$('songSel').value+' '+$('bpm').value);}
+
+// ---- Jog buttons ----
+function jogRow(id, m, vals, unit) {
+  vals.forEach(d => {
+    const b = document.createElement('button');
+    b.className = 'alt';
+    b.textContent = (d > 0 ? '+' : '') + d + unit;
+    b.onclick = () => tx('JOG ' + m + ' ' + d);
+    $(id).appendChild(b);
+  });
+}
+jogRow('slideJog', 0, [-10, -1, -0.1, 0.1, 1, 10], '');
+jogRow('pickJog', 2, [-45, -10, -1, 1, 10, 45], '');
+
+// ---- Pages ----
+function showPage() {
+  const pages = [...document.querySelectorAll('main > .card')];
+  const page = pages.find(el => el.id === location.hash.slice(1)) || $('slide');
+  for (const el of pages) el.hidden = el !== page;
+  for (const link of document.querySelectorAll('nav a')) {
+    if (link.hash === '#' + page.id) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  }
+  document.title = document.querySelector('nav [aria-current]').textContent + ' · Guitar control';
+}
+window.addEventListener('hashchange', showPage);
+
+// Help: every explanation (a <small> with no live value inside) is hidden until the ? next to the card title is on.
+document.querySelectorAll('main section.card').forEach(sec => {
+  sec.querySelectorAll('small').forEach(el => { if (!el.id && !el.querySelector('[id]')) el.classList.add('help'); });
+  const h = sec.querySelector('h2');
+  if (!h) return;
+  const b = document.createElement('button');
+  b.className = 'help-btn'; b.textContent = '?'; b.title = 'Show or hide the explanations';
+  b.onclick = () => { b.classList.toggle('on', sec.classList.toggle('show-help')); };
+  h.appendChild(b);
+});
+showPage();
+if (globalThis.GuitarFretTest) {
+  fretTest = GuitarFretTest.attach({$, getState: () => lastS, getConfig: P, getFrets: () => fretList,blocked:()=>Boolean(songMonitor?.running||pressDefaults?.running||motionTests?.running),
+    connected: () => connected, send: cmd => {
+      if (cmd === 'CFG') cfgRows = [];
+      if (cmd === 'FRETS') fretRows = [];
+      return tx(cmd, fretTest);
+    }});
+  document.addEventListener('visibilitychange', () => { if (document.hidden && fretTest.running) fretTest.cancel('Page moved to the background'); });
+  window.addEventListener('pagehide', () => { fretTest.close().catch(() => {}); });
+} else {
+  $('ftStatus').textContent = 'The fret_test.js file is missing. Keep it beside guitar_control.html and reload.';
+  $('ftStart').disabled = $('ftMic').disabled = true;
+}
+if(globalThis.GuitarSongMonitor){
+  songMonitor=GuitarSongMonitor.attach({$,getState:()=>lastS,getConfig:P,getFrets:()=>fretList,connected:()=>connected,blocked:()=>Boolean(fretTest?.running||pressDefaults?.running||motionTests?.running),
+    send:cmd=>{if(cmd==='CFG')cfgRows=[];if(cmd==='FRETS')fretRows=[];return tx(cmd,songMonitor);}});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden&&songMonitor.running)songMonitor.cancel('Listening page moved to background');});
+  window.addEventListener('pagehide',()=>{songMonitor.close().catch(()=>{});});
+}else{$('smStatus').textContent='Keep song_monitor.js beside this page and reload to enable playback listening.';$('smPlay').disabled=true;}
+if(globalThis.GuitarPressDefaults){
+  pressDefaults=GuitarPressDefaults.attach({$,getState:()=>lastS,getConfig:P,getFrets:()=>fretList,connected:()=>connected,
+    blocked:()=>Boolean(fretTest?.running||songMonitor?.running||motionTests?.running),onUpdate:()=>{renderFretPress();updatePressSaveControls();},
+    send:cmd=>{if(cmd==='CFG')cfgRows=[];if(cmd==='FRETS')fretRows=[];return tx(cmd,pressDefaults);}});
+  window.addEventListener('pagehide',()=>pressDefaults.cancel('Page closed'));
+}else{$('pdStatus').textContent='Keep press_defaults.js beside this page and reload to calculate press defaults.';}
+if(globalThis.GuitarMotionTests){
+ motionTests=GuitarMotionTests.attach({$,getState:()=>lastS,getBench:benchState,getConfig:P,getFrets:()=>fretList,connected:()=>connected,matchLimits:p=>matchedMotionLimits(k=>p[k]??P(k)),onActivity:on=>{if(on)stopPolling();else if(connected)startPolling();},
+  blocked:()=>Boolean(fretTest?.running||songMonitor?.running||pressDefaults?.running),
+  send:cmd=>{if(cmd==='CFG')cfgRows=[];if(cmd==='FRETS')fretRows=[];return tx(cmd,motionTests);}});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&motionTests.running)motionTests.cancel('Test page moved to background');});
+ window.addEventListener('pagehide',()=>motionTests.cancel('Page closed'));
+}else{$('mtStatus').textContent='Keep motion_tests.js beside this page and reload.';$('mtTravel').disabled=$('mtLoaded').disabled=true;}
+updatePressSaveControls();
+</script>
+</body></html>

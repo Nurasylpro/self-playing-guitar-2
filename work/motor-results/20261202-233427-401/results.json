@@ -1,0 +1,2593 @@
+﻿{
+    "schema":  1,
+    "startedAt":  "2026-12-03T04:34:27.4231113Z",
+    "port":  "COM7",
+    "configuration":  "CONFIG 80 1600 1600 280 0 0 80 10 3.6",
+    "engine":  "FastAccelStepper",
+    "loaded":  false,
+    "rounds":  [
+                   {
+                       "axis":  "SLIDE",
+                       "phase":  "V",
+                       "speed":  400,
+                       "acceleration":  2000,
+                       "distance":  270,
+                       "repetitions":  4,
+                       "result":  {
+                                      "event":  "round",
+                                      "axis":  "slide",
+                                      "pass":  true,
+                                      "returnErrorMm":  0.1000,
+                                      "roundMs":  9192
+                                  }
+                   },
+                   {
+                       "axis":  "SLIDE",
+                       "phase":  "V",
+                       "speed":  480,
+                       "acceleration":  2000,
+                       "distance":  270,
+                       "repetitions":  4,
+                       "result":  {
+                                      "event":  "round",
+                                      "axis":  "slide",
+                                      "pass":  true,
+                                      "returnErrorMm":  0.0000,
+                                      "roundMs":  8670
+                                  }
+                   },
+                   {
+                       "axis":  "SLIDE",
+                       "phase":  "V",
+                       "speed":  576,
+                       "acceleration":  2000,
+                       "distance":  270,
+                       "repetitions":  4,
+                       "result":  {
+                                      "event":  "round",
+                                      "axis":  "slide",
+                                      "pass":  true,
+                                      "returnErrorMm":  0.0000,
+                                      "roundMs":  8348
+                                  }
+                   },
+                   {
+                       "axis":  "SLIDE",
+                       "phase":  "V",
+                       "speed":  691.2,
+                       "acceleration":  2000,
+                       "distance":  270,
+                       "repetitions":  4,
+                       "result":  {
+                                      "event":  "round",
+                                      "axis":  "slide",
+                                      "pass":  true,
+                                      "returnErrorMm":  0.0500,
+                                      "roundMs":  8210
+                                  }
+                   },
+                   {
+                       "axis":  "SLIDE",
+                       "phase":  "V",
+                       "speed":  829.44,
+                       "acceleration":  2000,
+                       "distance":  270,
+                       "repetitions":  4,
+                       "result":  {
+                                      "event":  "round",
+                                      "axis":  "slide",
+                                      "pass":  true,
+                                      "returnErrorMm":  0.0000,
+                                      "roundMs":  8188
+                                  }
+                   },
+                   {
+                       "axis":  "SLIDE",
+                       "phase":  "V",
+                       "speed":  995.328,
+                       "acceleration":  2000,
+                       "distance":  270,
+                       "repetitions":  4,
+                       "result":  {
+                                      "event":  "round",
+                                      "axis":  "slide",
+                                      "pass":  true,
+                                      "returnErrorMm":  -0.0500,
+                                      "roundMs":  8236
+                                  }
+                   },
+                   {
+                       "axis":  "SLIDE",
+                       "phase":  "V",
+                       "speed":  1194.394,
+                       "acceleration":  2000,
+                       "distance":  270,
+                       "repetitions":  4,
+                       "result":  {
+                                      "event":  "round",
+                                      "axis":  "slide",
+                                      "pass":  true,
+                                      "returnErrorMm":  0.0000,
+                                      "roundMs":  8226
+                                  }
+                   },
+                   {
+                       "axis":  "SLIDE",
+                       "phase":  "V",
+                       "speed":  1433.273,
+                       "acceleration":  2000,
+                       "distance":  270,
+                       "repetitions":  4,
+                       "result":  {
+                                      "event":  "round",
+                                      "axis":  "slide",
+                                      "pass":  true,
+                                      "returnErrorMm":  0.1000,
+                                      "roundMs":  8206
+                                  }
+                   },
+                   {
+                       "axis":  "PRESS",
+                       "phase":  "V",
+                       "speed":  360,
+                       "acceleration":  2000,
+                       "distance":  1450.5260636223372,
+                       "repetitions":  10,
+                       "result":  {
+                                      "event":  "round",
+                                      "axis":  "press",
+                                      "pass":  true,
+                                      "maxSettledErrorDeg":  0.4675,
+                                      "peakTrackingErrorDeg":  2.5559,
+                                      "roundMs":  88720
+                                  },
+                       "ropeMm":  200,
+                       "spoolDiameterMm":  15.8
+                   },
+                   {
+                       "axis":  "PRESS",
+                       "phase":  "V",
+                       "speed":  432,
+                       "acceleration":  2000,
+                       "distance":  1450.5260636223372,
+                       "repetitions":  10,
+                       "result":  null,
+                       "ropeMm":  200,
+                       "spoolDiameterMm":  15.8
+                   },
+                   {
+                       "axis":  "PRESS",
+                       "phase":  "V",
+                       "speed":  720,
+                       "acceleration":  2000,
+                       "distance":  1450.5260636223372,
+                       "repetitions":  10,
+                       "result":  {
+                                      "event":  "round",
+                                      "axis":  "press",
+                                      "pass":  true,
+                                      "maxSettledErrorDeg":  0.0879,
+                                      "peakTrackingErrorDeg":  3.6176,
+                                      "roundMs":  52080
+                                  },
+                       "ropeMm":  200,
+                       "spoolDiameterMm":  15.8
+                   },
+                   {
+                       "axis":  "PRESS",
+                       "phase":  "V",
+                       "speed":  864,
+                       "acceleration":  2000,
+                       "distance":  1450.5260636223372,
+                       "repetitions":  10,
+                       "result":  null,
+                       "ropeMm":  200,
+                       "spoolDiameterMm":  15.8
+                   },
+                   {
+                       "axis":  "PRESS",
+                       "phase":  "A",
+                       "speed":  864,
+                       "acceleration":  2000,
+                       "distance":  1450.5260636223372,
+                       "repetitions":  10,
+                       "result":  {
+                                      "event":  "round",
+                                      "axis":  "press",
+                                      "pass":  true,
+                                      "maxSettledErrorDeg":  0.8789,
+                                      "peakTrackingErrorDeg":  4.5914,
+                                      "roundMs":  46800
+                                  },
+                       "ropeMm":  200,
+                       "spoolDiameterMm":  15.8
+                   },
+                   {
+                       "axis":  "PRESS",
+                       "phase":  "A",
+                       "speed":  864,
+                       "acceleration":  2600,
+                       "distance":  1450.5260636223372,
+                       "repetitions":  10,
+                       "result":  null,
+                       "ropeMm":  200,
+                       "spoolDiameterMm":  15.8
+                   }
+               ],
+    "events":  [
+                   {
+                       "kind":  "command",
+                       "at":  "2026-12-03T04:34:29.5924320Z",
+                       "text":  "HELLO"
+                   },
+                   {
+                       "event":  "protocol",
+                       "name":  "guitar-motor-diagnostic",
+                       "version":  1
+                   },
+                   {
+                       "event":  "done"
+                   },
+                   {
+                       "kind":  "command",
+                       "at":  "2026-12-03T04:34:29.8136300Z",
+                       "text":  "CONFIG 80 1600 1600 280 0 0 80 10 3.6"
+                   },
+                   {
+                       "event":  "configured",
+                       "engine":  "FastAccelStepper",
+                       "maxStepsPerSecondPerAxis":  200000
+                   },
+                   {
+                       "event":  "done"
+                   },
+                   {
+                       "kind":  "command",
+                       "at":  "2026-12-03T04:35:03.5186904Z",
+                       "text":  "HOME"
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  300.0000,
+                       "requestedSpeed":  5.000,
+                       "requestedPulseHz":  100.0,
+                       "elapsedMs":  967
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  15.0000,
+                       "requestedSpeed":  5.000,
+                       "requestedPulseHz":  100.0,
+                       "elapsedMs":  99
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  9.6000,
+                       "requestedSpeed":  10.000,
+                       "requestedPulseHz":  200.0,
+                       "elapsedMs":  1068
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  310.0000,
+                       "requestedSpeed":  5.000,
+                       "requestedPulseHz":  100.0,
+                       "elapsedMs":  2024
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  15.0000,
+                       "requestedSpeed":  5.000,
+                       "requestedPulseHz":  100.0,
+                       "elapsedMs":  96
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  9.6500,
+                       "requestedSpeed":  10.000,
+                       "requestedPulseHz":  200.0,
+                       "elapsedMs":  1072
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  310.0000,
+                       "requestedSpeed":  5.000,
+                       "requestedPulseHz":  100.0,
+                       "elapsedMs":  2026
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  15.0000,
+                       "requestedSpeed":  5.000,
+                       "requestedPulseHz":  100.0,
+                       "elapsedMs":  94
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  9.6500,
+                       "requestedSpeed":  10.000,
+                       "requestedPulseHz":  200.0,
+                       "elapsedMs":  1072
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  310.0000,
+                       "requestedSpeed":  5.000,
+                       "requestedPulseHz":  100.0,
+                       "elapsedMs":  2028
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  15.0000,
+                       "requestedSpeed":  5.000,
+                       "requestedPulseHz":  100.0,
+                       "elapsedMs":  90
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  9.7000,
+                       "requestedSpeed":  10.000,
+                       "requestedPulseHz":  200.0,
+                       "elapsedMs":  1080
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  310.0000,
+                       "requestedSpeed":  5.000,
+                       "requestedPulseHz":  100.0,
+                       "elapsedMs":  2042
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  15.0000,
+                       "requestedSpeed":  5.000,
+                       "requestedPulseHz":  100.0,
+                       "elapsedMs":  98
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  9.7000,
+                       "requestedSpeed":  10.000,
+                       "requestedPulseHz":  200.0,
+                       "elapsedMs":  1080
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  310.0000,
+                       "requestedSpeed":  5.000,
+                       "requestedPulseHz":  100.0,
+                       "elapsedMs":  2032
+                   },
+                   {
+                       "event":  "reference",
+                       "switchRangeMm":  0.1000,
+                       "switchMeanMm":  -0.0900,
+                       "thresholdMm":  10.0000
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  15.0000,
+                       "requestedSpeed":  5.000,
+                       "requestedPulseHz":  100.0,
+                       "elapsedMs":  101
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  9.5500,
+                       "requestedSpeed":  10.000,
+                       "requestedPulseHz":  200.0,
+                       "elapsedMs":  1064
+                   },
+                   {
+                       "event":  "ready",
+                       "mode":  "slide",
+                       "holding":  true
+                   },
+                   {
+                       "event":  "done"
+                   },
+                   {
+                       "kind":  "command",
+                       "at":  "2026-12-03T04:35:29.5135930Z",
+                       "text":  "SLIDE 400 2000 270 4"
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  260.0000,
+                       "requestedSpeed":  400.000,
+                       "requestedPulseHz":  8000.0,
+                       "elapsedMs":  902
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  260.0000,
+                       "requestedSpeed":  400.000,
+                       "requestedPulseHz":  8000.0,
+                       "elapsedMs":  900
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  260.0000,
+                       "requestedSpeed":  400.000,
+                       "requestedPulseHz":  8000.0,
+                       "elapsedMs":  900
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  260.0000,
+                       "requestedSpeed":  400.000,
+                       "requestedPulseHz":  8000.0,
+                       "elapsedMs":  900
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  260.0000,
+                       "requestedSpeed":  400.000,
+                       "requestedPulseHz":  8000.0,
+                       "elapsedMs":  900
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  260.0000,
+                       "requestedSpeed":  400.000,
+                       "requestedPulseHz":  8000.0,
+                       "elapsedMs":  900
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  260.0000,
+                       "requestedSpeed":  400.000,
+                       "requestedPulseHz":  8000.0,
+                       "elapsedMs":  900
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  260.0000,
+                       "requestedSpeed":  400.000,
+                       "requestedPulseHz":  8000.0,
+                       "elapsedMs":  900
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  310.0000,
+                       "requestedSpeed":  5.000,
+                       "requestedPulseHz":  100.0,
+                       "elapsedMs":  1990
+                   },
+                   {
+                       "event":  "round",
+                       "axis":  "slide",
+                       "pass":  true,
+                       "returnErrorMm":  0.1000,
+                       "roundMs":  9192
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  15.0000,
+                       "requestedSpeed":  5.000,
+                       "requestedPulseHz":  100.0,
+                       "elapsedMs":  99
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  9.6000,
+                       "requestedSpeed":  10.000,
+                       "requestedPulseHz":  200.0,
+                       "elapsedMs":  1068
+                   },
+                   {
+                       "event":  "done"
+                   },
+                   {
+                       "kind":  "command",
+                       "at":  "2026-12-03T04:35:43.3286407Z",
+                       "text":  "SLIDE 480 2000 270 4"
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  260.0000,
+                       "requestedSpeed":  480.000,
+                       "requestedPulseHz":  9600.0,
+                       "elapsedMs":  834
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  260.0000,
+                       "requestedSpeed":  480.000,
+                       "requestedPulseHz":  9600.0,
+                       "elapsedMs":  832
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  260.0000,
+                       "requestedSpeed":  480.000,
+                       "requestedPulseHz":  9600.0,
+                       "elapsedMs":  832
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  260.0000,
+                       "requestedSpeed":  480.000,
+                       "requestedPulseHz":  9600.0,
+                       "elapsedMs":  832
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  260.0000,
+                       "requestedSpeed":  480.000,
+                       "requestedPulseHz":  9600.0,
+                       "elapsedMs":  832
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  260.0000,
+                       "requestedSpeed":  480.000,
+                       "requestedPulseHz":  9600.0,
+                       "elapsedMs":  832
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  260.0000,
+                       "requestedSpeed":  480.000,
+                       "requestedPulseHz":  9600.0,
+                       "elapsedMs":  832
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  260.0000,
+                       "requestedSpeed":  480.000,
+                       "requestedPulseHz":  9600.0,
+                       "elapsedMs":  832
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  310.0000,
+                       "requestedSpeed":  5.000,
+                       "requestedPulseHz":  100.0,
+                       "elapsedMs":  2012
+                   },
+                   {
+                       "event":  "round",
+                       "axis":  "slide",
+                       "pass":  true,
+                       "returnErrorMm":  0.0000,
+                       "roundMs":  8670
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  15.0000,
+                       "requestedSpeed":  5.000,
+                       "requestedPulseHz":  100.0,
+                       "elapsedMs":  95
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  9.6000,
+                       "requestedSpeed":  10.000,
+                       "requestedPulseHz":  200.0,
+                       "elapsedMs":  1070
+                   },
+                   {
+                       "event":  "done"
+                   },
+                   {
+                       "kind":  "command",
+                       "at":  "2026-12-03T04:35:56.9495217Z",
+                       "text":  "SLIDE 576 2000 270 4"
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  260.0000,
+                       "requestedSpeed":  576.000,
+                       "requestedPulseHz":  11520.0,
+                       "elapsedMs":  792
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  260.0000,
+                       "requestedSpeed":  576.000,
+                       "requestedPulseHz":  11520.0,
+                       "elapsedMs":  792
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  260.0000,
+                       "requestedSpeed":  576.000,
+                       "requestedPulseHz":  11520.0,
+                       "elapsedMs":  792
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  260.0000,
+                       "requestedSpeed":  576.000,
+                       "requestedPulseHz":  11520.0,
+                       "elapsedMs":  792
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  260.0000,
+                       "requestedSpeed":  576.000,
+                       "requestedPulseHz":  11520.0,
+                       "elapsedMs":  792
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  260.0000,
+                       "requestedSpeed":  576.000,
+                       "requestedPulseHz":  11520.0,
+                       "elapsedMs":  792
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  260.0000,
+                       "requestedSpeed":  576.000,
+                       "requestedPulseHz":  11520.0,
+                       "elapsedMs":  792
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  260.0000,
+                       "requestedSpeed":  576.000,
+                       "requestedPulseHz":  11520.0,
+                       "elapsedMs":  792
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  310.0000,
+                       "requestedSpeed":  5.000,
+                       "requestedPulseHz":  100.0,
+                       "elapsedMs":  2012
+                   },
+                   {
+                       "event":  "round",
+                       "axis":  "slide",
+                       "pass":  true,
+                       "returnErrorMm":  0.0000,
+                       "roundMs":  8348
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  15.0000,
+                       "requestedSpeed":  5.000,
+                       "requestedPulseHz":  100.0,
+                       "elapsedMs":  101
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  9.5500,
+                       "requestedSpeed":  10.000,
+                       "requestedPulseHz":  200.0,
+                       "elapsedMs":  1064
+                   },
+                   {
+                       "event":  "done"
+                   },
+                   {
+                       "kind":  "command",
+                       "at":  "2026-12-03T04:36:10.1280775Z",
+                       "text":  "SLIDE 691.2 2000 270 4"
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  260.0000,
+                       "requestedSpeed":  691.200,
+                       "requestedPulseHz":  13824.0,
+                       "elapsedMs":  776
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  260.0000,
+                       "requestedSpeed":  691.200,
+                       "requestedPulseHz":  13824.0,
+                       "elapsedMs":  776
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  260.0000,
+                       "requestedSpeed":  691.200,
+                       "requestedPulseHz":  13824.0,
+                       "elapsedMs":  776
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  260.0000,
+                       "requestedSpeed":  691.200,
+                       "requestedPulseHz":  13824.0,
+                       "elapsedMs":  776
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  260.0000,
+                       "requestedSpeed":  691.200,
+                       "requestedPulseHz":  13824.0,
+                       "elapsedMs":  776
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  260.0000,
+                       "requestedSpeed":  691.200,
+                       "requestedPulseHz":  13824.0,
+                       "elapsedMs":  776
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  260.0000,
+                       "requestedSpeed":  691.200,
+                       "requestedPulseHz":  13824.0,
+                       "elapsedMs":  776
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  260.0000,
+                       "requestedSpeed":  691.200,
+                       "requestedPulseHz":  13824.0,
+                       "elapsedMs":  776
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  310.0000,
+                       "requestedSpeed":  5.000,
+                       "requestedPulseHz":  100.0,
+                       "elapsedMs":  2002
+                   },
+                   {
+                       "event":  "round",
+                       "axis":  "slide",
+                       "pass":  true,
+                       "returnErrorMm":  0.0500,
+                       "roundMs":  8210
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  15.0000,
+                       "requestedSpeed":  5.000,
+                       "requestedPulseHz":  100.0,
+                       "elapsedMs":  97
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  9.6000,
+                       "requestedSpeed":  10.000,
+                       "requestedPulseHz":  200.0,
+                       "elapsedMs":  1068
+                   },
+                   {
+                       "event":  "done"
+                   },
+                   {
+                       "kind":  "command",
+                       "at":  "2026-12-03T04:36:22.4811846Z",
+                       "text":  "SLIDE 829.44 2000 270 4"
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  260.0000,
+                       "requestedSpeed":  829.440,
+                       "requestedPulseHz":  16588.8,
+                       "elapsedMs":  772
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  260.0000,
+                       "requestedSpeed":  829.440,
+                       "requestedPulseHz":  16588.8,
+                       "elapsedMs":  772
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  260.0000,
+                       "requestedSpeed":  829.440,
+                       "requestedPulseHz":  16588.8,
+                       "elapsedMs":  772
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  260.0000,
+                       "requestedSpeed":  829.440,
+                       "requestedPulseHz":  16588.8,
+                       "elapsedMs":  772
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  260.0000,
+                       "requestedSpeed":  829.440,
+                       "requestedPulseHz":  16588.8,
+                       "elapsedMs":  772
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  260.0000,
+                       "requestedSpeed":  829.440,
+                       "requestedPulseHz":  16588.8,
+                       "elapsedMs":  772
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  260.0000,
+                       "requestedSpeed":  829.440,
+                       "requestedPulseHz":  16588.8,
+                       "elapsedMs":  772
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  260.0000,
+                       "requestedSpeed":  829.440,
+                       "requestedPulseHz":  16588.8,
+                       "elapsedMs":  772
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  310.0000,
+                       "requestedSpeed":  5.000,
+                       "requestedPulseHz":  100.0,
+                       "elapsedMs":  2012
+                   },
+                   {
+                       "event":  "round",
+                       "axis":  "slide",
+                       "pass":  true,
+                       "returnErrorMm":  0.0000,
+                       "roundMs":  8188
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  15.0000,
+                       "requestedSpeed":  5.000,
+                       "requestedPulseHz":  100.0,
+                       "elapsedMs":  96
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  9.6000,
+                       "requestedSpeed":  10.000,
+                       "requestedPulseHz":  200.0,
+                       "elapsedMs":  1068
+                   },
+                   {
+                       "event":  "done"
+                   },
+                   {
+                       "kind":  "command",
+                       "at":  "2026-12-03T04:36:35.0928600Z",
+                       "text":  "SLIDE 995.328 2000 270 4"
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  260.0000,
+                       "requestedSpeed":  995.328,
+                       "requestedPulseHz":  19906.6,
+                       "elapsedMs":  774
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  260.0000,
+                       "requestedSpeed":  995.328,
+                       "requestedPulseHz":  19906.6,
+                       "elapsedMs":  776
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  260.0000,
+                       "requestedSpeed":  995.328,
+                       "requestedPulseHz":  19906.6,
+                       "elapsedMs":  776
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  260.0000,
+                       "requestedSpeed":  995.328,
+                       "requestedPulseHz":  19906.6,
+                       "elapsedMs":  776
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  260.0000,
+                       "requestedSpeed":  995.328,
+                       "requestedPulseHz":  19906.6,
+                       "elapsedMs":  776
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  260.0000,
+                       "requestedSpeed":  995.328,
+                       "requestedPulseHz":  19906.6,
+                       "elapsedMs":  776
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  260.0000,
+                       "requestedSpeed":  995.328,
+                       "requestedPulseHz":  19906.6,
+                       "elapsedMs":  776
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  260.0000,
+                       "requestedSpeed":  995.328,
+                       "requestedPulseHz":  19906.6,
+                       "elapsedMs":  776
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  310.0000,
+                       "requestedSpeed":  5.000,
+                       "requestedPulseHz":  100.0,
+                       "elapsedMs":  2030
+                   },
+                   {
+                       "event":  "round",
+                       "axis":  "slide",
+                       "pass":  true,
+                       "returnErrorMm":  -0.0500,
+                       "roundMs":  8236
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  15.0000,
+                       "requestedSpeed":  5.000,
+                       "requestedPulseHz":  100.0,
+                       "elapsedMs":  93
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  9.6000,
+                       "requestedSpeed":  10.000,
+                       "requestedPulseHz":  200.0,
+                       "elapsedMs":  1068
+                   },
+                   {
+                       "event":  "done"
+                   },
+                   {
+                       "kind":  "command",
+                       "at":  "2026-12-03T04:36:49.0845518Z",
+                       "text":  "SLIDE 1194.394 2000 270 4"
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  260.0000,
+                       "requestedSpeed":  1194.394,
+                       "requestedPulseHz":  23887.9,
+                       "elapsedMs":  774
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  260.0000,
+                       "requestedSpeed":  1194.394,
+                       "requestedPulseHz":  23887.9,
+                       "elapsedMs":  776
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  260.0000,
+                       "requestedSpeed":  1194.394,
+                       "requestedPulseHz":  23887.9,
+                       "elapsedMs":  776
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  260.0000,
+                       "requestedSpeed":  1194.394,
+                       "requestedPulseHz":  23887.9,
+                       "elapsedMs":  776
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  260.0000,
+                       "requestedSpeed":  1194.394,
+                       "requestedPulseHz":  23887.9,
+                       "elapsedMs":  776
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  260.0000,
+                       "requestedSpeed":  1194.394,
+                       "requestedPulseHz":  23887.9,
+                       "elapsedMs":  776
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  260.0000,
+                       "requestedSpeed":  1194.394,
+                       "requestedPulseHz":  23887.9,
+                       "elapsedMs":  776
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  260.0000,
+                       "requestedSpeed":  1194.394,
+                       "requestedPulseHz":  23887.9,
+                       "elapsedMs":  776
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  310.0000,
+                       "requestedSpeed":  5.000,
+                       "requestedPulseHz":  100.0,
+                       "elapsedMs":  2020
+                   },
+                   {
+                       "event":  "round",
+                       "axis":  "slide",
+                       "pass":  true,
+                       "returnErrorMm":  0.0000,
+                       "roundMs":  8226
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  15.0000,
+                       "requestedSpeed":  5.000,
+                       "requestedPulseHz":  100.0,
+                       "elapsedMs":  93
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  9.6000,
+                       "requestedSpeed":  10.000,
+                       "requestedPulseHz":  200.0,
+                       "elapsedMs":  1070
+                   },
+                   {
+                       "event":  "done"
+                   },
+                   {
+                       "kind":  "command",
+                       "at":  "2026-12-03T04:37:01.6474027Z",
+                       "text":  "SLIDE 1433.273 2000 270 4"
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  260.0000,
+                       "requestedSpeed":  1433.273,
+                       "requestedPulseHz":  28665.5,
+                       "elapsedMs":  774
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  260.0000,
+                       "requestedSpeed":  1433.273,
+                       "requestedPulseHz":  28665.5,
+                       "elapsedMs":  776
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  260.0000,
+                       "requestedSpeed":  1433.273,
+                       "requestedPulseHz":  28665.5,
+                       "elapsedMs":  776
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  260.0000,
+                       "requestedSpeed":  1433.273,
+                       "requestedPulseHz":  28665.5,
+                       "elapsedMs":  776
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  260.0000,
+                       "requestedSpeed":  1433.273,
+                       "requestedPulseHz":  28665.5,
+                       "elapsedMs":  776
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  260.0000,
+                       "requestedSpeed":  1433.273,
+                       "requestedPulseHz":  28665.5,
+                       "elapsedMs":  776
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  260.0000,
+                       "requestedSpeed":  1433.273,
+                       "requestedPulseHz":  28665.5,
+                       "elapsedMs":  776
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  260.0000,
+                       "requestedSpeed":  1433.273,
+                       "requestedPulseHz":  28665.5,
+                       "elapsedMs":  776
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  310.0000,
+                       "requestedSpeed":  5.000,
+                       "requestedPulseHz":  100.0,
+                       "elapsedMs":  2000
+                   },
+                   {
+                       "event":  "round",
+                       "axis":  "slide",
+                       "pass":  true,
+                       "returnErrorMm":  0.1000,
+                       "roundMs":  8206
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  15.0000,
+                       "requestedSpeed":  5.000,
+                       "requestedPulseHz":  100.0,
+                       "elapsedMs":  91
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  9.6000,
+                       "requestedSpeed":  10.000,
+                       "requestedPulseHz":  200.0,
+                       "elapsedMs":  1068
+                   },
+                   {
+                       "event":  "done"
+                   },
+                   {
+                       "kind":  "command",
+                       "at":  "2026-12-03T04:37:36.9044247Z",
+                       "text":  "HOME"
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  310.0000,
+                       "requestedSpeed":  5.000,
+                       "requestedPulseHz":  100.0,
+                       "elapsedMs":  2029
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  15.0000,
+                       "requestedSpeed":  5.000,
+                       "requestedPulseHz":  100.0,
+                       "elapsedMs":  92
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  9.6000,
+                       "requestedSpeed":  10.000,
+                       "requestedPulseHz":  200.0,
+                       "elapsedMs":  1068
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  310.0000,
+                       "requestedSpeed":  5.000,
+                       "requestedPulseHz":  100.0,
+                       "elapsedMs":  2018
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  15.0000,
+                       "requestedSpeed":  5.000,
+                       "requestedPulseHz":  100.0,
+                       "elapsedMs":  92
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  9.6000,
+                       "requestedSpeed":  10.000,
+                       "requestedPulseHz":  200.0,
+                       "elapsedMs":  1070
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  310.0000,
+                       "requestedSpeed":  5.000,
+                       "requestedPulseHz":  100.0,
+                       "elapsedMs":  2016
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  15.0000,
+                       "requestedSpeed":  5.000,
+                       "requestedPulseHz":  100.0,
+                       "elapsedMs":  90
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  9.6000,
+                       "requestedSpeed":  10.000,
+                       "requestedPulseHz":  200.0,
+                       "elapsedMs":  1070
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  310.0000,
+                       "requestedSpeed":  5.000,
+                       "requestedPulseHz":  100.0,
+                       "elapsedMs":  2018
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  15.0000,
+                       "requestedSpeed":  5.000,
+                       "requestedPulseHz":  100.0,
+                       "elapsedMs":  92
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  9.6000,
+                       "requestedSpeed":  10.000,
+                       "requestedPulseHz":  200.0,
+                       "elapsedMs":  1070
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  310.0000,
+                       "requestedSpeed":  5.000,
+                       "requestedPulseHz":  100.0,
+                       "elapsedMs":  3294
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  15.0000,
+                       "requestedSpeed":  5.000,
+                       "requestedPulseHz":  100.0,
+                       "elapsedMs":  96
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  16.0000,
+                       "requestedSpeed":  10.000,
+                       "requestedPulseHz":  200.0,
+                       "elapsedMs":  1710
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  310.0000,
+                       "requestedSpeed":  5.000,
+                       "requestedPulseHz":  100.0,
+                       "elapsedMs":  4576
+                   },
+                   {
+                       "event":  "reference",
+                       "switchRangeMm":  12.8000,
+                       "switchMeanMm":  -3.8400,
+                       "thresholdMm":  10.0000
+                   },
+                   {
+                       "event":  "failure",
+                       "reason":  "home switch variation too large for threshold"
+                   },
+                   {
+                       "event":  "done"
+                   },
+                   {
+                       "kind":  "command",
+                       "at":  "2026-12-03T04:38:13.7811191Z",
+                       "text":  "HOME"
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  15.0000,
+                       "requestedSpeed":  5.000,
+                       "requestedPulseHz":  100.0,
+                       "elapsedMs":  91
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  287.6000,
+                       "requestedSpeed":  5.000,
+                       "requestedPulseHz":  100.0,
+                       "elapsedMs":  54
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  15.0000,
+                       "requestedSpeed":  5.000,
+                       "requestedPulseHz":  100.0,
+                       "elapsedMs":  52
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  9.8000,
+                       "requestedSpeed":  10.000,
+                       "requestedPulseHz":  200.0,
+                       "elapsedMs":  1088
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  310.0000,
+                       "requestedSpeed":  5.000,
+                       "requestedPulseHz":  100.0,
+                       "elapsedMs":  2058
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  15.0000,
+                       "requestedSpeed":  5.000,
+                       "requestedPulseHz":  100.0,
+                       "elapsedMs":  90
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  9.8500,
+                       "requestedSpeed":  10.000,
+                       "requestedPulseHz":  200.0,
+                       "elapsedMs":  1092
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  310.0000,
+                       "requestedSpeed":  5.000,
+                       "requestedPulseHz":  100.0,
+                       "elapsedMs":  2060
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  15.0000,
+                       "requestedSpeed":  5.000,
+                       "requestedPulseHz":  100.0,
+                       "elapsedMs":  96
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  9.8500,
+                       "requestedSpeed":  10.000,
+                       "requestedPulseHz":  200.0,
+                       "elapsedMs":  1092
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  310.0000,
+                       "requestedSpeed":  5.000,
+                       "requestedPulseHz":  100.0,
+                       "elapsedMs":  2064
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  15.0000,
+                       "requestedSpeed":  5.000,
+                       "requestedPulseHz":  100.0,
+                       "elapsedMs":  92
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  9.8500,
+                       "requestedSpeed":  10.000,
+                       "requestedPulseHz":  200.0,
+                       "elapsedMs":  1092
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  310.0000,
+                       "requestedSpeed":  5.000,
+                       "requestedPulseHz":  100.0,
+                       "elapsedMs":  3338
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  15.0000,
+                       "requestedSpeed":  5.000,
+                       "requestedPulseHz":  100.0,
+                       "elapsedMs":  88
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  16.3000,
+                       "requestedSpeed":  10.000,
+                       "requestedPulseHz":  200.0,
+                       "elapsedMs":  1740
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  310.0000,
+                       "requestedSpeed":  5.000,
+                       "requestedPulseHz":  100.0,
+                       "elapsedMs":  4634
+                   },
+                   {
+                       "event":  "reference",
+                       "switchRangeMm":  12.8500,
+                       "switchMeanMm":  -4.1000,
+                       "thresholdMm":  10.0000
+                   },
+                   {
+                       "event":  "failure",
+                       "reason":  "home switch variation too large for threshold"
+                   },
+                   {
+                       "event":  "done"
+                   },
+                   {
+                       "kind":  "command",
+                       "at":  "2026-12-03T04:38:52.4876805Z",
+                       "text":  "HOME"
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  15.0000,
+                       "requestedSpeed":  5.000,
+                       "requestedPulseHz":  100.0,
+                       "elapsedMs":  93
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  287.3000,
+                       "requestedSpeed":  5.000,
+                       "requestedPulseHz":  100.0,
+                       "elapsedMs":  54
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  15.0000,
+                       "requestedSpeed":  5.000,
+                       "requestedPulseHz":  100.0,
+                       "elapsedMs":  54
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  9.8000,
+                       "requestedSpeed":  10.000,
+                       "requestedPulseHz":  200.0,
+                       "elapsedMs":  1090
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  310.0000,
+                       "requestedSpeed":  5.000,
+                       "requestedPulseHz":  100.0,
+                       "elapsedMs":  2050
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  15.0000,
+                       "requestedSpeed":  5.000,
+                       "requestedPulseHz":  100.0,
+                       "elapsedMs":  96
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  9.8000,
+                       "requestedSpeed":  10.000,
+                       "requestedPulseHz":  200.0,
+                       "elapsedMs":  1090
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  310.0000,
+                       "requestedSpeed":  5.000,
+                       "requestedPulseHz":  100.0,
+                       "elapsedMs":  2052
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  15.0000,
+                       "requestedSpeed":  5.000,
+                       "requestedPulseHz":  100.0,
+                       "elapsedMs":  94
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  9.8000,
+                       "requestedSpeed":  10.000,
+                       "requestedPulseHz":  200.0,
+                       "elapsedMs":  1090
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  310.0000,
+                       "requestedSpeed":  5.000,
+                       "requestedPulseHz":  100.0,
+                       "elapsedMs":  2052
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  15.0000,
+                       "requestedSpeed":  5.000,
+                       "requestedPulseHz":  100.0,
+                       "elapsedMs":  94
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  9.8000,
+                       "requestedSpeed":  10.000,
+                       "requestedPulseHz":  200.0,
+                       "elapsedMs":  1090
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  310.0000,
+                       "requestedSpeed":  5.000,
+                       "requestedPulseHz":  100.0,
+                       "elapsedMs":  2052
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  15.0000,
+                       "requestedSpeed":  5.000,
+                       "requestedPulseHz":  100.0,
+                       "elapsedMs":  94
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  9.8000,
+                       "requestedSpeed":  10.000,
+                       "requestedPulseHz":  200.0,
+                       "elapsedMs":  1090
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "slide",
+                       "distance":  310.0000,
+                       "requestedSpeed":  5.000,
+                       "requestedPulseHz":  100.0,
+                       "elapsedMs":  3334
+                   },
+                   {
+                       "event":  "reference",
+                       "switchRangeMm":  6.4000,
+                       "switchMeanMm":  -1.4800,
+                       "thresholdMm":  10.0000
+                   },
+                   {
+                       "event":  "failure",
+                       "reason":  "home switch variation too large for threshold"
+                   },
+                   {
+                       "event":  "done"
+                   },
+                   {
+                       "kind":  "ropeTravel",
+                       "ropeMm":  200,
+                       "spoolDiameterMm":  15.8,
+                       "shaftDegrees":  1450.5260636223372
+                   },
+                   {
+                       "kind":  "command",
+                       "at":  "2026-12-03T04:41:02.8285979Z",
+                       "text":  "PRESS 360 2000 1450.526064 10"
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "press",
+                       "distance":  20.0250,
+                       "requestedSpeed":  60.000,
+                       "requestedPulseHz":  266.7,
+                       "elapsedMs":  500
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "press",
+                       "distance":  20.0250,
+                       "requestedSpeed":  60.000,
+                       "requestedPulseHz":  266.7,
+                       "elapsedMs":  500
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "press",
+                       "distance":  1450.5750,
+                       "requestedSpeed":  360.000,
+                       "requestedPulseHz":  1600.0,
+                       "elapsedMs":  4236
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "press",
+                       "distance":  1450.5750,
+                       "requestedSpeed":  360.000,
+                       "requestedPulseHz":  1600.0,
+                       "elapsedMs":  4236
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "press",
+                       "distance":  1450.5750,
+                       "requestedSpeed":  360.000,
+                       "requestedPulseHz":  1600.0,
+                       "elapsedMs":  4236
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "press",
+                       "distance":  1450.5750,
+                       "requestedSpeed":  360.000,
+                       "requestedPulseHz":  1600.0,
+                       "elapsedMs":  4236
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "press",
+                       "distance":  1450.5750,
+                       "requestedSpeed":  360.000,
+                       "requestedPulseHz":  1600.0,
+                       "elapsedMs":  4236
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "press",
+                       "distance":  1450.5750,
+                       "requestedSpeed":  360.000,
+                       "requestedPulseHz":  1600.0,
+                       "elapsedMs":  4236
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "press",
+                       "distance":  1450.5750,
+                       "requestedSpeed":  360.000,
+                       "requestedPulseHz":  1600.0,
+                       "elapsedMs":  4236
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "press",
+                       "distance":  1450.5750,
+                       "requestedSpeed":  360.000,
+                       "requestedPulseHz":  1600.0,
+                       "elapsedMs":  4236
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "press",
+                       "distance":  1450.5750,
+                       "requestedSpeed":  360.000,
+                       "requestedPulseHz":  1600.0,
+                       "elapsedMs":  4236
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "press",
+                       "distance":  1450.5750,
+                       "requestedSpeed":  360.000,
+                       "requestedPulseHz":  1600.0,
+                       "elapsedMs":  4236
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "press",
+                       "distance":  1450.5750,
+                       "requestedSpeed":  360.000,
+                       "requestedPulseHz":  1600.0,
+                       "elapsedMs":  4236
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "press",
+                       "distance":  1450.5750,
+                       "requestedSpeed":  360.000,
+                       "requestedPulseHz":  1600.0,
+                       "elapsedMs":  4236
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "press",
+                       "distance":  1450.5750,
+                       "requestedSpeed":  360.000,
+                       "requestedPulseHz":  1600.0,
+                       "elapsedMs":  4236
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "press",
+                       "distance":  1450.5750,
+                       "requestedSpeed":  360.000,
+                       "requestedPulseHz":  1600.0,
+                       "elapsedMs":  4236
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "press",
+                       "distance":  1450.5750,
+                       "requestedSpeed":  360.000,
+                       "requestedPulseHz":  1600.0,
+                       "elapsedMs":  4236
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "press",
+                       "distance":  1450.5750,
+                       "requestedSpeed":  360.000,
+                       "requestedPulseHz":  1600.0,
+                       "elapsedMs":  4236
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "press",
+                       "distance":  1450.5750,
+                       "requestedSpeed":  360.000,
+                       "requestedPulseHz":  1600.0,
+                       "elapsedMs":  4236
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "press",
+                       "distance":  1450.5750,
+                       "requestedSpeed":  360.000,
+                       "requestedPulseHz":  1600.0,
+                       "elapsedMs":  4236
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "press",
+                       "distance":  1450.5750,
+                       "requestedSpeed":  360.000,
+                       "requestedPulseHz":  1600.0,
+                       "elapsedMs":  4236
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "press",
+                       "distance":  1450.5750,
+                       "requestedSpeed":  360.000,
+                       "requestedPulseHz":  1600.0,
+                       "elapsedMs":  4236
+                   },
+                   {
+                       "event":  "round",
+                       "axis":  "press",
+                       "pass":  true,
+                       "maxSettledErrorDeg":  0.4675,
+                       "peakTrackingErrorDeg":  2.5559,
+                       "roundMs":  88720
+                   },
+                   {
+                       "event":  "done"
+                   },
+                   {
+                       "kind":  "command",
+                       "at":  "2026-12-03T04:42:40.2789058Z",
+                       "text":  "PRESS 432 2000 1450.526064 10"
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "press",
+                       "distance":  20.0250,
+                       "requestedSpeed":  60.000,
+                       "requestedPulseHz":  266.7,
+                       "elapsedMs":  500
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "press",
+                       "distance":  20.0250,
+                       "requestedSpeed":  60.000,
+                       "requestedPulseHz":  266.7,
+                       "elapsedMs":  500
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "press",
+                       "distance":  1450.5750,
+                       "requestedSpeed":  432.000,
+                       "requestedPulseHz":  1920.0,
+                       "elapsedMs":  3602
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "press",
+                       "distance":  1450.5750,
+                       "requestedSpeed":  432.000,
+                       "requestedPulseHz":  1920.0,
+                       "elapsedMs":  3604
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "press",
+                       "distance":  1450.5750,
+                       "requestedSpeed":  432.000,
+                       "requestedPulseHz":  1920.0,
+                       "elapsedMs":  3604
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "press",
+                       "distance":  1450.5750,
+                       "requestedSpeed":  432.000,
+                       "requestedPulseHz":  1920.0,
+                       "elapsedMs":  3604
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "press",
+                       "distance":  1450.5750,
+                       "requestedSpeed":  432.000,
+                       "requestedPulseHz":  1920.0,
+                       "elapsedMs":  3604
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "press",
+                       "distance":  1450.5750,
+                       "requestedSpeed":  432.000,
+                       "requestedPulseHz":  1920.0,
+                       "elapsedMs":  3604
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "press",
+                       "distance":  1450.5750,
+                       "requestedSpeed":  432.000,
+                       "requestedPulseHz":  1920.0,
+                       "elapsedMs":  3604
+                   },
+                   {
+                       "event":  "failure",
+                       "reason":  "settled press error over 90 degrees"
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "press",
+                       "distance":  1450.5750,
+                       "requestedSpeed":  432.000,
+                       "requestedPulseHz":  1920.0,
+                       "elapsedMs":  3604
+                   },
+                   {
+                       "event":  "done"
+                   },
+                   {
+                       "kind":  "command",
+                       "at":  "2026-12-03T04:44:48.1295369Z",
+                       "text":  "TOL 10 15"
+                   },
+                   {
+                       "event":  "tolerances",
+                       "slideMm":  10.000,
+                       "pressDeg":  15.000
+                   },
+                   {
+                       "event":  "done"
+                   },
+                   {
+                       "kind":  "ropeTravel",
+                       "ropeMm":  200,
+                       "spoolDiameterMm":  15.8,
+                       "shaftDegrees":  1450.5260636223372
+                   },
+                   {
+                       "kind":  "command",
+                       "at":  "2026-12-03T04:45:24.4942216Z",
+                       "text":  "PRESS 720 2000 1450.526064 10"
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "press",
+                       "distance":  20.0250,
+                       "requestedSpeed":  60.000,
+                       "requestedPulseHz":  266.7,
+                       "elapsedMs":  502
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "press",
+                       "distance":  20.0250,
+                       "requestedSpeed":  60.000,
+                       "requestedPulseHz":  266.7,
+                       "elapsedMs":  500
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "press",
+                       "distance":  1450.5750,
+                       "requestedSpeed":  720.000,
+                       "requestedPulseHz":  3200.0,
+                       "elapsedMs":  2404
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "press",
+                       "distance":  1450.5750,
+                       "requestedSpeed":  720.000,
+                       "requestedPulseHz":  3200.0,
+                       "elapsedMs":  2404
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "press",
+                       "distance":  1450.5750,
+                       "requestedSpeed":  720.000,
+                       "requestedPulseHz":  3200.0,
+                       "elapsedMs":  2404
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "press",
+                       "distance":  1450.5750,
+                       "requestedSpeed":  720.000,
+                       "requestedPulseHz":  3200.0,
+                       "elapsedMs":  2404
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "press",
+                       "distance":  1450.5750,
+                       "requestedSpeed":  720.000,
+                       "requestedPulseHz":  3200.0,
+                       "elapsedMs":  2404
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "press",
+                       "distance":  1450.5750,
+                       "requestedSpeed":  720.000,
+                       "requestedPulseHz":  3200.0,
+                       "elapsedMs":  2404
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "press",
+                       "distance":  1450.5750,
+                       "requestedSpeed":  720.000,
+                       "requestedPulseHz":  3200.0,
+                       "elapsedMs":  2404
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "press",
+                       "distance":  1450.5750,
+                       "requestedSpeed":  720.000,
+                       "requestedPulseHz":  3200.0,
+                       "elapsedMs":  2404
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "press",
+                       "distance":  1450.5750,
+                       "requestedSpeed":  720.000,
+                       "requestedPulseHz":  3200.0,
+                       "elapsedMs":  2404
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "press",
+                       "distance":  1450.5750,
+                       "requestedSpeed":  720.000,
+                       "requestedPulseHz":  3200.0,
+                       "elapsedMs":  2404
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "press",
+                       "distance":  1450.5750,
+                       "requestedSpeed":  720.000,
+                       "requestedPulseHz":  3200.0,
+                       "elapsedMs":  2404
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "press",
+                       "distance":  1450.5750,
+                       "requestedSpeed":  720.000,
+                       "requestedPulseHz":  3200.0,
+                       "elapsedMs":  2404
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "press",
+                       "distance":  1450.5750,
+                       "requestedSpeed":  720.000,
+                       "requestedPulseHz":  3200.0,
+                       "elapsedMs":  2404
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "press",
+                       "distance":  1450.5750,
+                       "requestedSpeed":  720.000,
+                       "requestedPulseHz":  3200.0,
+                       "elapsedMs":  2404
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "press",
+                       "distance":  1450.5750,
+                       "requestedSpeed":  720.000,
+                       "requestedPulseHz":  3200.0,
+                       "elapsedMs":  2404
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "press",
+                       "distance":  1450.5750,
+                       "requestedSpeed":  720.000,
+                       "requestedPulseHz":  3200.0,
+                       "elapsedMs":  2404
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "press",
+                       "distance":  1450.5750,
+                       "requestedSpeed":  720.000,
+                       "requestedPulseHz":  3200.0,
+                       "elapsedMs":  2404
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "press",
+                       "distance":  1450.5750,
+                       "requestedSpeed":  720.000,
+                       "requestedPulseHz":  3200.0,
+                       "elapsedMs":  2404
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "press",
+                       "distance":  1450.5750,
+                       "requestedSpeed":  720.000,
+                       "requestedPulseHz":  3200.0,
+                       "elapsedMs":  2404
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "press",
+                       "distance":  1450.5750,
+                       "requestedSpeed":  720.000,
+                       "requestedPulseHz":  3200.0,
+                       "elapsedMs":  2404
+                   },
+                   {
+                       "event":  "round",
+                       "axis":  "press",
+                       "pass":  true,
+                       "maxSettledErrorDeg":  0.0879,
+                       "peakTrackingErrorDeg":  3.6176,
+                       "roundMs":  52080
+                   },
+                   {
+                       "event":  "done"
+                   },
+                   {
+                       "kind":  "command",
+                       "at":  "2026-12-03T04:46:40.0587124Z",
+                       "text":  "PRESS 864 2000 1450.526064 10"
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "press",
+                       "distance":  20.0250,
+                       "requestedSpeed":  60.000,
+                       "requestedPulseHz":  266.7,
+                       "elapsedMs":  502
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "press",
+                       "distance":  20.0250,
+                       "requestedSpeed":  60.000,
+                       "requestedPulseHz":  266.7,
+                       "elapsedMs":  500
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "press",
+                       "distance":  1450.5750,
+                       "requestedSpeed":  864.000,
+                       "requestedPulseHz":  3840.0,
+                       "elapsedMs":  2140
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "press",
+                       "distance":  1450.5750,
+                       "requestedSpeed":  864.000,
+                       "requestedPulseHz":  3840.0,
+                       "elapsedMs":  2140
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "press",
+                       "distance":  1450.5750,
+                       "requestedSpeed":  864.000,
+                       "requestedPulseHz":  3840.0,
+                       "elapsedMs":  2140
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "press",
+                       "distance":  1450.5750,
+                       "requestedSpeed":  864.000,
+                       "requestedPulseHz":  3840.0,
+                       "elapsedMs":  2140
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "press",
+                       "distance":  1450.5750,
+                       "requestedSpeed":  864.000,
+                       "requestedPulseHz":  3840.0,
+                       "elapsedMs":  2140
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "press",
+                       "distance":  1450.5750,
+                       "requestedSpeed":  864.000,
+                       "requestedPulseHz":  3840.0,
+                       "elapsedMs":  2140
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "press",
+                       "distance":  1450.5750,
+                       "requestedSpeed":  864.000,
+                       "requestedPulseHz":  3840.0,
+                       "elapsedMs":  2140
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "press",
+                       "distance":  1450.5750,
+                       "requestedSpeed":  864.000,
+                       "requestedPulseHz":  3840.0,
+                       "elapsedMs":  2140
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "press",
+                       "distance":  1450.5750,
+                       "requestedSpeed":  864.000,
+                       "requestedPulseHz":  3840.0,
+                       "elapsedMs":  2140
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "press",
+                       "distance":  1450.5750,
+                       "requestedSpeed":  864.000,
+                       "requestedPulseHz":  3840.0,
+                       "elapsedMs":  2140
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "press",
+                       "distance":  1450.5750,
+                       "requestedSpeed":  864.000,
+                       "requestedPulseHz":  3840.0,
+                       "elapsedMs":  2140
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "press",
+                       "distance":  1450.5750,
+                       "requestedSpeed":  864.000,
+                       "requestedPulseHz":  3840.0,
+                       "elapsedMs":  2140
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "press",
+                       "distance":  1450.5750,
+                       "requestedSpeed":  864.000,
+                       "requestedPulseHz":  3840.0,
+                       "elapsedMs":  2140
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "press",
+                       "distance":  1450.5750,
+                       "requestedSpeed":  864.000,
+                       "requestedPulseHz":  3840.0,
+                       "elapsedMs":  2140
+                   },
+                   {
+                       "event":  "failure",
+                       "reason":  "settled press error over 90 degrees"
+                   },
+                   {
+                       "event":  "done"
+                   },
+                   {
+                       "kind":  "ropeTravel",
+                       "ropeMm":  200,
+                       "spoolDiameterMm":  15.8,
+                       "shaftDegrees":  1450.5260636223372
+                   },
+                   {
+                       "kind":  "command",
+                       "at":  "2026-12-03T04:48:08.3546337Z",
+                       "text":  "PRESS 864 2000 1450.526064 10"
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "press",
+                       "distance":  20.0250,
+                       "requestedSpeed":  60.000,
+                       "requestedPulseHz":  266.7,
+                       "elapsedMs":  500
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "press",
+                       "distance":  20.0250,
+                       "requestedSpeed":  60.000,
+                       "requestedPulseHz":  266.7,
+                       "elapsedMs":  500
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "press",
+                       "distance":  1450.5750,
+                       "requestedSpeed":  864.000,
+                       "requestedPulseHz":  3840.0,
+                       "elapsedMs":  2140
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "press",
+                       "distance":  1450.5750,
+                       "requestedSpeed":  864.000,
+                       "requestedPulseHz":  3840.0,
+                       "elapsedMs":  2140
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "press",
+                       "distance":  1450.5750,
+                       "requestedSpeed":  864.000,
+                       "requestedPulseHz":  3840.0,
+                       "elapsedMs":  2140
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "press",
+                       "distance":  1450.5750,
+                       "requestedSpeed":  864.000,
+                       "requestedPulseHz":  3840.0,
+                       "elapsedMs":  2140
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "press",
+                       "distance":  1450.5750,
+                       "requestedSpeed":  864.000,
+                       "requestedPulseHz":  3840.0,
+                       "elapsedMs":  2140
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "press",
+                       "distance":  1450.5750,
+                       "requestedSpeed":  864.000,
+                       "requestedPulseHz":  3840.0,
+                       "elapsedMs":  2140
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "press",
+                       "distance":  1450.5750,
+                       "requestedSpeed":  864.000,
+                       "requestedPulseHz":  3840.0,
+                       "elapsedMs":  2140
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "press",
+                       "distance":  1450.5750,
+                       "requestedSpeed":  864.000,
+                       "requestedPulseHz":  3840.0,
+                       "elapsedMs":  2140
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "press",
+                       "distance":  1450.5750,
+                       "requestedSpeed":  864.000,
+                       "requestedPulseHz":  3840.0,
+                       "elapsedMs":  2140
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "press",
+                       "distance":  1450.5750,
+                       "requestedSpeed":  864.000,
+                       "requestedPulseHz":  3840.0,
+                       "elapsedMs":  2140
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "press",
+                       "distance":  1450.5750,
+                       "requestedSpeed":  864.000,
+                       "requestedPulseHz":  3840.0,
+                       "elapsedMs":  2140
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "press",
+                       "distance":  1450.5750,
+                       "requestedSpeed":  864.000,
+                       "requestedPulseHz":  3840.0,
+                       "elapsedMs":  2140
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "press",
+                       "distance":  1450.5750,
+                       "requestedSpeed":  864.000,
+                       "requestedPulseHz":  3840.0,
+                       "elapsedMs":  2140
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "press",
+                       "distance":  1450.5750,
+                       "requestedSpeed":  864.000,
+                       "requestedPulseHz":  3840.0,
+                       "elapsedMs":  2140
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "press",
+                       "distance":  1450.5750,
+                       "requestedSpeed":  864.000,
+                       "requestedPulseHz":  3840.0,
+                       "elapsedMs":  2140
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "press",
+                       "distance":  1450.5750,
+                       "requestedSpeed":  864.000,
+                       "requestedPulseHz":  3840.0,
+                       "elapsedMs":  2140
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "press",
+                       "distance":  1450.5750,
+                       "requestedSpeed":  864.000,
+                       "requestedPulseHz":  3840.0,
+                       "elapsedMs":  2140
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "press",
+                       "distance":  1450.5750,
+                       "requestedSpeed":  864.000,
+                       "requestedPulseHz":  3840.0,
+                       "elapsedMs":  2140
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "press",
+                       "distance":  1450.5750,
+                       "requestedSpeed":  864.000,
+                       "requestedPulseHz":  3840.0,
+                       "elapsedMs":  2140
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "press",
+                       "distance":  1450.5750,
+                       "requestedSpeed":  864.000,
+                       "requestedPulseHz":  3840.0,
+                       "elapsedMs":  2140
+                   },
+                   {
+                       "event":  "round",
+                       "axis":  "press",
+                       "pass":  true,
+                       "maxSettledErrorDeg":  0.8789,
+                       "peakTrackingErrorDeg":  4.5914,
+                       "roundMs":  46800
+                   },
+                   {
+                       "event":  "done"
+                   },
+                   {
+                       "kind":  "command",
+                       "at":  "2026-12-03T04:49:02.4709698Z",
+                       "text":  "PRESS 864 2600 1450.526064 10"
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "press",
+                       "distance":  20.0250,
+                       "requestedSpeed":  60.000,
+                       "requestedPulseHz":  266.7,
+                       "elapsedMs":  500
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "press",
+                       "distance":  20.0250,
+                       "requestedSpeed":  60.000,
+                       "requestedPulseHz":  266.7,
+                       "elapsedMs":  500
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "press",
+                       "distance":  1450.5750,
+                       "requestedSpeed":  864.000,
+                       "requestedPulseHz":  3840.0,
+                       "elapsedMs":  2046
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "press",
+                       "distance":  1450.5750,
+                       "requestedSpeed":  864.000,
+                       "requestedPulseHz":  3840.0,
+                       "elapsedMs":  2048
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "press",
+                       "distance":  1450.5750,
+                       "requestedSpeed":  864.000,
+                       "requestedPulseHz":  3840.0,
+                       "elapsedMs":  2048
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "press",
+                       "distance":  1450.5750,
+                       "requestedSpeed":  864.000,
+                       "requestedPulseHz":  3840.0,
+                       "elapsedMs":  2048
+                   },
+                   {
+                       "event":  "move",
+                       "axis":  "press",
+                       "distance":  1450.5750,
+                       "requestedSpeed":  864.000,
+                       "requestedPulseHz":  3840.0,
+                       "elapsedMs":  2048
+                   },
+                   {
+                       "event":  "failure",
+                       "reason":  "settled press error over 90 degrees"
+                   },
+                   {
+                       "event":  "done"
+                   }
+               ]
+}

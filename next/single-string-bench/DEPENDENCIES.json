@@ -1,0 +1,367 @@
+{
+  "core": "esp32:esp32@3.3.12",
+  "board": "esp32:esp32:esp32:EraseFlash=none",
+  "library": "installed FastAccelStepper modified 2.0.1",
+  "files": [
+    {
+      "path": "src\\AVRStepperPins.h",
+      "sha256": "FF158222C263A0788A5F678E0273A5D0502C55DD7190852C5A81F4C0DF78A709"
+    },
+    {
+      "path": "src\\FasNAxis.h",
+      "sha256": "E3B7316D83975AFA33C09C56D001DED55AF73ED836E0E9095CCB97C77CFB867C"
+    },
+    {
+      "path": "src\\FastAccelStepper_idf4_esp32_pcnt.cpp",
+      "sha256": "D090E212AE6D28CE77F560CC45F4838C6D7E0C8A831E5A4AAE9C0912414B595B"
+    },
+    {
+      "path": "src\\FastAccelStepper_idf5_esp32_pcnt.cpp",
+      "sha256": "9F5236F356DF3A97025CC52898DFAC94E7F22278AE7C8187B8E780C1DEEB8066"
+    },
+    {
+      "path": "src\\FastAccelStepper_idf6_esp32_pcnt.cpp",
+      "sha256": "9B870CCC6A2E21EA00F4627B9A08EBCC20CDB97E532E105F0D886A23AED3CBE4"
+    },
+    {
+      "path": "src\\FastAccelStepper.cpp",
+      "sha256": "3C9D4609C1671794AFA7F04B63EDF9805BE1FBE8F4E6D265C2E339A8B9517A70"
+    },
+    {
+      "path": "src\\FastAccelStepper.h",
+      "sha256": "190290AACF3BCE4B4320EAD0C7552016FA69CD2FECEB9CC93A0ACF1B2C79DB19"
+    },
+    {
+      "path": "src\\FastAccelStepperEngine.cpp",
+      "sha256": "26AB1930D44710456CF95D56884935201EEFB3FA2FA85440429BA96B3D42D497"
+    },
+    {
+      "path": "src\\FastAccelStepperEngine.h",
+      "sha256": "699789D84AACC09477549A4EC43AF4469F41BA925D609674BAAA1F19ACF0FB40"
+    },
+    {
+      "path": "src\\FasTimed.h",
+      "sha256": "7310876786DE5BC85AAC3378FB192D2AB731406312F2BB189A42A031F52FBAE5"
+    },
+    {
+      "path": "src\\fas_arch\\arduino_avr.h",
+      "sha256": "6FFE513A32EBF819B72528F270426D3C4BE255C90058D505BD33C2C3A2733E51"
+    },
+    {
+      "path": "src\\fas_arch\\arduino_esp32.h",
+      "sha256": "62D109B8082EA9AD5C3EAD1AEA2585AB741C5CFCCA3597DCE5304BADDFCD7B1A"
+    },
+    {
+      "path": "src\\fas_arch\\arduino_rp_pico.h",
+      "sha256": "950712F70311FE3924BBAA302F0A1E74383DCC1DCC7D33617E3D64DEBFE05D6F"
+    },
+    {
+      "path": "src\\fas_arch\\arduino_sam.h",
+      "sha256": "2AF8A736996BA8FD8AAACAB26D7C0C4F58D09BE873E46CD0843FC44F48090C23"
+    },
+    {
+      "path": "src\\fas_arch\\arduino_samd.h",
+      "sha256": "9D9FFD5129A9DC26A9D1D9704D7365E7E6025EB9703A318F4B7C15BA288A44FD"
+    },
+    {
+      "path": "src\\fas_arch\\arduino_teensy.h",
+      "sha256": "69F52662DC160E35D3B27FD0074FB5F67D90A42E1E4BA71E1D97017B6FBC60B9"
+    },
+    {
+      "path": "src\\fas_arch\\common_esp32.h",
+      "sha256": "B19DC4887B4E35B6C8A6623F9FA891ED54F04286E04749AFAE4A601E33EB2563"
+    },
+    {
+      "path": "src\\fas_arch\\common_rp_pico.h",
+      "sha256": "920CCC109783CD9AE9236EE9E7E165F471E49FE979D3961B16BBBAE70C68333D"
+    },
+    {
+      "path": "src\\fas_arch\\common.h",
+      "sha256": "05F26B4E2FAE8E1066BAF5DE827AA78C6B4F9DF2C8956547A0166EF10BC432FA"
+    },
+    {
+      "path": "src\\fas_arch\\espidf_esp32.h",
+      "sha256": "CF324806C4AABFA1AD93B4C1C140F07F2D27F9373C80866895077460E9ED6329"
+    },
+    {
+      "path": "src\\fas_arch\\pico_sdk_rp_pico.h",
+      "sha256": "B17EC1E520834E5DAA417B10FF7DD6A4C8DB6EB47B7B7B6594052BC895B5AC38"
+    },
+    {
+      "path": "src\\fas_arch\\result_codes.h",
+      "sha256": "013267FD3E542F02333A9600E117B83DF877EA61374F01D6C355B7CE7BBBAC4F"
+    },
+    {
+      "path": "src\\fas_arch\\test_pc.h",
+      "sha256": "BAABFB208A21762E649728FB6F106B2BC605A99A8EAF0148627901A1AFBB606A"
+    },
+    {
+      "path": "src\\fas_member\\add_queue_entry.h",
+      "sha256": "350AC0048D591074B87D15676341D3BB602403D2DDA6644685613F70E2B3C397"
+    },
+    {
+      "path": "src\\fas_member\\move_timed.h",
+      "sha256": "61432633C96F5C7680FED90CAA646AC374E1A6CE564F9C73EFE73A071C6FB488"
+    },
+    {
+      "path": "src\\fas_naxis\\dda.h",
+      "sha256": "656B3294B708C8FEF13D359C334AAB55ED3835BC9C9D13E4E8E02AB5F04F974B"
+    },
+    {
+      "path": "src\\fas_naxis\\linear.h",
+      "sha256": "49352A450D4D47F1CEADA7922BBE6A250B324D8E6639AFB7C3244C3308BDD1E5"
+    },
+    {
+      "path": "src\\fas_naxis\\overshoot.h",
+      "sha256": "3AD0F9230BEADE516EC334F889976844E283891064DEDEDE22ECA559C8180A42"
+    },
+    {
+      "path": "src\\fas_naxis\\ramp_law.h",
+      "sha256": "E4E2AFCC2C50A0BFEDEE49A2D63B6649E5B329CC1EE3E88615834C55F58900E7"
+    },
+    {
+      "path": "src\\fas_naxis\\ramp_map.h",
+      "sha256": "042931AB904C46EF4E0BDB6F6C197D5508DB8E8CE636E275F372EE5D183CD30C"
+    },
+    {
+      "path": "src\\fas_naxis\\remaining.h",
+      "sha256": "0FA527A62C45A66D0542574301883DF8C63747DA171FAAB16D8C4CF1CFEA53AF"
+    },
+    {
+      "path": "src\\fas_queue\\base.h",
+      "sha256": "89424D2C9CFDAC455FF687AAA0E7561D48B05BEACAAB896ADCD88DE161D7FA83"
+    },
+    {
+      "path": "src\\fas_queue\\protocol.h",
+      "sha256": "AAE33E40D6FC865043FBEA05D9C2B427C6E4A93E3092192C47056B234792CC8F"
+    },
+    {
+      "path": "src\\fas_queue\\queue_add_entry.cpp",
+      "sha256": "7666FF27CD41FD3DEB704AEDDAE005A684FEC8F8151FE2222BF0C9F573231396"
+    },
+    {
+      "path": "src\\fas_queue\\queue_get_position.cpp",
+      "sha256": "6A1A8F3DFF8E287B3C75427C7398DCC01033AE15E6E5D857938B2971AB34A1BA"
+    },
+    {
+      "path": "src\\fas_queue\\queue_init.cpp",
+      "sha256": "0C4741C058F48A182583D63469B5DB87B2E1E01234BEC92F34E5D4503E5A5E87"
+    },
+    {
+      "path": "src\\fas_queue\\queue_utils.cpp",
+      "sha256": "D7A7EE1427A62B20A1F741DAE035258368E63B1432EE3D5D53524E4CC56E60CE"
+    },
+    {
+      "path": "src\\fas_queue\\queue.h",
+      "sha256": "54DC0D05AACD8C4659EA1EEDEF1B3E44D2011E17EBB629044CE9E65138585206"
+    },
+    {
+      "path": "src\\fas_queue\\stepper_queue.h",
+      "sha256": "A30732331E2C914FAB2711D1FC7EED51855D8FAE9ECB3736DD60E791AED52D72"
+    },
+    {
+      "path": "src\\fas_ramp\\RampCalculator.cpp",
+      "sha256": "D873EFE8BE62CE1A82437D55FC8E9106D4887ED677DF21C91DEAFD2965A6B52A"
+    },
+    {
+      "path": "src\\fas_ramp\\RampCalculator.h",
+      "sha256": "03762D1FFD6960813F0209F42AE2D35A3DB672BE8EA4923FAA329975CA4E2A93"
+    },
+    {
+      "path": "src\\fas_ramp\\RampControl.cpp",
+      "sha256": "135B448EA016516E4C8DCAD47E3B2FCECDEB10B65284DA70DE8E05D86C8D29D9"
+    },
+    {
+      "path": "src\\fas_ramp\\RampControl.h",
+      "sha256": "9693B52CE5624006846C2259D79A0C5699715F999E11AA5507F5D7D3ADFDB6A4"
+    },
+    {
+      "path": "src\\fas_ramp\\RampGenerator.cpp",
+      "sha256": "BFAD594C8E744F3188620C30050FACEADB3D5DC8AE38776B3B5934824386CF1E"
+    },
+    {
+      "path": "src\\fas_ramp\\RampGenerator.h",
+      "sha256": "004AD22D413F70989839315EC7D7F3BDCD35D13AEB45FE1B09E4975F1DFB6477"
+    },
+    {
+      "path": "src\\log2\\Log2Representation.cpp",
+      "sha256": "3FAFBB33713F984B5B2EA14707243A4BCEEDDBBB92D71105FD723388F40001C9"
+    },
+    {
+      "path": "src\\log2\\Log2Representation.h",
+      "sha256": "7A232D717B7FB2A76DD23F148193A7E34C47FF63728950287947B05B7E2D24EC"
+    },
+    {
+      "path": "src\\log2\\Log2RepresentationConst.h",
+      "sha256": "CFA9F3749E7AA8E84CCB5E514750E44B436209D2173AB96CF43F3DD1B585367C"
+    },
+    {
+      "path": "src\\pd_avr\\avr_queue.cpp",
+      "sha256": "1D8AE19A8BE86E877F1F485B7ED74846880DD0F4C56DC9107237FD83AD551129"
+    },
+    {
+      "path": "src\\pd_avr\\avr_queue.h",
+      "sha256": "EFBDDD737944F891750940D7293F6E9AE80E51C274B5E91B96281286482A2906"
+    },
+    {
+      "path": "src\\pd_avr\\pd_config.h",
+      "sha256": "AFE8F7623524D37C62933591B6F1138105E2F7E96B31A6A2A104BB454C282D9C"
+    },
+    {
+      "path": "src\\pd_esp32\\esp32_queue.cpp",
+      "sha256": "6FB887DE85369D64364C896CC5E686FE3CE0569A0CFBBFB39D9C06D4F7576D80"
+    },
+    {
+      "path": "src\\pd_esp32\\esp32_queue.h",
+      "sha256": "3D85360F5C7881D451D89C4BE688E4367DEBD72E97F8BED855EF1BF294930455"
+    },
+    {
+      "path": "src\\pd_esp32\\i2s_constants.h",
+      "sha256": "188474D89F1370BD88FE94E159C17062BD8B024B7EB183E5EDA1D5A8F3B3774A"
+    },
+    {
+      "path": "src\\pd_esp32\\i2s_fill.cpp",
+      "sha256": "0B0FF83FFA94C5812D4335FB12F0F16C0E40DFC79339C7C867284DB7B5CE0810"
+    },
+    {
+      "path": "src\\pd_esp32\\i2s_fill.h",
+      "sha256": "8E2669008F3BC8E2A91257E35065E87C82DE713FD1D10D4C16A93018869780D2"
+    },
+    {
+      "path": "src\\pd_esp32\\i2s_manager.cpp",
+      "sha256": "7506DD9AE9FCF3C496E03B40B0CC92EE7F7422D5157B5BC4D70ABD41485760BC"
+    },
+    {
+      "path": "src\\pd_esp32\\i2s_manager.h",
+      "sha256": "942A1E8113DFE039ED424D4C569066355EAB79322136EFF5E07D2FFCA3AD1C44"
+    },
+    {
+      "path": "src\\pd_esp32\\pd_config_idf4.h",
+      "sha256": "7CA19D4A6BE2F270E2121104AACD9B1A0738921C838EA2E0D17A50B37B31ACED"
+    },
+    {
+      "path": "src\\pd_esp32\\pd_config_idf5.h",
+      "sha256": "86523CD2EBEF9CF06F8ADD665B382474BE84D5C442A289B941950E843FD3F69D"
+    },
+    {
+      "path": "src\\pd_esp32\\pd_config_idf6.h",
+      "sha256": "C4A8B7F309DDDF589E81D41EFE50D3C3557C5FAB73F9EDE23F14EC6B121E67B0"
+    },
+    {
+      "path": "src\\pd_esp32\\pd_config.h",
+      "sha256": "1ACFC16F04E199C6F560FBF2ADB8024BDB8264F80EF8606D947C852C058E9CDA"
+    },
+    {
+      "path": "src\\pd_esp32\\StepperISR_esp32_i2s.cpp",
+      "sha256": "768000C6632819E692E215637D7B2BC9EE244FCD6FE42C4A90C489611FE0C458"
+    },
+    {
+      "path": "src\\pd_esp32\\StepperISR_idf4_esp32_mcpwm_pcnt.cpp",
+      "sha256": "C5C92600690BBA28AFA8AD04B70C92537A9D474DB85532E632920DDD76758D95"
+    },
+    {
+      "path": "src\\pd_esp32\\StepperISR_idf5_esp32_mcpwm_pcnt.cpp",
+      "sha256": "E9BF6F39F236CB6BFE0A35ADB75DEFC81EF77B7F6A32F4CBE9662E4ACF6D1905"
+    },
+    {
+      "path": "src\\pd_esp32\\StepperISR_idf6_esp32_mcpwm_pcnt.cpp",
+      "sha256": "0DFE08124F529C5277ED461C34E36E81B4BF24B05A6AEB0C7B2CD65F6366072F"
+    },
+    {
+      "path": "src\\pd_esp32\\StepperISR_rmt_v1_esp32.cpp",
+      "sha256": "E4CA5FB8F20B26A4C5A49CC8DB7F1B71FC920D0570675C0FB4F254C62C4C9054"
+    },
+    {
+      "path": "src\\pd_esp32\\StepperISR_rmt_v1_esp32c3.cpp",
+      "sha256": "71C3E0015393F75BDC9E66B94D3787F9F993FD8AE7C1B6AB7E76F4A53ED14ADE"
+    },
+    {
+      "path": "src\\pd_esp32\\StepperISR_rmt_v1_esp32s3.cpp",
+      "sha256": "4B9452392F2A82F85EA34EF2A41BA2976BB23C0D736C39C1A329FF67CCABA9C6"
+    },
+    {
+      "path": "src\\pd_esp32\\StepperISR_rmt_v1.cpp",
+      "sha256": "16EBE3436130E968CB0596C96DF55AEE86C4AD69709A44EA26C49F70FF277E9B"
+    },
+    {
+      "path": "src\\pd_esp32\\StepperISR_rmt_v2_encode.cpp",
+      "sha256": "0036AFB1B5968E6DD7499A1FBC5B411585F7F56CAE199669ABF9FF40B106C460"
+    },
+    {
+      "path": "src\\pd_esp32\\StepperISR_rmt_v2.cpp",
+      "sha256": "510C401C5C6D6B68A16CFBFCD511A48F0C2B731AC468C9A0534B78D0FA83DF9F"
+    },
+    {
+      "path": "src\\pd_esp32\\test_probe.h",
+      "sha256": "0A4327257CBB45DD167A9CDF61BBEA79ACF4A4985AAADB316572C0459D271203"
+    },
+    {
+      "path": "src\\pd_pico\\pd_config.h",
+      "sha256": "78B20F52388C82543012FE7DEB1B505248313B41FAD618F967E65A34B261422A"
+    },
+    {
+      "path": "src\\pd_pico\\pico_pio.cpp",
+      "sha256": "B92655B19BC6DFAB9B34A36224E6F9258F67A0178AA79D6CB7BC3703E6F2AB16"
+    },
+    {
+      "path": "src\\pd_pico\\pico_pio.h",
+      "sha256": "99F4E420265424C22F2B23ADABE9CF45FAE0AAD3C6618A828A69B3C3414416A2"
+    },
+    {
+      "path": "src\\pd_pico\\pico_queue.cpp",
+      "sha256": "466CE0F1C13F270011741A135E121FB3812B3538E0585D205FBB7737A5075A9F"
+    },
+    {
+      "path": "src\\pd_pico\\pico_queue.h",
+      "sha256": "DCA4396B13B1D18131F8862A8A4BDE32953E26866FA3AB9C2891C81897BED0E9"
+    },
+    {
+      "path": "src\\pd_sam\\pd_config.h",
+      "sha256": "23802C4A79CC683ADED9F991833CEDBD3CAD062A8BF9B85276D475832E1C2012"
+    },
+    {
+      "path": "src\\pd_sam\\sam_queue.cpp",
+      "sha256": "B4DD4692EC68B104D788656BDA4133D1A7126E5C3ABA98EAD1EBAFBAE61B155D"
+    },
+    {
+      "path": "src\\pd_sam\\sam_queue.h",
+      "sha256": "CCE9D07CCF65A677035A9365AFB4145C5DBB8EC40084117DFD9E702F622172B9"
+    },
+    {
+      "path": "src\\pd_samd\\pd_config.h",
+      "sha256": "03E6C31E427D96CD3AAF757DC193C58AB7DD174536786EE124A4132F8DB0CF8E"
+    },
+    {
+      "path": "src\\pd_samd\\samd_queue.cpp",
+      "sha256": "1B49264BFE505FA4265C625EAE5B8F28CC4297E88CF3FD91FDA3D6A44F474932"
+    },
+    {
+      "path": "src\\pd_samd\\samd_queue.h",
+      "sha256": "BEFB4DFFDE48322785FF756149E552A11FEF9803101F314321B7C33DAE18BAD1"
+    },
+    {
+      "path": "src\\pd_teensy\\pd_config.h",
+      "sha256": "3192EA45E3071F6450468B1FA363D67D571545E41570874DE540FFFF01312425"
+    },
+    {
+      "path": "src\\pd_teensy\\teensy_queue.cpp",
+      "sha256": "630E710AF4ACA1B8F673AFBFD9C2D25C2572AAE00D0605E02B08DBE2DF7DDA82"
+    },
+    {
+      "path": "src\\pd_teensy\\teensy_queue.h",
+      "sha256": "A39FA902D4F24ECCD44A1FB6CD46D11FD98ADD83B4E1F4B2417B44BC617EE359"
+    },
+    {
+      "path": "src\\pd_test\\dir_change_pause.h",
+      "sha256": "59D3629C797AFA459AEB6008CB4A3644A2E4DE3C909A4C82C1D63B00ADD86915"
+    },
+    {
+      "path": "src\\pd_test\\pd_config.h",
+      "sha256": "835D2C4F933FEFE4DEA34CEB5941AFFBEB5D2CF6EBA8E403B64A26E477EE2E8E"
+    },
+    {
+      "path": "src\\pd_test\\test_queue.h",
+      "sha256": "91EDB2D7BCA63FB5509AEE3020E6AC86BFAAB98ADE84D62F71C8F4892AE93FD4"
+    }
+  ]
+}

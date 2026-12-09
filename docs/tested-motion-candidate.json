@@ -1,0 +1,19 @@
+{
+  "status": "candidate-awaiting-corrected-home-and-loaded-verification",
+  "source": "user supplied diagnostic log 2026-12-02",
+  "slide": {
+    "requestedSpeedMmS": 1433.273,
+    "accelerationMmS2": 2000,
+    "reachedPeakSpeed": "not established",
+    "returnErrorMm": 0.1
+  },
+  "press": {
+    "requestedSpeedDegS": 864,
+    "accelerationDegS2": 2000,
+    "loaded": false,
+    "ropeMm": 200,
+    "spoolMm": 15.8,
+    "settledErrorDeg": 0.8789
+  },
+  "applyAutomatically": false
+}

@@ -1,0 +1,39 @@
+/* Isolated installed-Chrome smoke test. No real microphone, user profile, or server. */
+'use strict';
+const {spawn}=require('node:child_process');const fs=require('node:fs/promises');const path=require('node:path');const {pathToFileURL}=require('node:url');const assert=require('node:assert/strict');
+const root=path.resolve(__dirname,'..'),profile=path.resolve(__dirname,'.browser-profile-'+Date.now()),shots=path.join(__dirname,'screenshots');
+const chrome=process.env.CHROME_PATH || 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
+const delay=ms=>new Promise(r=>setTimeout(r,ms));let proc,ws;let seq=0;const pending=new Map(),errors=[];
+function call(method,params={}){return new Promise((resolve,reject)=>{const id=++seq,timer=setTimeout(()=>{pending.delete(id);reject(new Error('CDP timeout: '+method));},10000);pending.set(id,{resolve:v=>{clearTimeout(timer);resolve(v);},reject:e=>{clearTimeout(timer);reject(e);}});ws.send(JSON.stringify({id,method,params}));});}
+async function evaluate(expression){const r=await call('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw new Error(r.exceptionDetails.text+' '+JSON.stringify(r.exceptionDetails.exception));return r.result.value;}
+async function until(expression){for(let i=0;i<50;i++){if(await evaluate(expression))return;await delay(100);}throw new Error('Condition timed out: '+expression);}
+async function shot(name){await fs.mkdir(shots,{recursive:true});const r=await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});await fs.writeFile(path.join(shots,name+'.png'),Buffer.from(r.data,'base64'));}
+async function main(){
+  await fs.mkdir(profile,{recursive:true});
+  proc=spawn(chrome,['--headless=new','--disable-gpu','--no-first-run','--no-default-browser-check','--disable-extensions','--user-data-dir='+profile,'--remote-debugging-port=0','about:blank'],{stdio:['ignore','ignore','pipe'],windowsHide:true});
+  const endpoint=await new Promise((resolve,reject)=>{let log='';const timer=setTimeout(()=>reject(new Error('Browser did not expose its isolated test endpoint. '+log.slice(-1500))),15000);proc.on('exit',(code)=>{clearTimeout(timer);reject(new Error('Browser exited before endpoint, code '+code+'. '+log.slice(-1500)));});proc.on('error',e=>{clearTimeout(timer);reject(e);});proc.stderr.on('data',chunk=>{log+=chunk;const m=/DevTools listening on (ws:\/\/\S+)/.exec(log);if(m){clearTimeout(timer);resolve(m[1]);}});});
+  const address=new URL(endpoint),response=await fetch('http://'+address.host+'/json/new?about:blank',{method:'PUT'}),target=await response.json();
+  ws=new WebSocket(target.webSocketDebuggerUrl);await new Promise((resolve,reject)=>{ws.onopen=resolve;ws.onerror=reject;});
+  ws.onmessage=event=>{const m=JSON.parse(event.data);if(m.id){const p=pending.get(m.id);if(p){pending.delete(m.id);m.error?p.reject(new Error(JSON.stringify(m.error))):p.resolve(m.result);}}else if(m.method==='Runtime.exceptionThrown')errors.push(m.params.exceptionDetails);};
+  await call('Runtime.enable');await call('Page.enable');await call('Emulation.setDeviceMetricsOverride',{width:1365,height:1000,deviceScaleFactor:1,mobile:false});
+  await call('Page.addScriptToEvaluateOnNewDocument',{source:`window.deviceCalls={mic:0,serial:0,midi:0};Object.defineProperty(navigator,'mediaDevices',{configurable:true,value:{getUserMedia:async()=>{deviceCalls.mic++;throw new DOMException('Test permission denied','NotAllowedError')}}});Object.defineProperty(navigator,'serial',{configurable:true,value:{requestPort:()=>{deviceCalls.serial++;throw new Error('Unexpected serial access')},getPorts:()=>{deviceCalls.serial++;return Promise.resolve([])}}});navigator.requestMIDIAccess=()=>{deviceCalls.midi++;throw new Error('Unexpected MIDI access')};`});
+  await call('Page.navigate',{url:pathToFileURL(path.join(root,'index.html')).href});await until("typeof TwoStringApp==='object' && document.getElementById('noteRows').children.length===14");
+  assert.deepEqual(await evaluate('deviceCalls'),{mic:0,serial:0,midi:0});assert.equal(await evaluate('TwoStringApp.getState().result.invalid'),0);assert.match(await evaluate("document.getElementById('evidenceStatus').textContent"),/No measurements/);assert.equal(await evaluate("document.querySelectorAll('canvas').length"),2);
+  await shot('simulator-desktop');
+  await evaluate("document.getElementById('play').click()");await delay(350);assert.ok(await evaluate('TwoStringApp.getState().now')>0);await evaluate("document.getElementById('play').click()");const paused=await evaluate('TwoStringApp.getState().now');await delay(160);assert.equal(await evaluate('TwoStringApp.getState().now'),paused);
+  await evaluate("document.getElementById('seek').value='3000';document.getElementById('seek').dispatchEvent(new Event('input'))");assert.equal(await evaluate('TwoStringApp.getState().now'),3000);
+  await evaluate("document.getElementById('tuning').value='unknown';document.getElementById('tuning').dispatchEvent(new Event('change'))");assert.ok(await evaluate('TwoStringApp.getState().result.invalid')>0);assert.equal(await evaluate('TwoStringApp.getState().project.strings[1].openMidi'),null);
+  await evaluate("document.getElementById('tuning').value='55';document.getElementById('tuning').dispatchEvent(new Event('change'));document.getElementById('demo').value='capacity';document.getElementById('demo').dispatchEvent(new Event('change'))");assert.equal(await evaluate('TwoStringApp.getState().result.invalid'),3);assert.match(await evaluate("document.getElementById('planMessage').textContent"),/no allocation/);
+  await evaluate("document.getElementById('tuning').value='59';document.getElementById('tuning').dispatchEvent(new Event('change'));document.getElementById('demo').value='study';document.getElementById('demo').dispatchEvent(new Event('change'));document.querySelector('.performance').scrollIntoView()");await shot('simulator-score');
+  await call('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});await evaluate('window.scrollTo(0,0);TwoStringApp.render()');assert.ok(await evaluate('document.documentElement.scrollWidth<=window.innerWidth+1'));await shot('simulator-mobile');
+  assert.deepEqual(await evaluate('deviceCalls'),{mic:0,serial:0,midi:0});
+  await call('Emulation.setDeviceMetricsOverride',{width:1365,height:1000,deviceScaleFactor:1,mobile:false});await call('Page.navigate',{url:pathToFileURL(path.join(root,'microphone.html')).href});await until("typeof TwoStringSignalInspector==='object'");assert.deepEqual(await evaluate('deviceCalls'),{mic:0,serial:0,midi:0});assert.equal(await evaluate('TwoStringSignalInspector.state.status'),'off');await shot('microphone-off');
+  await evaluate("document.getElementById('enableMic').click()");await until("TwoStringSignalInspector.state.status==='error'");assert.equal(await evaluate('deviceCalls.mic'),1);assert.match(await evaluate("document.getElementById('captureStatus').className"),/error/);assert.equal(await evaluate('TwoStringSignalInspector.state.frames'),0);await shot('microphone-denied');
+  assert.deepEqual(errors,[]);console.log('PASS: real Chrome file:// UI, transport, seek, tuning, conflicts, narrow layout, no automatic device access, separate microphone off/denied states. Screenshots: tests/screenshots/.');
+}
+main().catch(error=>{console.error(error);process.exitCode=1;}).finally(async()=>{
+  if(ws){try{await call('Browser.close');}catch(_){}ws.close();}
+  if(proc&&!proc.killed)proc.kill();await delay(400);
+  // Only delete this test's resolved, direct-child profile directory, never a user profile.
+  if(path.dirname(profile)===path.resolve(__dirname)&&path.basename(profile).startsWith('.browser-profile-'))try{await fs.rm(profile,{recursive:true,force:true,maxRetries:5,retryDelay:200});}catch(error){console.error('Temporary profile cleanup:',error.message);}
+});

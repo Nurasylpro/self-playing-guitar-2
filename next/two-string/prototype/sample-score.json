@@ -1,0 +1,181 @@
+{
+  "version": 1,
+  "mode": "simulation",
+  "title": "Original two-string study",
+  "ppq": 480,
+  "tempo": [
+    {
+      "atTick": 0,
+      "bpm": 48,
+      "beatUnitDenominator": 4
+    }
+  ],
+  "meter": [
+    {
+      "atTick": 0,
+      "numerator": 4,
+      "denominator": 4
+    }
+  ],
+  "strings": [
+    {
+      "id": "s1",
+      "openMidi": 64,
+      "minFret": 0,
+      "maxFret": 12,
+      "tuningStatus": "existing-reference",
+      "calibration": null
+    },
+    {
+      "id": "s2",
+      "openMidi": 59,
+      "minFret": 0,
+      "maxFret": 12,
+      "tuningStatus": "user-configured",
+      "calibration": null
+    }
+  ],
+  "notes": [
+    {
+      "id": "n1",
+      "voiceId": "melody",
+      "pitchMidi": 64,
+      "onsetTick": 0,
+      "durationTicks": 960,
+      "gateRatio": 0.6,
+      "preferredString": "s1",
+      "articulation": "pluck"
+    },
+    {
+      "id": "n2",
+      "voiceId": "accompaniment",
+      "pitchMidi": 59,
+      "onsetTick": 0,
+      "durationTicks": 960,
+      "gateRatio": 0.6,
+      "preferredString": "s2",
+      "articulation": "pluck"
+    },
+    {
+      "id": "n3",
+      "voiceId": "melody",
+      "pitchMidi": 68,
+      "onsetTick": 960,
+      "durationTicks": 960,
+      "gateRatio": 0.6,
+      "preferredString": "s1",
+      "articulation": "pluck"
+    },
+    {
+      "id": "n4",
+      "voiceId": "accompaniment",
+      "pitchMidi": 64,
+      "onsetTick": 960,
+      "durationTicks": 960,
+      "gateRatio": 0.6,
+      "preferredString": "s2",
+      "articulation": "pluck"
+    },
+    {
+      "id": "n5",
+      "voiceId": "melody",
+      "pitchMidi": 71,
+      "onsetTick": 1920,
+      "durationTicks": 960,
+      "gateRatio": 0.6,
+      "preferredString": "s1",
+      "articulation": "pluck"
+    },
+    {
+      "id": "n6",
+      "voiceId": "accompaniment",
+      "pitchMidi": 63,
+      "onsetTick": 1920,
+      "durationTicks": 960,
+      "gateRatio": 0.6,
+      "preferredString": "s2",
+      "articulation": "pluck"
+    },
+    {
+      "id": "n7",
+      "voiceId": "melody",
+      "pitchMidi": 69,
+      "onsetTick": 2880,
+      "durationTicks": 960,
+      "gateRatio": 0.6,
+      "preferredString": "s1",
+      "articulation": "pluck"
+    },
+    {
+      "id": "n8",
+      "voiceId": "accompaniment",
+      "pitchMidi": 66,
+      "onsetTick": 2880,
+      "durationTicks": 960,
+      "gateRatio": 0.6,
+      "preferredString": "s2",
+      "articulation": "pluck"
+    },
+    {
+      "id": "n9",
+      "voiceId": "melody",
+      "pitchMidi": 68,
+      "onsetTick": 3840,
+      "durationTicks": 960,
+      "gateRatio": 0.6,
+      "preferredString": "s1",
+      "articulation": "pluck"
+    },
+    {
+      "id": "n10",
+      "voiceId": "accompaniment",
+      "pitchMidi": 64,
+      "onsetTick": 3840,
+      "durationTicks": 960,
+      "gateRatio": 0.6,
+      "preferredString": "s2",
+      "articulation": "pluck"
+    },
+    {
+      "id": "n11",
+      "voiceId": "melody",
+      "pitchMidi": 66,
+      "onsetTick": 4800,
+      "durationTicks": 960,
+      "gateRatio": 0.6,
+      "preferredString": "s1",
+      "articulation": "pluck"
+    },
+    {
+      "id": "n12",
+      "voiceId": "accompaniment",
+      "pitchMidi": 63,
+      "onsetTick": 4800,
+      "durationTicks": 960,
+      "gateRatio": 0.6,
+      "preferredString": "s2",
+      "articulation": "pluck"
+    },
+    {
+      "id": "n13",
+      "voiceId": "melody",
+      "pitchMidi": 64,
+      "onsetTick": 5760,
+      "durationTicks": 1920,
+      "gateRatio": 0.6,
+      "preferredString": "s1",
+      "articulation": "pluck"
+    },
+    {
+      "id": "n14",
+      "voiceId": "accompaniment",
+      "pitchMidi": 59,
+      "onsetTick": 5760,
+      "durationTicks": 1920,
+      "gateRatio": 0.6,
+      "preferredString": "s2",
+      "articulation": "pluck"
+    }
+  ],
+  "rests": []
+}

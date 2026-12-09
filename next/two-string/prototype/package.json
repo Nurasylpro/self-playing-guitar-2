@@ -1,0 +1,1 @@
+{"name":"two-string-offline-prototype","version":"1.0.0","private":true,"description":"Buildless, isolated two-string score simulator and opt-in local signal inspector","scripts":{"test":"node --test tests/*.test.cjs","test:browser":"node tests/browser-smoke.cjs"}}

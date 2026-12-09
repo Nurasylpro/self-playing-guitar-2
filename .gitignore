@@ -1,0 +1,15 @@
+# Build output, backups and local test binaries
+work/
+.build/
+build/
+*.exe
+*.o
+*.d
+*.elf
+*.map
+*.bin
+
+# Keep real hardware measurements
+!/work/
+/work/*
+!/work/motor-results/

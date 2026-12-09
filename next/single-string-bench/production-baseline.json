@@ -1,0 +1,182 @@
+[
+  {
+    "path": "firmware\\guitar_robot\\controller.cpp",
+    "sha256": "645D0157732926181C469CAA7216B2118761982D45B94699D39DDEDEC2C35377"
+  },
+  {
+    "path": "firmware\\guitar_robot\\controller.h",
+    "sha256": "47C0BD189FAA9171DDDF2C0E54A13C303FC7AC81C6F566FC11B5151FABA498EF"
+  },
+  {
+    "path": "firmware\\guitar_robot\\guitar_robot.ino",
+    "sha256": "8CF002DDE5947538FB728231D0FA6A42FEA9698C84A866673FBBE8501179A352"
+  },
+  {
+    "path": "firmware\\guitar_robot\\motion_math.h",
+    "sha256": "D6305CDAA2ABDB5B0EB558463B22E754FB5D30EF561AB3C44FD2A3B7895125C2"
+  },
+  {
+    "path": "firmware\\guitar_robot\\motion_trial.h",
+    "sha256": "95BF69F5397F0722620513268080A9E7F0DA66F8837B094113CF7D11B964A93F"
+  },
+  {
+    "path": "firmware\\guitar_robot\\pick_servo.h",
+    "sha256": "ADF302A5AB87957E4FD11C351A4842DFDE6BCA8E8BCF718AE66799121FAAF474"
+  },
+  {
+    "path": "firmware\\guitar_robot\\pulse_engine.cpp",
+    "sha256": "AAB6DD73FF87B07A838CBEE921BAFC8D4415AF31D93D5BE1FF0DBD1DC7C9CEFD"
+  },
+  {
+    "path": "firmware\\guitar_robot\\pulse_engine.h",
+    "sha256": "CB23943F71D5B6A7EC5C71CF03127BCD18F941EED3546D18EF850AFF6A14E853"
+  },
+  {
+    "path": "firmware\\guitar_robot\\smooth_cruise.h",
+    "sha256": "046C083DFA56A517BA7ECB7EE5FE2D250E98F064FBAE8588C2C9C11840C0B4BC"
+  },
+  {
+    "path": "firmware\\guitar_robot\\song_player.h",
+    "sha256": "1DF31B2F4EA9FF67F9CA590BA8761775A21A9ADA89E709AAB0139EECDB981DFB"
+  },
+  {
+    "path": "firmware\\guitar_robot\\songs.h",
+    "sha256": "AC1DBEE463DEE55BAC72179C7C099DB38E537CBAF7306C066AF8B8AEA62074FF"
+  },
+  {
+    "path": "firmware\\motor_diagnostic\\motor_diagnostic.ino",
+    "sha256": "1623580C0D0629E2A1FC2C3798C04D84025AA5901387D8C7B875CA7D46837797"
+  },
+  {
+    "path": "firmware\\motor_diagnostic\\pulse_engine.cpp",
+    "sha256": "8473412321049C43DB754344A0EC7597826B22BB395AEB2729D5FB51EF7D764A"
+  },
+  {
+    "path": "tests\\cli_workflow.ps1",
+    "sha256": "C0C7C77EA3AB445D3CE8A58647FE98589144F1A42D44C14510C702F48F2C76A6"
+  },
+  {
+    "path": "tests\\cruise_test.cpp",
+    "sha256": "8D855E5303F32C32253CCDF1917F9445D9951FD6E76605E96444CFE85CC638B9"
+  },
+  {
+    "path": "tests\\fas_backend_test.cpp",
+    "sha256": "1E19F7461CBA888474F8E3ECAA171D4C2B5C6666BDB58164D0876227BD9A97E5"
+  },
+  {
+    "path": "tests\\firmware_test.cpp",
+    "sha256": "A9ABE8B353D4C670E3A05C00434770F4371158FA9C2F5F9227792CBAE23D6A84"
+  },
+  {
+    "path": "tests\\fret_test.mjs",
+    "sha256": "B74BF9BEC4D7308D8C8533F64F264CD2AE74B76C788C05EBD7B3EAFC7E69065B"
+  },
+  {
+    "path": "tests\\main_controller_test.cpp",
+    "sha256": "5FC4783936C5BA4EB3B331EF1ACFD23EE2E46C2D7FE07D7E3DBF54AC02546645"
+  },
+  {
+    "path": "tests\\main_motion.ps1",
+    "sha256": "D847A8CF2488C93040768725B9AFD410F0DE7425E8A9B45784B308E1B8FCDDAF"
+  },
+  {
+    "path": "tests\\motion_test.cpp",
+    "sha256": "232EECC5524DB8624FE6F91B55E9F8B2973E06C3CCF61840434DF6E075EEDBF2"
+  },
+  {
+    "path": "tests\\motion_tests.mjs",
+    "sha256": "2BCC2FA1FF18AFF2B746C89B0801207050657926697CCF062978101708768A70"
+  },
+  {
+    "path": "tests\\motor_diagnostic_test.cpp",
+    "sha256": "CF0FE915563491747FC9052D4E1EAE2DD987898BC140911F0F0CBA316AE2B531"
+  },
+  {
+    "path": "tests\\motor_diagnostic.ps1",
+    "sha256": "BCEAC58A7E2FF27CAE248CE43FD8756399DCD870FD8CF51606DCCA8224C5BC72"
+  },
+  {
+    "path": "tests\\page_startup.mjs",
+    "sha256": "EA6E54D5A641D2B7B0D0D1338589C6C6FE0012BF4F04F071B211275C8E3C965A"
+  },
+  {
+    "path": "tests\\press_defaults.mjs",
+    "sha256": "1ED478FE05A5C02C08322346E9545766F6A586A807172BD44B8A3B2560768EB6"
+  },
+  {
+    "path": "tests\\servo_test.cpp",
+    "sha256": "2DBE0487B51900157BACBE2B38B72C2F30480A2F3EF891E7774DCBEED033E8C1"
+  },
+  {
+    "path": "tests\\song_monitor.mjs",
+    "sha256": "383A999A85CA7986BED2D1E0758006B84FECED84DF24971B58BF751CBB616E25"
+  },
+  {
+    "path": "tests\\verify.ps1",
+    "sha256": "FD6FD298ADD54EF3E485709272EA06FF540A3753D6B808CB5A54FB3602B94664"
+  },
+  {
+    "path": "tests\\web_test.mjs",
+    "sha256": "2191C6D48931F251770D25B071C95C9C50A6A93A86D33D1C7B80F94146023119"
+  },
+  {
+    "path": "tests\\fas_backend_stubs\\FastAccelStepper.h",
+    "sha256": "3DED5B8BFAB877093EB03C78EA961762F67A045193CE4D72860720CDD6536354"
+  },
+  {
+    "path": "tests\\fas_timed\\LICENSE.FastAccelStepper",
+    "sha256": "6EB2EF5EF40A1452CCE796DE125D9B9A10ADB1D2746F5DB39E11C61C091F5C96"
+  },
+  {
+    "path": "tests\\fas_timed\\naxis_sim_port.h",
+    "sha256": "D1D9A0D3B103EB32BA68D094A6B71EA6664C4B72868837DB64E91ECFC3200D06"
+  },
+  {
+    "path": "tests\\fas_timed\\timed_test.cpp",
+    "sha256": "798891F79400EB134187554D5B388C0C35A0115DC6C47658841FD18EBF28C095"
+  },
+  {
+    "path": "tests\\stubs\\Arduino.h",
+    "sha256": "45892517A32D90D40093E0EE459B709A829CB184A2A289E0D956C0C0D9C0F8A2"
+  },
+  {
+    "path": "tests\\stubs\\FastAccelStepper.h",
+    "sha256": "EDE312775ACC26C18DEBB36451BE1951D718B2BDAFF32E52C0C052585B52FFCF"
+  },
+  {
+    "path": "tests\\stubs\\Preferences.h",
+    "sha256": "BDF3B390F53B3139B0EB11C45093F24F88859FF3C7F6DC993A6D8C3DF0866D89"
+  },
+  {
+    "path": "tests\\stubs\\Wire.h",
+    "sha256": "9323E764DA623D01942031F2A093CB5FD942D03ECDBF0540C8262F11275860FB"
+  },
+  {
+    "path": "tools\\guitar.ps1",
+    "sha256": "25C9AE35BC3373C057DD94AFBE3F98B4DCA7577082A705819FA2A1C7D1B42F6B"
+  },
+  {
+    "path": "tools\\motor-test.ps1",
+    "sha256": "4973EF41AE1C9D54AE0513465A6FB43D63AF5313BB76E0C8C288387BFA928AE1"
+  },
+  {
+    "path": "web\\fret_test.js",
+    "sha256": "54F4D60BB62DA94E7008F28E7F87E799EBBBD96353BEEC974D33B76C58CE8678"
+  },
+  {
+    "path": "web\\guitar_control.html",
+    "sha256": "A5D1F1F3C6B228AC01517F0A3D914737C92D4369A2AEF7B89919E5BBF583D11C"
+  },
+  {
+    "path": "web\\motion_tests.js",
+    "sha256": "1B9ADACCF88A734A52EF0F2DE010859A7B39C93C75F5A24823E2F656793A99E6"
+  },
+  {
+    "path": "web\\press_defaults.js",
+    "sha256": "746C62E47AB6F4362F227033BDF2730B871775A3D52ECD88FB863D5BD9B8FA1D"
+  },
+  {
+    "path": "web\\song_monitor.js",
+    "sha256": "559E5909D3944F4AB935473A422B164FABFA7A6B27C99A6CD5CBD48EBF83C990"
+  }
+]
