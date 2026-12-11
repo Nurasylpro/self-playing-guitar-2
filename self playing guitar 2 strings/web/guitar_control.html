@@ -1,0 +1,845 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>guitar_robot3 · two-string guitar</title>
+<style>
+:root{color-scheme:dark;--ink:#e9edf2;--muted:#afbac7;--edge:#354150;--accent:#8ce3cb}
+*{box-sizing:border-box}
+body{max-width:1080px;margin:0 auto;background:#10151b;color:var(--ink);padding:20px clamp(12px,3vw,32px) 50px;line-height:1.5;font-family:Inter,system-ui,sans-serif}
+h1{font-size:1.25rem;letter-spacing:-.035em;margin:0 0 12px}
+h2{font-size:1.65rem;letter-spacing:-.04em;margin:0 0 .5rem;color:var(--ink)}
+h3{color:var(--ink);font-size:1.03rem;margin:22px 0 6px}
+.row{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0;align-items:center}
+button{flex:1;min-width:52px;padding:10px 12px;font-size:.95rem;font-weight:550;border:0;border-radius:8px;background:#34587f;color:#fff;cursor:pointer}
+button.alt{background:#34404e}button.go{background:#226752}button.stop{background:#a43538}
+button:hover:enabled{filter:brightness(1.16)}button:disabled{opacity:.4;cursor:default}
+#top{position:sticky;top:0;z-index:5;background:#10151bf7;border-bottom:1px solid var(--edge);padding:6px 0}
+#top .row{display:inline-flex;margin-right:4px}#top button{flex:none;white-space:nowrap;padding:8px 12px;font-size:.88rem}
+#status,#log{font-size:.8rem;margin-top:4px;line-height:1.5}#status{color:#bbb}
+#log{min-height:1.2em;color:#7fdc9a}#log.err{color:#ff7b7b}
+label{display:block;font-size:.8rem;color:var(--muted);margin-top:8px}
+small{display:block;color:var(--muted);line-height:1.55}
+input[type=number],select{color:var(--ink);background:#101820;border:1px solid var(--edge);padding:8px;border-radius:6px;font-size:1rem}
+input[type=number]{width:100%}select{flex:3;min-width:0}
+.en{font-size:.75rem;padding:2px 8px;border-radius:10px;margin-left:6px;background:#555;color:#fff}
+.en.on{background:#1f9d55}.en.off{background:#b45309}
+.workspace{display:grid;grid-template-columns:165px minmax(0,1fr);gap:24px;align-items:start;margin-top:20px}
+nav{display:grid;gap:4px}
+nav a{color:var(--muted);text-decoration:none;padding:8px 12px;border-radius:6px}
+nav a:hover,nav a[aria-current=page]{color:var(--accent);background:#20352f}
+.card{min-width:0;background:#19212b;border:1px solid var(--edge);padding:clamp(14px,3vw,28px);border-radius:12px;margin:0;overflow-x:auto}
+.card[hidden]{display:none}
+details summary{cursor:pointer;color:var(--accent)}
+details{border-top:1px solid var(--edge);margin-top:18px;padding-top:12px}
+.err{color:#ff7b7b}
+#encoderAlert{padding:10px;border:2px solid #fbbf24;background:#44301c;color:#fff;border-radius:8px;margin:10px 0}
+#songPlan{padding:10px;background:#111b23;border-radius:8px;margin:10px 0}
+.help-btn{flex:none;margin-left:10px;width:26px;height:26px;border-radius:50%;border:1px solid var(--muted);background:none;color:var(--muted);font-weight:700;padding:0;font-size:.9rem;vertical-align:middle;min-width:0}
+.help-btn.on{background:#8ab4ff;color:#111;border-color:#8ab4ff}
+section:not(.show-help) .help{display:none!important}
+@media(max-width:700px){.workspace{display:block;margin-top:10px}nav{display:flex;flex-wrap:wrap;gap:2px;margin-bottom:12px}nav a{padding:5px 8px;font-size:.85rem}#status{max-height:5em;overflow:auto}}
+</style></head><body>
+
+<h1>Two-string guitar · guitar_robot3</h1>
+<div id="top">
+ <div class="row">
+  <button id="btnConnect" class="go" onclick="connect()">Connect a board</button>
+  <button class="stop" onclick="stopAll()">STOP (both)</button>
+ </div>
+ <div class="row">
+  <button class="alt" onclick="txAll('ENALL 1')">All motors on</button>
+  <button class="alt" onclick="txAll('ENALL 0')">All motors off</button>
+ </div>
+ <div class="row">
+  <button id="pick1" class="go" onclick="setString(1)">String 1</button>
+  <button id="pick2" class="alt" onclick="setString(2)">String 2</button>
+  <button id="btnDisconnect" class="alt" onclick="disconnect()">Disconnect this string</button>
+ </div>
+ <div id="status">Not connected. Close the Arduino Serial Monitor, plug in both USB cables, press Connect a board once for each.</div>
+ <div id="log"></div>
+ <div id="encoderAlert" role="alert" hidden></div>
+</div>
+<div class="workspace"><nav aria-label="Controls"><a href="#slide">Slide</a><a href="#press">Press</a><a href="#pick">Pick</a><a href="#song">Song</a><a href="#settings">Settings</a></nav><main>
+
+<section hidden class="card" id="slide"><h2>1. Slide <span class="en" id="en0">?</span></h2>
+ <div class="row">
+  <button class="alt" onclick="tx('EN 0 1')">Motor on</button>
+  <button class="alt" onclick="tx('EN 0 0')">Motor off</button>
+  <button class="go" onclick="tx('HOME')">Home</button>
+ </div>
+ <small>Home drives onto the limit switch, approaches it again slowly, backs off and calls that spot 0 mm.</small>
+ <div class="row"><button class="alt" onclick="quietSlider()">Fast &amp; quiet slider motion</button></div>
+ <small>Saves slider speed 400 mm/s, acceleration 3000 mm/s², ramp 80 ms and songs at 1× these limits. A typical fret change then takes about 0.3 s. Fine-tune in Settings.</small>
+ <div class="row"><button class="go" id="tuneBtn" onclick="increaseSpeed()">Increase speed and acceleration</button></div>
+ <p id="tuneStatus" role="status"></p>
+ <small>Automatic test, about 4–8 minutes; needs Home and Set neutral. The slider runs end to end and in short hops, then the finger presses and releases at a saved fret. Acceleration first, then top speed, each go up 40 % per round. Both encoders check every move and the home switch checks the slider after every round. After the first failure it tries once halfway, then saves 80 % of the best speed and 70 % of the best acceleration as a safety margin; values never go below what you have now. Press the button again (or STOP) to cancel; then nothing is saved.</small>
+ <label for="gotoMm">Go to position: mm from home (far limit <span id="gotoMax">?</span> mm)</label>
+ <div class="row">
+  <input type="number" id="gotoMm" value="0" min="0" step="0.1" style="flex:1;font-size:1.2rem"
+   onkeydown="if (event.key === 'Enter') tx('GOTO ' + this.value)">
+  <button class="go" onclick="tx('GOTO ' + $('gotoMm').value)">Go</button>
+ </div>
+ <small>Now at <b id="gotoNow">?</b> mm. The finger lifts first, then the slider moves.</small>
+ <div class="row" id="slideJog"></div>
+ <h3>Fret positions</h3>
+ <small>Go to the spot just behind a fret, then press Save here (or type the distance). Saved positions are stored on the board and appear here after Connect USB. Stars are used by Twinkle and Happy Birthday.</small>
+ <div id="fretTable"></div>
+</section>
+
+<section hidden class="card" id="press"><h2>2. Press <span class="en" id="en1">?</span></h2>
+ <div class="row">
+  <button class="alt" onclick="tx('EN 1 1')">Motor on</button>
+  <button class="alt" onclick="tx('EN 1 0')">Motor off</button>
+ </div>
+ <small><b>After power-up, once:</b> 1. Home (Slide page). 2. Wind or Unwind until the cable is just taut with the finger up. 3. Set neutral. The Bowden sheath moves with the carriage, so later Homes, stops and slider moves keep Neutral.</small>
+ <small>Wind (+) always pulls the cable in; Unwind (−) always lets it out. Before Neutral they only tighten or loosen the cable. After Neutral they move the finger and Neutral stays where you set it. Each Wind is logged with how far the shaft really turned; if it turns the wrong way, everything stops.</small>
+ <label for="ropeMm">Cable: wind (finger down) or unwind (finger up) this many mm</label>
+ <div class="row">
+  <input type="number" id="ropeMm" value="1" min="0" step="0.1" style="flex:1;font-size:1.2rem">
+  <button class="alt" onclick="ropeMove(1)">Wind</button>
+  <button class="alt" onclick="ropeMove(-1)">Unwind</button>
+ </div>
+ <div class="row"><button class="go" onclick="tx('NEUTRAL')">Set neutral here</button></div>
+ <h3>Press depth (all frets)</h3>
+ <small>From Neutral, Wind until the string sounds clean (or Press to go to the saved depth and adjust), then Save. The status line shows how far the finger is from Neutral. One depth works at every fret.</small>
+ <div class="row"><button class="go" onclick="tx('PRESS 1')">Press</button><button onclick="tx('PRESS 0')">Release</button></div>
+ <div class="row"><button id="savePress" class="go" onclick="capturePress()" disabled>Save press depth</button></div>
+ <p id="pressInfo">Saved press depth: <b id="pressDepth">?</b>°</p>
+ <h3>Touch depth (mutes the string between notes)</h3>
+ <small>In songs, between two fretted notes the finger rises only to Touch and slides there, resting on the string so it stops ringing; before an open-string note it lifts fully. From Neutral, Wind until the finger just rests on the string without pressing it (pluck: it should sound dead, not a note), then Save. 0 = off (finger lifts fully, as before). Touch must be less than the press depth.</small>
+ <div class="row"><button onclick="tx('PRESS 2')">Touch</button><button onclick="tx('PRESS 0')">Release</button></div>
+ <div class="row"><button id="saveTouch" class="go" onclick="captureTouch()" disabled>Save touch depth</button></div>
+ <p>Saved touch depth: <b id="touchDepth">?</b>°</p>
+</section>
+
+<section hidden class="card" id="pick"><h2>3. Pick (servo) <span class="en" id="en2">?</span></h2><p>Connect USB → Servo on → adjust angle or Pluck. No Home, Neutral or encoders are needed for manual picking.</p>
+ <div class="row">
+  <button class="alt" onclick="tx('EN 2 1')">Servo on</button>
+  <button class="alt" onclick="tx('EN 2 0')">Servo off</button>
+ </div>
+ <div class="row"><button class="go" onclick="tx('PLUCK')">Pluck</button></div>
+ <div class="row" id="pickJog"></div>
+ <small>Jog the arm until the pick is just clear of the string on one side and press Save position 1 (it rests there). Jog it across the string until it is just clear on the other side and press Save position 2. Each Pluck swings to the other position.</small>
+ <div class="row">
+  <button class="alt" onclick="tx('PICKPOS 1'); setTimeout(reqCfg, 300)">Save position 1 (rest)</button>
+  <button class="alt" onclick="tx('PICKPOS 2'); setTimeout(reqCfg, 300)">Save position 2</button>
+ </div>
+ <small>Commanded servo angle: <b id="pickNow">?</b>&deg;.</small>
+</section>
+
+<section hidden class="card" id="song"><h2>4. Song (both strings)</h2>
+ <small>Each string plays its own part. When a song uses both strings, the page first asks each board for its fastest tempo, plays at the slower one, gets both first notes ready, then string 1 sends one pulse on the sync wire and both start on it. Keep this page open and in front while playing: if the boards hear nothing from the laptop for 0.5 s they stop.</small>
+ <div class="row"><select id="songSel" onchange="renderSong()"></select></div>
+ <label for="bpm">Tempo (beats per minute)</label>
+ <div class="row">
+  <input type="number" id="bpm" value="100" min="10" step="1" style="flex:1">
+  <button class="go" id="playBtn" onclick="playSong()">Play</button>
+ </div>
+ <small id="songInfo">Connect to load the song list.</small>
+ <div id="songPlan" hidden></div>
+ <small id="songNow"></small>
+</section>
+
+<section hidden class="card" id="settings"><h2>Settings</h2>
+ <small>Saved on the ESP32. Change a value and leave the field (Tab or click elsewhere) to save it.</small>
+ <div id="cfg"></div>
+ <details><summary>Stepper encoder diagnostics</summary>
+  <p id="benchIdentity" role="status">Connect the Bowden one-string firmware.</p>
+  <p id="benchSlide">Slide encoder: unavailable</p><p id="benchPress">Press encoder: unavailable</p>
+  <p id="lastBoardError" class="err" hidden></p>
+  <div class="row"><button id="readSlideEncoder" class="alt" onclick="readRawEncoder('slide')">Read slide encoder</button><button id="readPressEncoder" class="alt" onclick="readRawEncoder('press')">Read press encoder</button></div>
+  <p id="rawSlideEncoder" role="status">Reads work with motors off. No Home required.</p>
+  <p id="rawPressEncoder" role="status"></p>
+  <button id="benchDownload" class="alt" onclick="downloadBenchDiagnostics()">Download received diagnostics</button>
+ </details>
+ <details><summary>Sync wire test (both boards)</summary>
+  <small>String 1's board sends one pulse on D25; string 2's board should report it within a second. Needs both boards connected and no song playing.</small>
+  <div class="row"><button class="alt" onclick="testSyncWire()">Test sync wire</button></div>
+  <p id="syncResult" role="status"></p>
+ </details>
+</section></main></div>
+
+<script src="bench.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const USED = [2, 4, 5, 7, 9, 10, 12];  // frets Twinkle and Happy Birthday use
+// Settings that do nothing on the Bowden version (no rope following).
+const HIDDEN_SETTINGS = ['ropeFollowPct', 'followSpeed', 'followAccel'];
+const STRING_NAME = {1: 'String 1 (E4)', 2: 'String 2 (B3)'};
+
+// ---- Two boards, one per string ----
+// Each board reports its string (D4 jumper), so the USB/COM order never matters.
+// The setup pages (Slide, Press, Pick, Settings) work on the selected string `cur`
+// through the accessors below; the Song page drives both boards.
+function newBoard() {
+  const b = {port: null, writer: null, reader: null, readClosed: null, writeClosed: null, pollTimer: null, benchTimer: null,
+    connected: false, cfgRows: [], cfgList: [], fretRows: [], fretList: Array.from({length: 12}, (_, k) => [String(k + 1), 'nan']),
+    songRows: [], songList: [], lastS: null, lastStateSentAt: -Infinity, waiters: new Set(), songNow: '', plan: ''};
+  b.gate = new GuitarBench.Gate({onInvalidate: () => { b.lastS = null; }});
+  return b;
+}
+const boards = [];            // connected boards, in connection order
+const EMPTY = newBoard();     // stands in for a string that is not connected
+let cur = 1;
+const stringOf = b => b.gate.identity?.string || 0;
+const boardOf = s => boards.find(b => b.connected && stringOf(b) === s);
+const cb = () => boardOf(cur) || EMPTY;
+for (const k of ['lastS', 'cfgList', 'fretList', 'songList', 'writer', 'connected'])
+  Object.defineProperty(globalThis, k, {get: () => cb()[k], set: v => { cb()[k] = v; }, configurable: true});
+Object.defineProperty(globalThis, 'benchGate', {get: () => cb().gate, configurable: true});
+
+function benchRender(){
+  const b=benchGate.identity;
+  $('benchIdentity').textContent=b?'Firmware '+b.sketch+' · string '+b.string+' · board '+b.bootId+' · reset '+String(b.resetReason||'unreported')+' · '+(benchGate.fresh()?'current state verified':benchGate.reason+' Movement blocked until fresh state.') : (boardOf(cur)?benchGate.reason:STRING_NAME[cur]+' is not connected.');
+  $('benchSlide').textContent=GuitarBench.encoderText(b?.slideEncoder,'Slide');
+  $('benchPress').textContent=GuitarBench.encoderText(b?.pressEncoder,'Press');
+}
+async function readRawEncoder(axis){
+  if(!['slide','press'].includes(axis))return;
+  const node=$(axis==='slide'?'rawSlideEncoder':'rawPressEncoder');
+  if(!connected){node.textContent='Connect '+STRING_NAME[cur]+' first. Motors can stay off.';return;}
+  node.textContent='Reading sensor…';
+  if(!await tx('READENC '+axis.toUpperCase())){node.textContent='Read not sent; see connection status.';return;}
+  setTimeout(()=>{if(node.textContent==='Reading sensor…')node.textContent='No reply. Upload guitar_robot3 and reconnect.';},3000);
+}
+function downloadBenchDiagnostics(){const report={...benchGate.report(),string:cur,settings:cfgList,frets:fretList,lastState:lastS};const url=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='string-'+cur+'-diagnostics.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+function startBenchPolling(b){if(b.benchTimer)clearInterval(b.benchTimer);b.benchTimer=setInterval(()=>{if(b.connected){txTo(b,'BENCH');if(b===cb())benchRender();}},400);}
+function stopBenchPolling(b){if(b.benchTimer)clearInterval(b.benchTimer);b.benchTimer=null;}
+
+function log(t, b) {
+  const l = $('log');
+  l.textContent = (b && stringOf(b) ? 'String ' + stringOf(b) + ': ' : '') + t;
+  l.className = t.startsWith('ERR') ? 'err' : '';
+}
+
+// Commands from the setup pages go to the selected string.
+function tx(cmd) {
+  if (!boardOf(cur)) { log('ERR ' + STRING_NAME[cur] + ' is not connected: plug its USB in and press Connect a board'); return Promise.resolve(false); }
+  return txTo(cb(), cmd);
+}
+async function txTo(b, cmd) {
+  if(!b.gate.allows(cmd)){log('ERR board state is not verified yet. Wait a moment; no command was sent.',b);return false;}
+  const benchGeneration=b.gate.generation;
+  if (!b.writer) { log('ERR not connected, press Connect a board', b); return false; }
+  try {
+    if(cmd.trim().toUpperCase()==='STATE'){
+      while(performance.now()-b.lastStateSentAt<400)await new Promise(resolve=>setTimeout(resolve,Math.max(1,400-(performance.now()-b.lastStateSentAt))));
+      if(benchGeneration!==b.gate.generation||!b.connected)return false;
+      b.lastStateSentAt=performance.now();
+    }
+    const wireCommand=b.gate.encode(cmd);if(wireCommand===null)return false;
+    b.gate.record({type:'command',command:String(cmd),bootId:b.gate.identity?.bootId||null});
+    await b.writer.write(wireCommand + '\n'); return true;
+  }
+  catch (e) { log('ERR USB write failed: ' + e.message, b); return false; }
+}
+function reqCfg(b = cb())   { b.cfgRows = [];  txTo(b, 'CFG'); }
+function reqFrets(b = cb()) { b.fretRows = []; txTo(b, 'FRETS'); }
+function reqSongs(b = cb()) { b.songRows = []; txTo(b, 'SONGS'); }
+// Safety commands go to every connected board.
+function txAll(cmd) { for (const b of boards) if (b.connected) txTo(b, cmd); }
+function stopAll() { txAll('STOP'); }
+
+// Heartbeat: every board stops a song after 0.5 s without a message from the laptop.
+// A worker timer keeps ticking when Chrome slows the page's own timers.
+function heartbeat() { for (const b of boards) if (b.connected && b.writer) b.writer.write('HB\n').catch(() => {}); }
+try {
+  const hb = new Worker(URL.createObjectURL(new Blob(['setInterval(()=>postMessage(0),150)'], {type: 'text/javascript'})));
+  hb.onmessage = heartbeat;
+} catch (e) { setInterval(heartbeat, 150); }
+
+// ---- USB connections ----
+function renderStrings() {
+  for (const s of [1, 2]) {
+    const b = boardOf(s), btn = $('pick' + s);
+    btn.textContent = STRING_NAME[s] + (b ? ' · connected' : ' · not connected');
+    btn.className = s === cur ? 'go' : 'alt';
+    btn.setAttribute('aria-pressed', s === cur);
+  }
+  $('btnDisconnect').disabled = !boardOf(cur);
+}
+function setString(s) {
+  if (tune) { log('ERR the speed test is running on ' + STRING_NAME[cur] + '; stop it before switching strings'); return; }
+  cur = s;
+  renderStrings();
+  if (lastS) status(lastS); else {
+    $('status').textContent = boardOf(cur) ? 'Connected; verifying the board…' : STRING_NAME[cur] + ' is not connected. Plug its USB cable in and press Connect a board.';
+    [0, 1, 2].forEach(m => { $('en' + m).textContent = '?'; $('en' + m).className = 'en'; });
+  }
+  renderCfg(); renderFrets(); benchRender(); updatePressSaveControls(); showPage();
+}
+function setConn(b, on) {
+  b.connected = on;
+  if (!on) {
+    stopBenchPolling(b); stopPolling(b); b.gate.invalidate('USB disconnected; board state must be verified again.');
+    b.lastS = null;
+    const i = boards.indexOf(b); if (i >= 0) boards.splice(i, 1);
+  }
+  setString(cur); fillSongs();
+}
+
+async function connect() {
+  if (!('serial' in navigator)) { log('ERR Web Serial needs Chrome or Edge on a computer'); return; }
+  if (boards.length >= 2) { log('ERR two boards are already connected'); return; }
+  const b = newBoard();
+  try {
+    b.port = await navigator.serial.requestPort();
+    if (boards.some(x => x.port === b.port)) { log('ERR that board is already connected; pick the other COM port'); return; }
+    await b.port.open({ baudRate: 115200 });
+  } catch (e) { log('ERR ' + e.message); return; }
+  const dec = new TextDecoderStream();
+  b.readClosed = b.port.readable.pipeTo(dec.writable).catch(() => {});
+  b.reader = dec.readable.getReader();
+  const enc = new TextEncoderStream();
+  b.writeClosed = enc.readable.pipeTo(b.port.writable).catch(() => {});
+  b.writer = enc.writable.getWriter();
+  boards.push(b);
+  setConn(b, true);
+  log('Connected. The ESP32 restarts when the port opens; it will report which string it is…');
+  readLoop(b);
+  startBenchPolling(b); txTo(b, 'BENCH');
+}
+
+async function readLoop(b) {
+  let buf = '';
+  try {
+    while (true) {
+      const { value, done } = await b.reader.read();
+      if (done) break;
+      buf += value;
+      let i;
+      while ((i = buf.indexOf('\n')) >= 0) {
+        onLine(b, buf.slice(0, i).replace(/\r$/, ''));
+        buf = buf.slice(i + 1);
+      }
+    }
+  } catch (e) { /* port unplugged */ }
+  if (b.connected) {
+    const s = stringOf(b);
+    setConn(b, false);
+    log('ERR USB connection to ' + (s ? STRING_NAME[s] : 'a board') + ' lost');
+    for (const o of boards) if (o.lastS?.song) txTo(o, 'STOP');
+  }
+}
+
+async function disconnect(b = boardOf(cur)) {
+  if (!b) return;
+  stopPolling(b);
+  await txTo(b, 'STOP');
+  b.connected = false;
+  try { await b.reader.cancel(); } catch (e) {}
+  try { await b.readClosed; } catch (e) {}
+  try { await b.writer.close(); } catch (e) {}
+  try { await b.writeClosed; } catch (e) {}
+  try { await b.port.close(); } catch (e) {}
+  b.port = b.writer = b.reader = null;
+  setConn(b, false);
+  log('Disconnected');
+}
+
+function startPolling(b) { stopPolling(b); b.pollTimer = setInterval(() => txTo(b, 'STATE'), 400); }
+function stopPolling(b) { if (b.pollTimer) clearInterval(b.pollTimer); b.pollTimer = null; }
+
+// Lines a caller waits for from one board (the Song page).
+function waitFrom(b, test, ms) {
+  return new Promise((resolve, reject) => {
+    const w = line => { if (test(line)) { b.waiters.delete(w); clearTimeout(timer); resolve(line); } };
+    const timer = setTimeout(() => { b.waiters.delete(w); reject(new Error('no reply from ' + STRING_NAME[stringOf(b)] + ' in time')); }, ms);
+    b.waiters.add(w);
+  });
+}
+
+function onLine(b, line) {
+  handleLine(b, line);
+  for (const w of [...b.waiters]) w(line);
+  if (b !== cb()) return;
+  if (tune) { if (line === 'OK stopped') tune.cancelled = true; else if (line.startsWith('ERR ')) tune.lastErr = line.slice(4); }
+  for (const w of [...lineWaiters]) w(line);
+}
+function handleLine(b, line) {
+  const here = b === cb();
+  if(line.startsWith('E {')){
+    if(!here)return;
+    try{const e=JSON.parse(line.slice(2));if(!['slide','press'].includes(e.axis))return;
+      $(e.axis==='slide'?'rawSlideEncoder':'rawPressEncoder').textContent=(e.axis==='slide'?'Slide: ':'Press: ')+GuitarBench.rawEncoderText(e);
+    }catch{log('ERR malformed raw encoder reply',b);}return;
+  }
+  const known = stringOf(b);
+  const action=b.gate.consume(line);
+  if (!known && stringOf(b)) {
+    // First identity: refuse a second board claiming the same string.
+    const s = stringOf(b), other = boards.find(o => o !== b && o.connected && stringOf(o) === s);
+    if (other) { log('ERR both boards say they are string ' + s + '. On string 2\'s board connect D4 to GND, press its EN button, then connect it again.'); disconnect(b); return; }
+    if (!boardOf(cur)) cur = s;
+    setString(cur); log('Connected: ' + STRING_NAME[s]);
+  }
+  if (here) benchRender();
+  if(action.query)txTo(b,'BENCH');if(action.arm)txTo(b,action.arm);
+  if(action.configured){reqCfg(b);reqFrets(b);reqSongs(b);txTo(b,'STATE');startPolling(b);}
+  if (line.startsWith('S ')) { if(!b.gate.armed)return;try { const candidate=JSON.parse(line.slice(2));if(!b.gate.stateReceived(candidate))return;b.lastS=candidate;if(b===cb()){status(b.lastS);benchRender();} } catch (e) {} }
+  else if (line.startsWith('C ')) b.cfgRows.push(line.slice(2).split('|'));
+  else if (line === 'CEND') { b.cfgList = [...new Map(b.cfgRows.map(r=>[r[0],r])).values()]; b.cfgRows=[]; if(b===cb())renderCfg(); }
+  else if (line.startsWith('F ')) b.fretRows.push(line.slice(2).split('|'));
+  else if (line === 'FEND') { b.fretList = [...new Map(b.fretRows.filter(r=>Number(r[0])>=1&&Number(r[0])<=12).map(r=>[Number(r[0]),r])).values()].sort((x,y)=>Number(x[0])-Number(y[0])); b.fretRows=[]; if(b===cb())renderFrets(); renderSong(); }
+  else if (line.startsWith('G ')) b.songRows.push(line.slice(2).split('|'));
+  else if (line === 'GEND') { b.songList = [...new Map(b.songRows.map(r=>[r[0],r])).values()]; b.songRows=[]; fillSongs(); }
+  else if (line.startsWith('N ')) {
+    const [i, f, late] = line.slice(2).split('|');
+    b.songNow = STRING_NAME[stringOf(b)] + ' · note ' + (+i + 1) + ': ' + (+f ? 'fret ' + f : 'open string') + (+late > 20 ? ', ' + late + ' ms late' : '');
+    renderSongNow();
+  }
+  else if (line.startsWith('INFO ')) log(line.slice(5), b);
+  else if(line.startsWith('R ')){
+    const r=line.slice(2).split('|');
+    b.plan=STRING_NAME[stringOf(b)]+': '+(r[8]==='A'?
+      'tempo '+Number(r[2]).toFixed(1)+' BPM · '+Number(r[9])+' extra gaps add '+(Number(r[10])/1000).toFixed(1)+' s · about '+(Number(r[11])/1000).toFixed(1)+' s in total.':
+      'tempo '+Number(r[2]).toFixed(1)+' BPM (fastest '+Number(r[3]).toFixed(1)+' BPM, limited at note '+(Number(r[4])+1)+').');
+    renderSongPlan();
+  }
+  else if(line.startsWith('E ')){
+    const e=line.slice(2).split('|');$('encoderAlert').hidden=false;
+    $('encoderAlert').textContent=STRING_NAME[stringOf(b)]+': '+(Number(e[0])===0?'encoder returned within the warning range: '+Number(e[1]).toFixed(1)+'° during '+e[2]+'.':
+      'ENCODER '+e[0]+'° warning band: recorded difference '+Number(e[1]).toFixed(1)+'° during '+e[2]+', note '+(Number(e[3])+1)+'.');
+  }
+  else if (line.startsWith('WARN ')) log(line, b);
+  else if (line.startsWith('OK ') || line.startsWith('ERR ')) {
+    log(line, b);
+    if(line==='OK neutral set'&&here)$('encoderAlert').hidden=true;
+    if (line.startsWith('ERR ')){
+      b.gate.record({type:'board-error',message:line,bootId:b.gate.identity?.bootId||null});
+      if(here){$('lastBoardError').hidden=false;$('lastBoardError').textContent='Last board error: '+line;}
+      // One string stopped mid-song: stop the other one too.
+      if(/^ERR (song stopped|BENCH stopped)/.test(line))for(const o of boards)if(o!==b&&o.lastS?.song)txTo(o,'STOP');
+    }
+    if (/^OK (fret|.* = )/.test(line)) { reqFrets(b); }
+    if(here)updatePressSaveControls();
+  }
+  else if (line === 'READY') { log('Board restarted; verifying firmware and fresh state.', b); }
+}
+
+// ---- Values ----
+// A setting's current value (from the last CFG reply), or NaN before it arrives.
+function P(key) { const r = cfgList.find(r => r[0] === key); return r ? parseFloat(r[3]) : NaN; }
+const degPerRopeMm = () => 360 / (Math.PI * P('spoolMm'));
+const ropeOf = deg => (deg / degPerRopeMm()).toFixed(1);
+const fretMm = n => { const r = fretList.find(r => +r[0] === n); return r && r[1] !== 'nan' ? parseFloat(r[1]) : NaN; };
+
+function status(s) {
+  if(s.faultEncValid){$('encoderAlert').hidden=false;$('encoderAlert').textContent='Encoder stop: '+Number(s.faultEncErr).toFixed(1)+'° difference at the stop (commanded '+Number(s.faultEncCmd).toFixed(1)+'°, measured '+Number(s.faultEncMeasured).toFixed(1)+'°). Inspect mechanics and Set neutral with the finger up.';}
+  else if(s.encBand>=10){$('encoderAlert').hidden=false;$('encoderAlert').textContent='Encoder '+s.encBand+'° warning band · recorded difference '+Number(s.encAlertErr||s.encErr).toFixed(1)+'°.';}
+  $('gotoNow').textContent = s.mm.toFixed(1);
+  if (isFinite(P('maxTravelMm'))) $('gotoMax').textContent = P('maxTravelMm');
+  $('pickNow').textContent = s.pick.toFixed(1);
+  const finger = !s.neu ? '<b>neutral not set</b>' :
+    Math.abs(s.off) < 0.5 ? 'up' : '<b>' + s.off.toFixed(0) + '&deg;</b> beyond neutral (' + ropeOf(s.off) + ' mm of cable)';
+  const song = songList.find(r => +r[0] === s.song);
+  $('status').innerHTML =
+    'Slide <b>' + s.mm.toFixed(1) + '</b> mm from home' + (s.fret ? ' (fret ' + s.fret + ')' : '') +
+    ' &middot; Pick <b>' + s.pick.toFixed(1) + '</b>&deg;<br>Finger: ' + finger +
+    (s.neu ? ' &middot; Encoder ' + (!s.enc ? '<b>no answer</b>' : !s.encValid ? '<b>reference lost: Set neutral</b>' :
+      'diff <b>' + s.encErr.toFixed(1) + '&deg;</b>') : '') +
+    '<br>Homed: <b>' + (s.homed ? 'yes' : 'no') + '</b> &middot; Switch: <b>' + (s.sw ? 'PRESSED' : 'open') + '</b>' +
+    (s.homing ? ' &middot; <b>homing...</b>' : s.busy ? ' &middot; moving' : '') +
+    (song ? '<br>Song: <b>' + song[1] + '</b> at ' + s.bpm + ' bpm (note ' + s.idx + '/' + s.n + ')' : '');
+  [0, 1, 2].forEach(m => {
+    $('en' + m).textContent = s.en[m] ? 'ON' : 'OFF';
+    $('en' + m).className = 'en ' + (s.en[m] ? 'on' : 'off');
+  });
+  updatePressSaveControls();
+}
+
+function inputFocused(cls) {
+  const a = document.activeElement;
+  return a && a.classList && a.classList.contains(cls);
+}
+
+// ---- Settings ----
+function renderCfg() {
+  if (isFinite(P('pressDeg'))) $('pressDepth').textContent = P('pressDeg').toFixed(1);
+  if (isFinite(P('touchDeg'))) $('touchDepth').textContent = P('touchDeg') ? P('touchDeg').toFixed(1) : '0 (off)';
+  if (!$('bpm').dataset.set && isFinite(P('bpm'))) { $('bpm').value = P('bpm'); $('bpm').dataset.set = 1; }
+  if (inputFocused('cfgin')) return;
+  const box = $('cfg');
+  box.textContent = '';
+  let group = '';
+  cfgList.filter(([k]) => !HIDDEN_SETTINGS.includes(k)).forEach(([k, g, label, v]) => {
+    if (g !== group) {
+      group = g;
+      const h = document.createElement('h3');
+      h.textContent = g;
+      box.appendChild(h);
+    }
+    const l = document.createElement('label');
+    l.textContent = label;
+    const i = document.createElement('input');
+    i.type = 'number'; i.step = 'any'; i.value = v; i.className = 'cfgin';
+    i.onchange = () => { tx('SET ' + k + ' ' + i.value); reqCfg(); };
+    box.append(l, i);
+  });
+}
+
+// ---- Frets ----
+function renderFrets() {
+  if (inputFocused('fretin')) return;
+  const box = $('fretTable');
+  box.textContent = '';
+  fretList.forEach(([n, mm]) => {
+    const row = document.createElement('div');
+    row.className = 'row';
+    const name = document.createElement('b');
+    name.style.minWidth = '62px';
+    name.textContent = 'Fret ' + n + (USED.includes(+n) ? ' ★' : '');
+    const i = document.createElement('input');
+    i.type = 'number'; i.step = 'any'; i.className = 'fretin'; i.placeholder = 'mm, not saved';
+    i.style.flex = '2'; i.style.minWidth = '90px';
+    i.value = mm !== 'nan' ? (+mm).toFixed(1) : '';
+    i.onchange = () => tx(i.value === '' ? 'SETFRETMM ' + n : 'SETFRETMM ' + n + ' ' + i.value);
+    const go = document.createElement('button');
+    go.className = 'alt'; go.textContent = 'Go';
+    go.onclick = () => tx('FRET ' + n);
+    const save = document.createElement('button');
+    save.textContent = 'Save here';
+    save.onclick = () => tx('SAVEFRET ' + n);
+    row.append(name, i, go, save);
+    box.appendChild(row);
+  });
+}
+
+// ---- Increase speed and acceleration: one automatic, encoder-checked test ----
+// Runs inside the board's temporary motion trial: limits stay in RAM until the end,
+// and the board restores the saved ones if the page disappears.
+const TUNE = {grow: 1.4, speedMargin: 0.8, accelMargin: 0.7, slideTolMm: 0.5, pressTolDeg: 3.6, pressBaseMaxDeg: 6, homeTolMm: 1.5,
+  caps: {slideSpeed: 1500, slideAccel: 20000, pressSpeed: 5000, pressAccel: 100000}};
+const TUNE_NAMES = {slideSpeed: ['slide top speed', 'mm/s'], slideAccel: ['slide acceleration', 'mm/s²'],
+  pressSpeed: ['press top speed', '°/s'], pressAccel: ['press acceleration', '°/s²']};
+const lineWaiters = new Set();
+let tune = null;
+function waitLine(test, ms) {
+  return new Promise((resolve, reject) => {
+    const w = line => { if (test(line)) { lineWaiters.delete(w); clearTimeout(timer); resolve(line); } };
+    const timer = setTimeout(() => { lineWaiters.delete(w); reject(new Error('no reply from the board')); }, ms);
+    lineWaiters.add(w);
+  });
+}
+function tuneCheck() { if (tune.cancelled) throw new Error('stopped'); if (tune.lastErr) throw new Error(tune.lastErr); }
+function tuneSay(text) { $('tuneStatus').textContent = text; }
+async function tuneCmd(cmd, okStart, ms = 5000) {
+  const reply = waitLine(l => l.startsWith('ERR ') || l.startsWith(okStart), ms);
+  if (!await tx(cmd)) throw new Error('could not send ' + cmd);
+  const line = await reply;
+  if (line.startsWith('ERR ')) throw new Error(line.slice(4));
+  return line;
+}
+async function tuneIdle(ms) {
+  const end = performance.now() + ms; let quiet = 0;
+  while (performance.now() < end) {
+    await waitLine(l => l.startsWith('S '), 3000); tuneCheck();
+    const s = lastS;
+    if (s && !s.busy && !s.homing && !s.song) { if (++quiet >= 2) return s; } else quiet = 0;
+  }
+  throw new Error('movement did not finish in time');
+}
+async function tuneSettled(axis) {
+  for (let k = 0; k < 8; k++) {
+    await waitLine(l => l.startsWith('B {'), 3000); tuneCheck();
+    const b = benchGate.identity;
+    if (b?.fault) throw new Error('encoder stop: ' + b.faultReason);
+    const e = b?.[axis]?.settledError;
+    if (Number.isFinite(e)) return e;
+  }
+  throw new Error('no settled encoder reading');
+}
+async function tuneSet(key, value) {
+  value = Math.round(value * 10) / 10;
+  await tuneCmd('MOTIONSET ' + key + ' ' + value, 'OK trial ' + key + ' = ');
+  tune.current[key] = value;
+  return value;
+}
+async function slideRound(A, B) {
+  for (const mm of [A, B, A, A + 35, A, A + 35, A]) {
+    await tuneCmd('GOTO ' + mm.toFixed(1), 'OK going to');
+    const s = await tuneIdle(20000);
+    if (!s.homed || Math.abs(s.mm - mm) > 0.2) throw new Error('slider did not reach ' + mm.toFixed(1) + ' mm');
+    const e = await tuneSettled('slideEncoder');
+    if (Math.abs(e) > TUNE.slideTolMm) throw new Error('slide shaft ' + e.toFixed(2) + ' mm off after a move');
+  }
+  await tuneCmd('HOME', 'OK homing');
+  const s = await tuneIdle(90000);
+  if (!s.homed || !Number.isFinite(s.trialHomeError)) throw new Error('Home did not finish');
+  if (Math.abs(s.trialHomeError) > TUNE.homeTolMm) throw new Error('home switch found the slider ' + s.trialHomeError.toFixed(2) + ' mm off (belt or steps lost)');
+}
+// The press encoder reads a small steady offset with the finger down (about 3.6°,
+// even at settings that play fine), so each position is judged against its own
+// reading from the first round at the starting limits. Lost steps move the shaft
+// by 7.2° (4 full steps) or more and still fail the 3.6° check.
+async function pressRound(fretPos, depth) {
+  await tuneCmd('GOTO ' + fretPos.toFixed(1), 'OK going to'); await tuneIdle(20000);
+  const base = tune.pressBase;
+  for (let r = 0; r < 3; r++) for (const [cmd, target, where] of [['PRESS 1', depth, 'down'], ['PRESS 0', 0, 'up']]) {
+    await tuneCmd(cmd, 'OK finger to');
+    const s = await tuneIdle(15000);
+    if (!s.neu || Math.abs(s.off - target) > 0.6) throw new Error('finger did not reach ' + target.toFixed(1) + '°');
+    const e = await tuneSettled('pressEncoder');
+    if (base[where] === undefined) {
+      if (Math.abs(e) > TUNE.pressBaseMaxDeg) throw new Error('press shaft reads ' + e.toFixed(1) + '° off with the finger ' + where + ' even at the starting limits; check the press encoder, then Set neutral');
+      base[where] = e;
+    }
+    const drift = e - base[where];
+    if (Math.abs(drift) > TUNE.pressTolDeg) {
+      tune.pressSlipped = true;
+      throw new Error('press shaft moved ' + drift.toFixed(1) + '° from its usual reading with the finger ' + where + ' (steps lost)');
+    }
+  }
+}
+// After a failed slide round: put Home, Neutral and the trial back (the finger was not moved).
+async function tuneRecover() {
+  await new Promise(r => setTimeout(r, 800));
+  await waitLine(l => l.startsWith('S '), 3000);
+  tune.lastErr = null; // the failure's own messages have arrived by now
+  if (lastS?.trial) await tuneCmd('MOTIONEND 0', 'OK motion trial');
+  await tuneCmd('HOME', 'OK homing'); await tuneIdle(90000);
+  if (!lastS.neu) {
+    const done = waitLine(l => l === 'OK neutral set' || l.startsWith('ERR '), 15000);
+    if (!await tx('NEUTRAL')) throw new Error('could not send NEUTRAL');
+    const line = await done; if (line.startsWith('ERR ')) throw new Error(line.slice(4));
+    await tuneIdle(15000);
+  }
+  tune.lastErr = null;
+  await tuneCmd('MOTIONBEGIN 1', 'OK motion trial started');
+  for (const [k, v] of Object.entries(tune.current)) await tuneSet(k, v);
+}
+// Raise one limit 25 % per round until a round fails, the cap is reached or more is useless;
+// then try once halfway between the last pass and the failure.
+async function tunePhase(key, round, useful, canRecover) {
+  const [name, unit] = TUNE_NAMES[key];
+  let pass = null, fail = null, v = tune.current[key], why = '';
+  for (let level = 1; ; level++) {
+    v = await tuneSet(key, v);
+    tuneSay('Testing ' + name + ' ' + v + ' ' + unit + ' (round ' + level + ')…');
+    try { await round(); pass = v; }
+    catch (e) {
+      if (tune.cancelled) throw e;
+      fail = v; why = e.message;
+      if (pass === null) throw new Error('your current ' + name + ' (' + v + ' ' + unit + ') already fails: ' + why);
+      tune.best[key] = pass;
+      if (!canRecover) break;
+      await tuneRecover(); break;
+    }
+    const next = Math.min(TUNE.caps[key], v * TUNE.grow);
+    if (next <= v * 1.01) { why = 'reached the test cap'; break; }
+    if (!useful(next)) { why = 'a higher value would not shorten the moves'; break; }
+    v = next;
+  }
+  tune.best[key] = pass;
+  if (fail !== null && canRecover && Math.sqrt(pass * fail) > pass * 1.05) {
+    const mid = await tuneSet(key, Math.sqrt(pass * fail));
+    tuneSay('Testing ' + name + ' ' + mid + ' ' + unit + ' (halfway)…');
+    try { await round(); pass = mid; tune.best[key] = pass; } catch (e) { if (tune.cancelled) throw e; await tuneRecover(); }
+  }
+  await waitLine(l => l.startsWith('S '), 3000);
+  if (lastS?.trial) await tuneSet(key, pass);
+  tune.notes.push(name + ': best ' + pass + ' ' + unit + (fail !== null ? ' (failed at ' + fail + ': ' + why + ')' : ' (' + why + ')'));
+}
+async function increaseSpeed() {
+  if (tune) { tune.cancelled = true; tx('STOP'); return; }
+  const s = lastS;
+  if (!connected || !s) { log('ERR connect USB first'); return; }
+  if (!s.homed || !s.neu || !s.encValid || !s.en?.[0] || !s.en?.[1]) { log('ERR Home and Set neutral with both stepper motors on first'); return; }
+  if (s.busy || s.homing || s.song || Math.abs(s.off) > 0.5) { log('ERR release the finger and wait until nothing is moving'); return; }
+  const keys = ['slideSpeed', 'slideAccel', 'pressSpeed', 'pressAccel'];
+  const start = Object.fromEntries(keys.map(k => [k, P(k)]));
+  const maxT = P('maxTravelMm'), depth = P('pressDeg');
+  if (!keys.every(k => Number.isFinite(start[k])) || !(maxT >= 80)) { log('ERR settings not loaded yet; wait a moment'); return; }
+  const A = 10, B = Math.max(A + 50, maxT - 10);
+  const fretPos = [5, 7, 3, 1, 9, 12].map(fretMm).find(mm => Number.isFinite(mm) && mm > 0 && mm < maxT);
+  tune = {cancelled: false, lastErr: null, current: {...start}, best: {}, notes: [], pressBase: {}, pressSlipped: false};
+  $('tuneBtn').textContent = 'Stop speed test';
+  let saved = false;
+  try {
+    await tuneCmd('MOTIONBEGIN 1', 'OK motion trial started');
+    const slide = () => slideRound(A, B);
+    await tunePhase('slideAccel', slide, () => true, true);
+    await tunePhase('slideSpeed', slide, v => v * v / tune.current.slideAccel < B - A, true);
+    if (depth >= 3 && fretPos !== undefined) {
+      const press = () => pressRound(fretPos, depth);
+      await tunePhase('pressAccel', press, () => true, false);
+      await waitLine(l => l.startsWith('S '), 3000);
+      if (lastS?.trial && lastS.neu) await tunePhase('pressSpeed', press, v => v * v / tune.current.pressAccel < depth, false);
+    } else tune.notes.push('press not tested: save a press depth and at least one fret position first');
+  } catch (e) {
+    tune.notes.push((tune.cancelled ? 'Stopped' : 'Test ended') + ': ' + e.message);
+  } finally {
+    const cancelled = tune.cancelled;
+    try {
+      await waitLine(l => l.startsWith('S '), 3000);
+      if (lastS?.trial) await tuneCmd('MOTIONEND 0', 'OK motion trial');
+      if (!cancelled) for (const k of Object.keys(tune.best)) {
+        const margin = k.endsWith('Accel') ? TUNE.accelMargin : TUNE.speedMargin;
+        const value = Math.round(Math.max(start[k], tune.best[k] * margin) * 10) / 10;
+        if (value !== start[k]) { await tuneCmd('SET ' + k + ' ' + value, 'OK ' + k + ' = '); saved = true; }
+        tune.notes.push(TUNE_NAMES[k][0] + ' saved as ' + value + ' ' + TUNE_NAMES[k][1] + (value === start[k] ? ' (unchanged)' : ' (was ' + start[k] + ')'));
+      }
+    } catch (e) { tune.notes.push('could not finish saving: ' + e.message + ' — check Settings'); }
+    reqCfg();
+    const lost = lastS && (!lastS.homed || !lastS.neu);
+    tuneSay((saved ? 'Done. ' : cancelled ? 'Cancelled; nothing saved. ' : 'Finished; nothing changed. ') + tune.notes.join(' · ') +
+      (lost ? ' · Home lost or Neutral cleared: check the finger is up, then Home and Set neutral.' :
+       tune.pressSlipped ? ' · The press slipped during the test, so its reference may be off: check the finger, Wind/Unwind if needed, then Set neutral before playing.' : ''));
+    $('tuneBtn').textContent = 'Increase speed and acceleration';
+    tune = null;
+  }
+}
+
+// ---- Slide / Press ----
+async function quietSlider(){
+  if(!connected||!lastS||lastS.busy||lastS.homing||lastS.song){log('ERR connect and stop movement first');return;}
+  for(const command of ['SET slideSpeed 400','SET slideAccel 3000','SET songRampMs 80','SET songSpeedPct 100'])if(!await tx(command))return;
+  reqCfg();
+}
+function ropeMove(sign) {
+  const mm = parseFloat($('ropeMm').value);
+  if (!(mm > 0)) { log('ERR type a cable length in mm'); return; }
+  tx('WIND ' + (sign * mm));
+}
+function pressSaveReady() {
+  return Boolean(writer && lastS && !lastS.busy && !lastS.homing && !lastS.song &&
+    lastS.neu && lastS.homed && Number.isFinite(lastS.off));
+}
+function updatePressSaveControls() { $('savePress').disabled = $('saveTouch').disabled = !pressSaveReady(); }
+async function captureTouch() {
+  if (!pressSaveReady()) { log('ERR Home and Set neutral, then wait for movement to finish before saving'); return; }
+  if (Math.abs(lastS.off) < 0.5) { log('ERR wind the finger down until it rests on the string, then save'); return; }
+  const press = P('pressDeg');
+  if (isFinite(press) && press && Math.abs(lastS.off) >= Math.abs(press)) { log('ERR touch must be above the press depth (' + press.toFixed(1) + '°); unwind a little, then save'); return; }
+  if (await tx('CAP touchDeg')) reqCfg();
+}
+async function capturePress() {
+  if (!pressSaveReady()) { log('ERR Home and Set neutral, then wait for movement to finish before saving'); return; }
+  if (Math.abs(lastS.off) < 0.5) { log('ERR wind the finger onto the string first, then save'); return; }
+  if (await tx('CAP pressDeg')) reqCfg();
+}
+
+// ---- Songs ----
+// G rows: n|name|frets this board's string uses|notes for string 1|notes for string 2
+const songRow = n => boards.map(b => b.songList.find(r => r[0] === n)).find(Boolean);
+const partSize = (row, s) => Number(row?.[2 + s]) || 0;
+function fillSongs() {
+  const sel = $('songSel'), keep = sel.value, list = boards.find(b => b.songList.length)?.songList || [];
+  sel.textContent = '';
+  list.forEach(([n, name]) => sel.add(new Option(name, n)));
+  if (keep) sel.value = keep;
+  renderSong();
+}
+// Under the song picker: per string, the frets its part uses and which are not saved yet.
+function renderSong() {
+  const n = $('songSel').value, row = songRow(n);
+  if (!row) { $('songInfo').textContent = 'Connect a board to load the song list.'; return; }
+  const lines = [1, 2].map(s => {
+    if (!partSize(row, s)) return STRING_NAME[s] + ': no notes.';
+    const b = boardOf(s);
+    if (!b) return STRING_NAME[s] + ': ' + partSize(row, s) + ' notes · not connected.';
+    const r = b.songList.find(x => x[0] === n);
+    const frets = (r?.[2] || '').trim().split(' ').map(Number).filter(f => f > 0);
+    const saved = f => { const x = b.fretList.find(y => +y[0] === f); return x && x[1] !== 'nan'; };
+    const missing = frets.filter(f => !saved(f));
+    return STRING_NAME[s] + ': frets ' + (frets.length ? frets.join(', ') : 'open only') + ' · ' +
+      (missing.length ? 'not saved yet: ' + missing.join(', ') + ' (save them on its Slide page).' : 'all saved.');
+  });
+  $('songInfo').textContent = lines.join(' ');
+}
+function renderSongNow() { $('songNow').textContent = boards.map(b => b.songNow).filter(Boolean).join(' · '); }
+function renderSongPlan() { const t = boards.map(b => b.plan).filter(Boolean).join(' '); $('songPlan').hidden = !t; $('songPlan').textContent = t; }
+
+// One string: it starts on its own. Both strings: plan, arm, then one pulse starts both.
+async function playSong() {
+  const n = $('songSel').value, req = Number($('bpm').value), row = songRow(n);
+  if (!row) { log('ERR connect a board first'); return false; }
+  const need = [1, 2].filter(s => partSize(row, s) > 0);
+  if (!need.length) { log('ERR this song has no notes yet'); return false; }
+  const missing = need.filter(s => !boardOf(s));
+  if (missing.length) { log('ERR this song needs ' + missing.map(s => STRING_NAME[s]).join(' and ') + ': connect it first'); return false; }
+  for (const b of boards) { b.plan = ''; b.songNow = ''; }
+  renderSongPlan(); renderSongNow();
+  if (need.length === 1) return txTo(boardOf(need[0]), 'PLAY ' + n + ' ' + req);
+  const both = need.map(boardOf), btn = $('playBtn');
+  btn.disabled = true;
+  try {
+    // 1. Each string's fastest tempo for its own part; play at the slower one.
+    const plans = await Promise.all(both.map(async b => {
+      const reply = waitFrom(b, l => l.startsWith('R ') || l.startsWith('ERR '), 10000);
+      if (!await txTo(b, 'PLAN ' + n + ' ' + req)) throw new Error('could not reach ' + STRING_NAME[stringOf(b)]);
+      const line = await reply;
+      if (line.startsWith('ERR ')) throw new Error(STRING_NAME[stringOf(b)] + ': ' + line.slice(4));
+      return {b, limit: Number(line.slice(2).split('|')[3])};
+    }));
+    const slow = plans.reduce((x, y) => (y.limit < x.limit ? y : x));
+    const bpm = Math.floor(Math.min(req, slow.limit) * 10) / 10;
+    if (bpm < req) log('Playing at ' + bpm + ' BPM: ' + STRING_NAME[stringOf(slow.b)] + ' cannot go faster in this song.');
+    // 2. Arm both: each gets its first note ready and reports "sync ready".
+    const ready = both.map(b => waitFrom(b, l => l.startsWith('OK sync ready') || l.startsWith('ERR '), 30000));
+    for (const b of both) if (!await txTo(b, 'ARM ' + n + ' ' + bpm)) throw new Error('could not arm ' + STRING_NAME[stringOf(b)]);
+    for (const line of await Promise.all(ready)) if (line.startsWith('ERR ')) throw new Error(line.slice(4));
+    // 3. One pulse on the sync wire starts both beat clocks.
+    const started = both.map(b => waitFrom(b, l => l.startsWith('OK sync start') || l.startsWith('ERR '), 1500));
+    if (!await txTo(boardOf(1), 'GO')) throw new Error('could not send GO to ' + STRING_NAME[1]);
+    let lines;
+    try { lines = await Promise.all(started); }
+    catch (e) { throw new Error('string 2 did not see the start pulse: check the sync wire (D25 to D25, with the 1 kΩ resistor) and the shared GND'); }
+    for (const line of lines) if (line.startsWith('ERR ')) throw new Error(line.slice(4));
+    log('Playing on both strings at ' + bpm + ' BPM');
+    return true;
+  } catch (e) {
+    stopAll(); log('ERR ' + e.message + ' · both strings stopped'); return false;
+  } finally { btn.disabled = false; }
+}
+async function testSyncWire() {
+  const s1 = boardOf(1), s2 = boardOf(2), out = $('syncResult');
+  if (!s1 || !s2) { out.textContent = 'Connect both boards first.'; return; }
+  out.textContent = 'Sending a pulse…';
+  const heard = waitFrom(s2, l => l.startsWith('INFO sync pulse received'), 1000);
+  if (!await txTo(s1, 'SYNCTEST')) { heard.catch(() => {}); out.textContent = 'Could not send the test to string 1.'; return; }
+  try { await heard; out.textContent = 'OK: string 2 received the pulse. The sync wire works.'; }
+  catch { out.textContent = 'String 2 heard nothing. Check: the wire from D25 (string 1) through a 1 kΩ resistor to D25 (string 2), the two boards share GND, and string 2 has D4 connected to GND.'; }
+}
+
+// ---- Jog buttons ----
+function jogRow(id, m, vals, unit) {
+  vals.forEach(d => {
+    const b = document.createElement('button');
+    b.className = 'alt';
+    b.textContent = (d > 0 ? '+' : '') + d + unit;
+    b.onclick = () => tx('JOG ' + m + ' ' + d);
+    $(id).appendChild(b);
+  });
+}
+jogRow('slideJog', 0, [-10, -1, -0.1, 0.1, 1, 10], '');
+jogRow('pickJog', 2, [-45, -10, -1, 1, 10, 45], '');
+
+// ---- Pages ----
+function showPage() {
+  const pages = [...document.querySelectorAll('main > .card')];
+  const page = pages.find(el => el.id === location.hash.slice(1)) || $('slide');
+  for (const el of pages) el.hidden = el !== page;
+  for (const link of document.querySelectorAll('nav a')) {
+    if (link.hash === '#' + page.id) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  }
+  document.title = document.querySelector('nav [aria-current]').textContent + ' · ' + (page.id === 'song' ? 'both strings' : STRING_NAME[cur]) + ' · guitar_robot3';
+}
+window.addEventListener('hashchange', showPage);
+
+// Help: every explanation (a <small> with no live value inside) is hidden until the ? next to the card title is on.
+document.querySelectorAll('main section.card').forEach(sec => {
+  sec.querySelectorAll('small').forEach(el => { if (!el.id && !el.querySelector('[id]')) el.classList.add('help'); });
+  const h = sec.querySelector('h2');
+  if (!h) return;
+  const b = document.createElement('button');
+  b.className = 'help-btn'; b.textContent = '?'; b.title = 'Show or hide the explanations';
+  b.onclick = () => { b.classList.toggle('on', sec.classList.toggle('show-help')); };
+  h.appendChild(b);
+});
+showPage();
+renderStrings();
+renderFrets();
+updatePressSaveControls();
+</script>
+</body></html>
