@@ -49,7 +49,11 @@ float minimumHold(const Note& note,float bpm){
   if(SONG_MOVE_EARLY)return pickTimeMs()+10; // only long enough for the pick to finish
   return std::max(pickTimeMs()+10,std::min(cfg(SONG_HOLD),writtenMs(note,bpm)*gateOf(note)));
 }
-bool cycleFor(const Note& prev,int next){return prev.fret>0&&prev.fret==next&&(gateOf(prev)<.999f||prev.gapBeats>0);}
+// Same fret twice in a row (even with a rest between): the finger stays pressed and only
+// the pick plays again. No lift and re-press. Set true to bring back the re-press for
+// detached notes (hold below 100% or a rest before the repeat).
+constexpr bool SONG_REPRESS_SAME_FRET = false;
+bool cycleFor(const Note& prev,int next){return SONG_REPRESS_SAME_FRET&&prev.fret>0&&prev.fret==next&&(gateOf(prev)<.999f||prev.gapBeats>0);}
 // Build the shortest feasible per-note intervals at a base BPM. Score and added gaps stay separate.
 bool buildIntervals(const SongInfo& info,float bpm){
   float mm=slideMm(),largestRatio=0;bool fits=true;scheduleTooLong=false;limitingNote=-1;limitingPrepMs=0;
