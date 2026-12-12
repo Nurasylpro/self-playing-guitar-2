@@ -30,7 +30,12 @@ benchenc::Config benchConfig(bool slide,int direction=1){
   benchenc::Config c;c.direction=direction;
   // Bound configured commands (including song scaling and Home), not the UI's
   // unrelated maximum selectable value. Allow modest physical overshoot.
-  double scale=std::max(1.0,double(cfg(SONG_SPEED))/100.0);
+  // Use the speed the motors can actually be commanded to right now: the song
+  // multiplier (songSpeedPct) only applies while a song is playing, exactly as
+  // in the move planner. Home and manual moves use the plain saved limits, so a
+  // high songSpeedPct no longer makes a short encoder read delay look like a
+  // possible half-turn during Home.
+  double scale=songState!=SG_IDLE?std::max(1.0,double(cfg(SONG_SPEED))/100.0):1.0;
   double velocity=slide?std::max(double(cfg(HOME_SPEED)),std::min(double(cfg(SLIDE_SPEED))*scale,double(params[SLIDE_SPEED].hi))):std::min(double(cfg(PRESS_SPEED))*scale,double(params[PRESS_SPEED].hi));
   double acceleration=slide?std::min(double(cfg(SLIDE_ACCEL))*scale*scale,double(params[SLIDE_ACCEL].hi)):std::min(double(cfg(PRESS_ACCEL))*scale*scale,double(params[PRESS_ACCEL].hi));
   double units=slide?360.0/cfg(MM_REV):1.0;
