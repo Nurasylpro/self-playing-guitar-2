@@ -45,6 +45,8 @@ float writtenMs(const Note& note,float bpm){return note.beats*60000/bpm;}
 // press there just before that note's beat. The last note rings for its written length.
 // true: move on right after each pluck and press the next fret at once (notes sound short).
 constexpr bool SONG_MOVE_EARLY = false;
+// How long (ms) a fretted last note stays pressed after its pluck, at least.
+constexpr float SONG_FINAL_HOLD_MS = 2000;
 float minimumHold(const Note& note,float bpm){
   if(SONG_MOVE_EARLY)return pickTimeMs()+10; // only long enough for the pick to finish
   return std::max(pickTimeMs()+10,std::min(cfg(SONG_HOLD),writtenMs(note,bpm)*gateOf(note)));
@@ -219,7 +221,12 @@ void songTick(){
       float desired=writtenMs(song[played],songBpm)*gateOf(song[played]);
       float hold=(SONG_MOVE_EARLY&&!last)?minimumHold(song[played],songBpm):change?std::max(minimumHold(song[played],songBpm),std::min(desired,songSlots[played]-budget)):songSlots[played];
       Serial.printf("N %d|%d|%ld|%lu|%lu|%.2f|%.1f|%.1f|%.1f\n",played,f,long(lateLast),(unsigned long)due,(unsigned long)now,noteEncoderPeak,songSlots[played],songNominalSlots[played],hold);noteEncoderPeak=0;
-      if(last){finalReleaseAt=due+uint32_t(ceilf(hold));songState=SG_END;break;}
+      if(last){
+        // Last note fretted: keep the finger pressed at least SONG_FINAL_HOLD_MS after the pluck
+        // so it rings out. A longer written last note keeps its full length. Open notes just ring.
+        if(f>0)hold=std::max(hold,SONG_FINAL_HOLD_MS);
+        finalReleaseAt=due+uint32_t(ceilf(hold));songState=SG_END;break;
+      }
       tPrep=change?due+uint32_t(ceilf(hold)):tNext;
       songState=SG_WAIT;break;
     }

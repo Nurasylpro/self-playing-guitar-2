@@ -42,42 +42,6 @@ const Note JINGLE_S1[] = {
   {4, 1}, R(1), {0, 1}, R(1),                      // bar 3  G# . E .
   {4, 4},                                          // bar 4  G#---
   R(5),                                            // bar 5 + beat 1 of bar 6
-  {4, 1}, {4, 1}, {4, 1},                          // bar 6  . G# G# G# (two half beats merged)
-  {4, 1}, R(2), {4, 1},                            // bar 7  G# . . G#
-  R(2), {7, 2},                                    // bar 8  . B-
-  R(9),                                            // bars 9-10 + beat 1 of bar 11
-  {7, 1}, R(1), {2, 1},                            // bar 11 . B . F#
-  R(4),                                            // bar 12
-  {5, 1}, {5, 1}, {5, 1}, {5, 1},                  // bar 13 A A A A
-  {5, 1}, R(3),                                    // bar 14 A . . ..
-  {7, 1}, {7, 1}, R(1), {2, 1},                    // bar 15 B B . F#
-  R(4),                                            // bar 16
-};
-const Note JINGLE_S2[] = {
-  R(9),                                            // bars 1-2 + beat 1 of bar 3
-  {12, 1}, R(1), {7, 1},                           // bar 3  . B . F#
-  R(4),                                            // bar 4
-  {10, 1}, {10, 1}, {10, 1}, {10, 1},              // bar 5  A A A A
-  {10, 1}, R(3),                                   // bar 6  A . . ..
-  R(1), {7, 1}, {7, 1}, R(1),                      // bar 7  . F# F# .
-  {7, 2}, R(2),                                    // bar 8  F#- .
-  {9, 1}, {9, 1}, {9, 2},                          // bar 9  G# G# G#-
-  {9, 1}, {9, 1}, {9, 2},                          // bar 10 G# G# G#-
-  {9, 1}, R(1), {5, 1}, R(1),                      // bar 11 G# . E .
-  {9, 4},                                          // bar 12 G#---
-  R(5),                                            // bar 13 + beat 1 of bar 14
-  {9, 1}, {9, 1}, {9, 1},                          // bar 14 . G# G# G# (two half beats merged)
-  R(2), {10, 1}, R(1),                             // bar 15 . . A .
-  {5, 4},                                          // bar 16 E---
-};
-// Jingle Bells (chorus), half notes: same as above but bars 6 and 14 keep the original
-// two half-beat G#4s ("ride in a"). The pick then has half a beat per swing, so the top tempo is lower.
-const Note JINGLE_HALF_S1[] = {
-  {4, 1}, {4, 1}, {4, 2},                          // bar 1  G# G# G#-
-  {4, 1}, {4, 1}, {4, 2},                          // bar 2  G# G# G#-
-  {4, 1}, R(1), {0, 1}, R(1),                      // bar 3  G# . E .
-  {4, 4},                                          // bar 4  G#---
-  R(5),                                            // bar 5 + beat 1 of bar 6
   {4, 1}, {4, 1}, {4, .5f}, {4, .5f},              // bar 6  . G# G# G#G#
   {4, 1}, R(2), {4, 1},                            // bar 7  G# . . G#
   R(2), {7, 2},                                    // bar 8  . B-
@@ -89,7 +53,7 @@ const Note JINGLE_HALF_S1[] = {
   {7, 1}, {7, 1}, R(1), {2, 1},                    // bar 15 B B . F#
   R(4),                                            // bar 16
 };
-const Note JINGLE_HALF_S2[] = {
+const Note JINGLE_S2[] = {
   R(9),                                            // bars 1-2 + beat 1 of bar 3
   {12, 1}, R(1), {7, 1},                           // bar 3  . B . F#
   R(4),                                            // bar 4
@@ -156,7 +120,6 @@ const Song SONGS[] = {
   {"Twinkle Twinkle Little Star", {PART(TWINKLE_S1), PART(TWINKLE_S2)}},
   {"Dream On (intro)", {PART(DREAM_ON_S1), PART(DREAM_ON_S2)}},
   {"Jingle Bells (chorus)", {PART(JINGLE_S1), PART(JINGLE_S2)}},
-  {"Jingle Bells (chorus) (half notes)", {PART(JINGLE_HALF_S1), PART(JINGLE_HALF_S2)}},
   {"Sync test (both strings, open)", {PART(SYNC_TEST_1), PART_AFTER(SYNC_TEST_2, 1)}},
 };
 const int SONG_COUNT = ARRAY_LEN(SONGS);
