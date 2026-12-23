@@ -2,12 +2,12 @@
   "schema": 1,
   "reviewDate": "2026-12-02",
   "indexedAt": "2026-12-02T22:17:21.318Z",
-  "root": "C:\\Users\\nuamy\\Desktop\\self playing guitar 2",
+  "root": ".",
   "scope": "All production firmware/browser sources and test/workflow code; work/build backups excluded",
   "files": [
     {
       "path": "firmware/guitar_robot/controller.cpp",
-      "absolute": "C:\\Users\\nuamy\\Desktop\\self playing guitar 2\\firmware\\guitar_robot\\controller.cpp",
+      "absolute": "firmware\\guitar_robot\\controller.cpp",
       "lines": 776,
       "bytes": 38143,
       "sha256": "7162EFC516226B06E4B33691E03E295853F6231AFCF979B07A37B7646F1AEEF0",
@@ -244,7 +244,7 @@
     },
     {
       "path": "firmware/guitar_robot/controller.h",
-      "absolute": "C:\\Users\\nuamy\\Desktop\\self playing guitar 2\\firmware\\guitar_robot\\controller.h",
+      "absolute": "firmware\\guitar_robot\\controller.h",
       "lines": 3,
       "bytes": 52,
       "sha256": "47C0BD189FAA9171DDDF2C0E54A13C303FC7AC81C6F566FC11B5151FABA498EF",
@@ -252,7 +252,7 @@
     },
     {
       "path": "firmware/guitar_robot/guitar_robot.ino",
-      "absolute": "C:\\Users\\nuamy\\Desktop\\self playing guitar 2\\firmware\\guitar_robot\\guitar_robot.ino",
+      "absolute": "firmware\\guitar_robot\\guitar_robot.ino",
       "lines": 6,
       "bytes": 259,
       "sha256": "8CF002DDE5947538FB728231D0FA6A42FEA9698C84A866673FBBE8501179A352",
@@ -269,7 +269,7 @@
     },
     {
       "path": "firmware/guitar_robot/motion_math.h",
-      "absolute": "C:\\Users\\nuamy\\Desktop\\self playing guitar 2\\firmware\\guitar_robot\\motion_math.h",
+      "absolute": "firmware\\guitar_robot\\motion_math.h",
       "lines": 44,
       "bytes": 1745,
       "sha256": "0521B04BD232C0EDBFA5034E380D626DC063348D3012DE7DBCD2BDD77D2D9C52",
@@ -282,7 +282,7 @@
     },
     {
       "path": "firmware/guitar_robot/pick_servo.h",
-      "absolute": "C:\\Users\\nuamy\\Desktop\\self playing guitar 2\\firmware\\guitar_robot\\pick_servo.h",
+      "absolute": "firmware\\guitar_robot\\pick_servo.h",
       "lines": 116,
       "bytes": 4402,
       "sha256": "ADF302A5AB87957E4FD11C351A4842DFDE6BCA8E8BCF718AE66799121FAAF474",
@@ -343,7 +343,7 @@
     },
     {
       "path": "firmware/guitar_robot/pulse_engine.cpp",
-      "absolute": "C:\\Users\\nuamy\\Desktop\\self playing guitar 2\\firmware\\guitar_robot\\pulse_engine.cpp",
+      "absolute": "firmware\\guitar_robot\\pulse_engine.cpp",
       "lines": 107,
       "bytes": 3976,
       "sha256": "63014908F276929CAD9E2DC5CBBAABE945E60B7E41A3520BF845CF1D0573154E",
@@ -372,7 +372,7 @@
     },
     {
       "path": "firmware/guitar_robot/pulse_engine.h",
-      "absolute": "C:\\Users\\nuamy\\Desktop\\self playing guitar 2\\firmware\\guitar_robot\\pulse_engine.h",
+      "absolute": "firmware\\guitar_robot\\pulse_engine.h",
       "lines": 19,
       "bytes": 711,
       "sha256": "48A384C44EF5BC00836691F59E62AFD3D8847DEC337430244E3765CEEA71E4CF",
@@ -380,7 +380,7 @@
     },
     {
       "path": "firmware/guitar_robot/smooth_cruise.h",
-      "absolute": "C:\\Users\\nuamy\\Desktop\\self playing guitar 2\\firmware\\guitar_robot\\smooth_cruise.h",
+      "absolute": "firmware\\guitar_robot\\smooth_cruise.h",
       "lines": 60,
       "bytes": 2709,
       "sha256": "046C083DFA56A517BA7ECB7EE5FE2D250E98F064FBAE8588C2C9C11840C0B4BC",
@@ -393,7 +393,7 @@
     },
     {
       "path": "firmware/guitar_robot/song_player.h",
-      "absolute": "C:\\Users\\nuamy\\Desktop\\self playing guitar 2\\firmware\\guitar_robot\\song_player.h",
+      "absolute": "firmware\\guitar_robot\\song_player.h",
       "lines": 224,
       "bytes": 12614,
       "sha256": "1DF31B2F4EA9FF67F9CA590BA8761775A21A9ADA89E709AAB0139EECDB981DFB",
@@ -498,7 +498,7 @@
     },
     {
       "path": "firmware/guitar_robot/songs.h",
-      "absolute": "C:\\Users\\nuamy\\Desktop\\self playing guitar 2\\firmware\\guitar_robot\\songs.h",
+      "absolute": "firmware\\guitar_robot\\songs.h",
       "lines": 161,
       "bytes": 7015,
       "sha256": "AC1DBEE463DEE55BAC72179C7C099DB38E537CBAF7306C066AF8B8AEA62074FF",
@@ -506,7 +506,7 @@
     },
     {
       "path": "tests/cli_workflow.ps1",
-      "absolute": "C:\\Users\\nuamy\\Desktop\\self playing guitar 2\\tests\\cli_workflow.ps1",
+      "absolute": "tests\\cli_workflow.ps1",
       "lines": 63,
       "bytes": 4201,
       "sha256": "C0C7C77EA3AB445D3CE8A58647FE98589144F1A42D44C14510C702F48F2C76A6",
@@ -523,7 +523,7 @@
     },
     {
       "path": "tests/cruise_test.cpp",
-      "absolute": "C:\\Users\\nuamy\\Desktop\\self playing guitar 2\\tests\\cruise_test.cpp",
+      "absolute": "tests\\cruise_test.cpp",
       "lines": 41,
       "bytes": 2425,
       "sha256": "8D855E5303F32C32253CCDF1917F9445D9951FD6E76605E96444CFE85CC638B9",
@@ -536,7 +536,7 @@
     },
     {
       "path": "tests/firmware_test.cpp",
-      "absolute": "C:\\Users\\nuamy\\Desktop\\self playing guitar 2\\tests\\firmware_test.cpp",
+      "absolute": "tests\\firmware_test.cpp",
       "lines": 353,
       "bytes": 22969,
       "sha256": "A9ABE8B353D4C670E3A05C00434770F4371158FA9C2F5F9227792CBAE23D6A84",
@@ -597,7 +597,7 @@
     },
     {
       "path": "tests/fret_test.mjs",
-      "absolute": "C:\\Users\\nuamy\\Desktop\\self playing guitar 2\\tests\\fret_test.mjs",
+      "absolute": "tests\\fret_test.mjs",
       "lines": 228,
       "bytes": 14818,
       "sha256": "B74BF9BEC4D7308D8C8533F64F264CD2AE74B76C788C05EBD7B3EAFC7E69065B",
@@ -646,7 +646,7 @@
     },
     {
       "path": "tests/motion_test.cpp",
-      "absolute": "C:\\Users\\nuamy\\Desktop\\self playing guitar 2\\tests\\motion_test.cpp",
+      "absolute": "tests\\motion_test.cpp",
       "lines": 30,
       "bytes": 1428,
       "sha256": "232EECC5524DB8624FE6F91B55E9F8B2973E06C3CCF61840434DF6E075EEDBF2",
@@ -659,7 +659,7 @@
     },
     {
       "path": "tests/page_startup.mjs",
-      "absolute": "C:\\Users\\nuamy\\Desktop\\self playing guitar 2\\tests\\page_startup.mjs",
+      "absolute": "tests\\page_startup.mjs",
       "lines": 115,
       "bytes": 10422,
       "sha256": "9BB670680AD8BDDEB0F0BC332D21BF9E64A71760B820EB26C5F9F6BC61665411",
@@ -688,7 +688,7 @@
     },
     {
       "path": "tests/press_defaults.mjs",
-      "absolute": "C:\\Users\\nuamy\\Desktop\\self playing guitar 2\\tests\\press_defaults.mjs",
+      "absolute": "tests\\press_defaults.mjs",
       "lines": 92,
       "bytes": 5334,
       "sha256": "1ED478FE05A5C02C08322346E9545766F6A586A807172BD44B8A3B2560768EB6",
@@ -701,7 +701,7 @@
     },
     {
       "path": "tests/servo_test.cpp",
-      "absolute": "C:\\Users\\nuamy\\Desktop\\self playing guitar 2\\tests\\servo_test.cpp",
+      "absolute": "tests\\servo_test.cpp",
       "lines": 22,
       "bytes": 1245,
       "sha256": "2DBE0487B51900157BACBE2B38B72C2F30480A2F3EF891E7774DCBEED033E8C1",
@@ -718,7 +718,7 @@
     },
     {
       "path": "tests/song_monitor.mjs",
-      "absolute": "C:\\Users\\nuamy\\Desktop\\self playing guitar 2\\tests\\song_monitor.mjs",
+      "absolute": "tests\\song_monitor.mjs",
       "lines": 85,
       "bytes": 6406,
       "sha256": "383A999A85CA7986BED2D1E0758006B84FECED84DF24971B58BF751CBB616E25",
@@ -731,7 +731,7 @@
     },
     {
       "path": "tests/stubs/Arduino.h",
-      "absolute": "C:\\Users\\nuamy\\Desktop\\self playing guitar 2\\tests\\stubs\\Arduino.h",
+      "absolute": "tests\\stubs\\Arduino.h",
       "lines": 69,
       "bytes": 2582,
       "sha256": "B496F952A59071073DE876F532FEB191571A25CA46531BE30D03BDF12DCC8ADF",
@@ -808,7 +808,7 @@
     },
     {
       "path": "tests/stubs/Preferences.h",
-      "absolute": "C:\\Users\\nuamy\\Desktop\\self playing guitar 2\\tests\\stubs\\Preferences.h",
+      "absolute": "tests\\stubs\\Preferences.h",
       "lines": 15,
       "bytes": 691,
       "sha256": "BDF3B390F53B3139B0EB11C45093F24F88859FF3C7F6DC993A6D8C3DF0866D89",
@@ -841,7 +841,7 @@
     },
     {
       "path": "tests/stubs/Wire.h",
-      "absolute": "C:\\Users\\nuamy\\Desktop\\self playing guitar 2\\tests\\stubs\\Wire.h",
+      "absolute": "tests\\stubs\\Wire.h",
       "lines": 19,
       "bytes": 597,
       "sha256": "462685A2CE6FAB56941738835063115D7FE4782F96A79AC99FAED8262B91C282",
@@ -878,7 +878,7 @@
     },
     {
       "path": "tests/verify.ps1",
-      "absolute": "C:\\Users\\nuamy\\Desktop\\self playing guitar 2\\tests\\verify.ps1",
+      "absolute": "tests\\verify.ps1",
       "lines": 56,
       "bytes": 3379,
       "sha256": "1DB27812DF416F6E72557F697629625FBF49532EB53DABAC630CCCDD4C789A0D",
@@ -886,7 +886,7 @@
     },
     {
       "path": "tests/web_test.mjs",
-      "absolute": "C:\\Users\\nuamy\\Desktop\\self playing guitar 2\\tests\\web_test.mjs",
+      "absolute": "tests\\web_test.mjs",
       "lines": 99,
       "bytes": 6412,
       "sha256": "2191C6D48931F251770D25B071C95C9C50A6A93A86D33D1C7B80F94146023119",
@@ -911,7 +911,7 @@
     },
     {
       "path": "tools/guitar.ps1",
-      "absolute": "C:\\Users\\nuamy\\Desktop\\self playing guitar 2\\tools\\guitar.ps1",
+      "absolute": "tools\\guitar.ps1",
       "lines": 94,
       "bytes": 5532,
       "sha256": "25C9AE35BC3373C057DD94AFBE3F98B4DCA7577082A705819FA2A1C7D1B42F6B",
@@ -940,7 +940,7 @@
     },
     {
       "path": "web/fret_test.js",
-      "absolute": "C:\\Users\\nuamy\\Desktop\\self playing guitar 2\\web\\fret_test.js",
+      "absolute": "web\\fret_test.js",
       "lines": 576,
       "bytes": 35906,
       "sha256": "54F4D60BB62DA94E7008F28E7F87E799EBBBD96353BEEC974D33B76C58CE8678",
@@ -1113,7 +1113,7 @@
     },
     {
       "path": "web/guitar_control.html",
-      "absolute": "C:\\Users\\nuamy\\Desktop\\self playing guitar 2\\web\\guitar_control.html",
+      "absolute": "web\\guitar_control.html",
       "lines": 821,
       "bytes": 51624,
       "sha256": "A1FA1AA165668ADDC72E43986E58AB89F947A600FF1943C25CBDAF15EA26D341",
@@ -1286,7 +1286,7 @@
     },
     {
       "path": "web/press_defaults.js",
-      "absolute": "C:\\Users\\nuamy\\Desktop\\self playing guitar 2\\web\\press_defaults.js",
+      "absolute": "web\\press_defaults.js",
       "lines": 133,
       "bytes": 11526,
       "sha256": "641202177047F2A7774FCFE232FAC5BB9F7723B38A430BCC17AD7F2C26F0D7F4",
@@ -1359,7 +1359,7 @@
     },
     {
       "path": "web/song_monitor.js",
-      "absolute": "C:\\Users\\nuamy\\Desktop\\self playing guitar 2\\web\\song_monitor.js",
+      "absolute": "web\\song_monitor.js",
       "lines": 210,
       "bytes": 16687,
       "sha256": "559E5909D3944F4AB935473A422B164FABFA7A6B27C99A6CD5CBD48EBF83C990",

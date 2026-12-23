@@ -1,7 +1,7 @@
 param(
  [string]$Compiler='C:\msys64\ucrt64\bin\g++.exe',
  [string]$Project=(Join-Path $PSScriptRoot '..\..'),
- [string]$Library='C:\Users\nuamy\Documents\Arduino\libraries\FastAccelStepper'
+ [string]$Library="$env:USERPROFILE\Documents\Arduino\libraries\FastAccelStepper"
 )
 $ErrorActionPreference='Stop'
 $taskOutput=Join-Path $PSScriptRoot 'backend_copy_test.exe'

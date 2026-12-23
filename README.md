@@ -1,8 +1,26 @@
-# Self-playing guitar 2
+# Self-playing guitar
 
-The full software walkthrough is [SOFTWARE_REFERENCE.md](<C:/Users/nuamy/Desktop/self playing guitar 2/docs/SOFTWARE_REFERENCE.md>), with a [source/function index](<C:/Users/nuamy/Desktop/self playing guitar 2/docs/SOURCE_INDEX.md>) and file hashes in [SOURCE_REVIEW.json](<C:/Users/nuamy/Desktop/self playing guitar 2/docs/SOURCE_REVIEW.json>). It covers what each component does, microphone limitations, actual versus estimated values, encoder stops, tests, and the learning sequence. Review edition: December 2, 2026.
+A robot that plays a real guitar melody on two strings, B3 and E4, with 12 frets each. For every string, one stepper slides a finger along the neck, a second stepper presses it down through a Bowden cable, and a servo moves the pick. Encoders check that each stepper really moved.
 
-Command-line workflow: use [tools/guitar.ps1](<C:/Users/nuamy/Desktop/self playing guitar 2/tools/guitar.ps1>) with `Ports`, `Build`, or `Upload -Port COM3` (replace the example port with the detected guitar port). Upload reuses verified unchanged firmware, otherwise builds first. `-SkipBuild` refuses a stale build instead of compiling. It explicitly disables full-flash erase. Disconnect the website USB connection and Serial Monitor before a real upload; see the reference for the board-profile and caching details.
+- Video, Jingle Bells: https://youtu.be/BX5LUuEWzBA
+- Video, the first prototype: https://youtu.be/ysvA7sxk5Fc
+
+**The current version is in [self playing guitar 2 strings](<self playing guitar 2 strings/README.md>)**: firmware, control page, wiring and upload steps.
+
+| Folder | What it is |
+|---|---|
+| `self playing guitar 2 strings` | Current two-string version |
+| `arduino-libraries` | The modified FastAccelStepper library the firmware needs (MIT license) |
+| `firmware`, `web`, `docs`, `tests`, `tools` | Earlier one-string version |
+| `next` | Experiments between the two versions |
+
+The rest of this page describes the earlier one-string version.
+
+## One-string version
+
+The full software walkthrough is [SOFTWARE_REFERENCE.md](<docs/SOFTWARE_REFERENCE.md>), with a [source/function index](<docs/SOURCE_INDEX.md>) and file hashes in [SOURCE_REVIEW.json](<docs/SOURCE_REVIEW.json>). It covers what each component does, microphone limitations, actual versus estimated values, encoder stops, tests, and the learning sequence. Review edition: December 2, 2026.
+
+Command-line workflow: use [tools/guitar.ps1](<tools/guitar.ps1>) with `Ports`, `Build`, or `Upload -Port COM3` (replace the example port with the detected guitar port). Upload reuses verified unchanged firmware, otherwise builds first. `-SkipBuild` refuses a stale build instead of compiling. It explicitly disables full-flash erase. Disconnect the website USB connection and Serial Monitor before a real upload; see the reference for the board-profile and caching details.
 
 The firmware entry sketch is `firmware/guitar_robot/guitar_robot.ino`; keep all its neighboring files present. The preferred build/upload workflow is now the command-line helper above. It uses the **ESP32 Dev Module** profile and Arduino-ESP32 **3.3.12**, with built-in Preferences, Wire, timer, and PWM APIs; no stepper library or open Arduino IDE window is required.
 

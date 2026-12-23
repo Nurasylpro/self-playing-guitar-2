@@ -62,17 +62,15 @@ The board that already runs your one-string guitar keeps all its saved settings 
 
 ## Songs (in the firmware, `songs.h`)
 
-Each song has one part per string; a part may start after a rest (`PART_AFTER(notes, beats)`). For now:
+Each song has one part per string; a part may start after a rest (`PART_AFTER(notes, beats)`).
 
 | # | Song | String 1 | String 2 |
 |---|---|---|---|
 | 1 | Happy Birthday | one-string melody | — |
-| 2 | Twinkle Twinkle Little Star | one-string melody | — |
-| 3 | Dream On | not written yet | — |
-| 4 | Jingle Bells (chorus) | one-string melody | — |
+| 2 | Twinkle Twinkle Little Star | yes | yes |
+| 3 | Dream On (intro) | yes | yes |
+| 4 | Jingle Bells (chorus) | yes | yes |
 | 5 | Sync test | open string on beats 0 2 4 6 8 | open string on beats 1 3 5 7 8 |
-
-Two-string arrangements of the four songs come when the references arrive.
 
 ## Commands added to the one-string firmware
 
@@ -80,4 +78,6 @@ Two-string arrangements of the four songs come when the references arrive.
 
 ## Status
 
-Syntax-checked only (native g++ `-fsyntax-only` and `node --check`). Not built for the ESP32 and not tested on hardware. The `tests/` folder is the one-string harness, used here only for the syntax check; its checks were not updated for two strings.
+It plays Jingle Bells on both strings: https://youtu.be/BX5LUuEWzBA
+
+The `tests/` folder is the one-string harness; its checks were not updated for two strings.

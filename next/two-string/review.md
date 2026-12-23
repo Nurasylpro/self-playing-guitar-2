@@ -43,19 +43,19 @@ An accessibility consistency issue was also raised: CSS `scroll-behavior` alone 
 All commands below were run from the local workspace. C++ compilation used C++17 with `-Wall -Wextra -Wpedantic -Werror -O2` and static compiler runtime linkage. No ESP32 firmware compilation or flashing was performed.
 
 ```powershell
-& 'C:\Users\nuamy\Documents\Codex\2026-12-01\i-want-you-to-write-code\work\two-string\control\test.ps1'
+& 'C:\Users\you\Documents\Codex\2026-12-01\i-want-you-to-write-code\work\two-string\control\test.ps1'
 ```
 
 Result: **37 passed, 0 failed**, including 500 seeded polynomial cases checked against interior positions and finite-difference derivative samples. This is conservative model-contract coverage, not plant qualification.
 
 ```powershell
-& 'C:\Users\nuamy\Documents\Codex\2026-12-01\i-want-you-to-write-code\work\two-string\review-tests\test-review.ps1'
+& 'C:\Users\you\Documents\Codex\2026-12-01\i-want-you-to-write-code\work\two-string\review-tests\test-review.ps1'
 ```
 
 Result: **2 C++ adversarial executables passed; 3 Node adversarial checks passed, 0 failed** (two microphone races and reduced-motion coordinates). The runner compiles its own retained counterexamples into ignored `review-tests/.build/`.
 
 ```powershell
-Set-Location -LiteralPath 'C:\Users\nuamy\Documents\Codex\2026-12-01\i-want-you-to-write-code\work\two-string\prototype'
+Set-Location -LiteralPath 'C:\Users\you\Documents\Codex\2026-12-01\i-want-you-to-write-code\work\two-string\prototype'
 node --test tests/*.test.cjs ../review-tests/*.cjs
 ```
 

@@ -8,4 +8,4 @@ Open **`prototype/microphone.html`** for the separate local signal inspector. Ca
 
 The **`control/`** folder is a separate host-testable control design. Read its own `README.md` before using it. It is not installed firmware or a hardware-tested system. The current single-string controller remains independent.
 
-The intended distributed location is `C:\Users\nuamy\Desktop\self playing guitar 2\next\two-string`. Nothing here requires changing the current single-string website, firmware, or calibration.
+The intended distributed location is `C:\Users\you\Desktop\self playing guitar 2\next\two-string`. Nothing here requires changing the current single-string website, firmware, or calibration.

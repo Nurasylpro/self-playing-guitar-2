@@ -2,7 +2,7 @@
 
 ## How to use this reference
 
-Reviewed on **December 2, 2026**, for `C:\Users\nuamy\Desktop\self playing guitar 2`. This is a reference to the existing implementation, not a claim that the real guitar or microphone has passed a hardware test. Firmware/web behavior was left unchanged during this review; the additions are documentation, source indexes, and a command-line build/upload helper.
+Reviewed on **December 2, 2026**, for `C:\Users\you\Desktop\self playing guitar 2`. This is a reference to the existing implementation, not a claim that the real guitar or microphone has passed a hardware test. Firmware/web behavior was left unchanged during this review; the additions are documentation, source indexes, and a command-line build/upload helper.
 
 Read one topic at a time during lessons. Start with the file map, then follow one button or one measurement through the named functions. The adjacent `SOURCE_INDEX.md` gives absolute file locations and line numbers; `SOURCE_REVIEW.json` records source hashes so later explanations can reuse this review and revisit only changed code. An index is navigation information, not an automatic proof of correctness.
 
@@ -31,7 +31,7 @@ The production software has ten firmware files and four browser files. Tests are
 | `song_monitor.js` | Browser | Song listening session, board/browser clock alignment, onset matching, reports |
 | `press_defaults.js` | Browser | Estimated press curve, first-fret reference capture, preview, explicit confirmed saves |
 
-For exact absolute links, use `SOURCE_INDEX.md`; all firmware files are under `C:\Users\nuamy\Desktop\self playing guitar 2\firmware\guitar_robot`, and browser files under `C:\Users\nuamy\Desktop\self playing guitar 2\web`.
+For exact absolute links, use `SOURCE_INDEX.md`; all firmware files are under `C:\Users\you\Desktop\self playing guitar 2\firmware\guitar_robot`, and browser files under `C:\Users\you\Desktop\self playing guitar 2\web`.
 
 Browser dependencies are built-in Web Serial, Media Capture, Web Audio, timers, and standard JavaScript. There is no downloaded pitch-detection package, CDN dependency, React app, server, or cloud audio service in the current page. Pitch estimation is custom YIN-style code. Firmware uses Arduino-ESP32's built-in Arduino/timer/PWM, Preferences, and Wire APIs, not an external stepper-motion library or driver UART library.
 
@@ -218,12 +218,12 @@ The appropriate next work is input observability before altering pitch filters, 
 
 Arduino IDE 2 already delegates compilation and uploading to Arduino CLI ([official IDE repository](https://github.com/arduino/arduino-ide)). A terminal does not inherently provide a different faster compiler. The useful improvements are a stable build directory, incremental reuse, explicit parallel compilation, and uploading an existing binary without invoking compilation. Arduino CLI's upload command does not compile automatically ([upload reference](https://arduino.github.io/arduino-cli/1.4/commands/arduino-cli_upload/)); compile supports build paths and parallel jobs ([compile reference](https://arduino.github.io/arduino-cli/1.4/commands/arduino-cli_compile/)).
 
-Installed toolchain inspected: Arduino CLI 1.4.1 shipped inside Arduino IDE; Arduino-ESP32 3.3.12. The helper is `C:\Users\nuamy\Desktop\self playing guitar 2\tools\guitar.ps1`. It defaults to Build, stores artifacts under the project's `work\cli-build`, and uses `esp32:esp32:esp32:EraseFlash=none`. That is the same ESP32 Dev Module/default-partition profile used for this project's verified builds, with full erase explicitly disabled. If a different partition scheme was used in a previous IDE upload, match that layout deliberately before flashing; disabling full erase alone is not a promise about an unrelated partition layout.
+Installed toolchain inspected: Arduino CLI 1.4.1 shipped inside Arduino IDE; Arduino-ESP32 3.3.12. The helper is `C:\Users\you\Desktop\self playing guitar 2\tools\guitar.ps1`. It defaults to Build, stores artifacts under the project's `work\cli-build`, and uses `esp32:esp32:esp32:EraseFlash=none`. That is the same ESP32 Dev Module/default-partition profile used for this project's verified builds, with full erase explicitly disabled. If a different partition scheme was used in a previous IDE upload, match that layout deliberately before flashing; disabling full erase alone is not a promise about an unrelated partition layout.
 
 Open PowerShell and run:
 
 ```powershell
-Set-Location -LiteralPath 'C:\Users\nuamy\Desktop\self playing guitar 2'
+Set-Location -LiteralPath 'C:\Users\you\Desktop\self playing guitar 2'
 .\tools\guitar.ps1 Ports
 .\tools\guitar.ps1 Build
 ```

@@ -22,7 +22,7 @@ Diagnostics formatting and UART sending do not belong inside this module. Call i
 Run from any folder:
 
 ```powershell
-& 'C:\Users\nuamy\Documents\Codex\2026-12-01\i-want-you-to-write-code\work\single-string-bench-audit\test-backend.ps1'
+& 'C:\Users\you\Documents\Codex\2026-12-01\i-want-you-to-write-code\work\single-string-bench-audit\test-backend.ps1'
 ```
 
 The original actual-adapter host test independently passed, using the installed real FasTimed implementation plus finite-queue/GPIO doubles. The copied adapter passes the same 40 direction/profile/distance combinations, stop/recovery, physical pulse totals in the simulation, peripheral-drain completion, and unexpected-home guards. Added checks pass for an injected 100,000 us feeder gap, idle-only reset, and a stubborn-peripheral stop timeout. The tests recorded 6,217 feeder calls across the inherited matrix and 100,000 us maximum service gap from deliberate starvation injection.

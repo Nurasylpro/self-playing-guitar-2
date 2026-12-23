@@ -9,7 +9,7 @@ The source is isolated from the existing firmware and the website prototype. Not
 From PowerShell, run this exact command (the script works from any current directory):
 
 ```powershell
-& 'C:\Users\nuamy\Documents\Codex\2026-12-01\i-want-you-to-write-code\work\two-string\control\test.ps1'
+& 'C:\Users\you\Documents\Codex\2026-12-01\i-want-you-to-write-code\work\two-string\control\test.ps1'
 ```
 
 The default compiler is `C:\msys64\ucrt64\bin\g++.exe`. An alternative compatible compiler can be supplied with `-Compiler`. The script compiles with `-std=c++17 -Wall -Wextra -Wpedantic -Werror -O2 -static-libgcc -static-libstdc++`, writes `.build/control_tests.exe`, then runs it. A compile or test failure fails the script. Build products are ignored; omit `.build` and executables from distributed source packages.

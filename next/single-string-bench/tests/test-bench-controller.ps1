@@ -1,4 +1,4 @@
-param([string]$Compiler='C:\msys64\ucrt64\bin\g++.exe',[string]$Library='C:\Users\nuamy\Documents\Arduino\libraries\FastAccelStepper')
+param([string]$Compiler='C:\msys64\ucrt64\bin\g++.exe',[string]$Library="$env:USERPROFILE\Documents\Arduino\libraries\FastAccelStepper")
 $ErrorActionPreference='Stop'
 $taskRoot=Split-Path -Parent $PSScriptRoot
 $taskBuild=Join-Path $taskRoot 'work\bench-verification'
